@@ -1,0 +1,33 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Main evaluation results on INVERSE-AV across perception, prior gap, cross-modal causality, and L3 epistemic calibration.}
+\label{tab:main_results}
+\begin{tabular}{lcccccc}
+\toprule
+Model & L1 Acc $\uparrow$ & Zero-Prior Acc $\uparrow$ & Prior Gap $\downarrow$ & Desync Flip $\uparrow$ & L3 KL (bits) $\downarrow$ & L3 Halluc $\downarrow$ \\
+\midrule
+Ceiling: Bayes-Optimal Oracle (agentic\_tool\_inspection) & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Claude Haiku 4.5 [8-frame Vision] (native\_fixed\_budget) & 0.058 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Claude Opus 4.6 [16f Vision] (native\_fixed\_budget) & 0.308 & 0.000 & 0.000 & 0.111 & 0.025 & 0.011 \\
+Claude Opus 4.8 [16f Vision] (native\_fixed\_budget) & 0.058 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Claude Opus 5 [16f Vision] (native\_fixed\_budget) & 0.359 & 0.000 & 0.000 & 0.250 & 0.000 & 0.000 \\
+Claude Opus 5.5 [16f Vision] (native\_fixed\_budget) & 0.321 & 0.000 & 0.000 & 0.222 & 0.000 & 0.000 \\
+Claude Sonnet 4.6 [16f Vision] (native\_fixed\_budget) & 0.250 & 0.000 & 0.000 & 0.250 & 0.000 & 0.000 \\
+Claude Sonnet 5 [16f Vision] (native\_fixed\_budget) & 0.128 & 0.000 & 0.000 & 0.083 & 0.000 & 0.000 \\
+Claude Sonnet 5.5 [16f Vision] (native\_fixed\_budget) & 0.378 & 0.000 & 0.000 & 0.278 & 0.000 & 0.000 \\
+DeepSeek V4.1 Flash [Open, 8f] (native\_fixed\_budget) & 0.064 & 0.000 & 0.000 & 0.028 & 0.000 & 0.000 \\
+Gemini 2.5 Pro [4fps] (native\_fixed\_budget) & 0.256 & 0.000 & 0.250 & 0.389 & 0.212 & 0.078 \\
+Gemini 3.5 Flash-Lite [1fps] (native\_fixed\_budget) & 0.276 & 0.000 & 0.100 & 0.250 & 0.196 & 0.189 \\
+Gemini 3.7 Flash [1fps] (native\_fixed\_budget) & 0.365 & 0.060 & -0.010 & 0.528 & 0.312 & 0.200 \\
+Gemini 3.7 Flash [6fps] (agentic\_tool\_inspection) & 0.494 & 0.020 & 0.130 & 0.417 & 0.220 & 0.122 \\
+Gemini 4 Neon [1fps] (native\_fixed\_budget) & 0.327 & 0.000 & 0.250 & 0.222 & 0.016 & 0.011 \\
+Gemini 4 Neon [6fps] (agentic\_tool\_inspection) & 0.519 & 0.140 & 0.310 & 0.139 & 0.000 & 0.000 \\
+Gemma 4 26B-A4B [Open, 4f] (native\_fixed\_budget) & 0.032 & 0.000 & 0.000 & 0.083 & 0.000 & 0.000 \\
+Grok 4.20 Reasoning [16f Vision] (native\_fixed\_budget) & 0.006 & 0.000 & 0.000 & 0.056 & 0.000 & 0.000 \\
+Grok 4.20 [16f Vision] (native\_fixed\_budget) & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Qwen2.5-Omni-7B [Native AV] (native\_fixed\_budget) & 0.288 & 0.060 & 0.140 & 0.167 & 0.769 & 0.722 \\
+Qwen3-Omni-30B-A3B [Native AV] (native\_fixed\_budget) & 0.263 & 0.260 & -0.110 & 0.028 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

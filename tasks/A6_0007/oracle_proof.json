@@ -1,0 +1,16 @@
+{
+  "verification_method": "helmholtz_air_column_resonance_physics",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "2nd-order resonant IIR cavity sweep 350.7Hz -> 690.0Hz over independent random pour duration=2.79s; zero visual interior leakage (I(Y;V)=0).",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": "HALF_50",
+    "confidence": 1.0,
+    "predicted_distribution": null,
+    "abstained": false,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": null
+  }
+}

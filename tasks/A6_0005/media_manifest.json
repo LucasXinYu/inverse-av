@@ -1,0 +1,47 @@
+{
+  "task_id": "A6_0005",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v20_expansion/A6_acoustic_liquid_fill/A6_0005.mp4",
+    "sha256": "ff717b885879b32aba7ccdb0b2f9a8f3b64df2cf1cec02c1a066c4f8b99f997c",
+    "bytes": 51255,
+    "fps": 16,
+    "duration_sec": 3.84,
+    "raw_audit_path": "data/mp4_eval/v20_expansion/A6_acoustic_liquid_fill/A6_0005.mp4",
+    "raw_audit_sha256": "ff717b885879b32aba7ccdb0b2f9a8f3b64df2cf1cec02c1a066c4f8b99f997c"
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "A6_0005__audio_swap",
+      "intervention": "audio_swap",
+      "intervention_meta": {
+        "donor_label": "QUARTER_25",
+        "tier": "core"
+      },
+      "mp4_path": "data/mp4_eval/v20_expansion/interventions/A6_0005__audio_swap.mp4",
+      "sha256": "50845a36b96e0d8e79f224ab33345afe64d126cf7868148aa1a5c0a5810ce1f4",
+      "bytes": 51003
+    },
+    {
+      "sample_id": "A6_0005__pitch_flattened",
+      "intervention": "pitch_flattened",
+      "intervention_meta": {
+        "constant_cavity_hz": 650.0,
+        "tier": "core"
+      },
+      "mp4_path": "data/mp4_eval/v20_expansion/interventions/A6_0005__pitch_flattened.mp4",
+      "sha256": "2e3663a4e6f574695a29698e423d3e612a85964883002f7376bca9f8f16e13f9",
+      "bytes": 50341
+    },
+    {
+      "sample_id": "A6_0005__video_only",
+      "intervention": "video_only",
+      "intervention_meta": {
+        "audio_muted": true,
+        "tier": "core"
+      },
+      "mp4_path": "data/mp4_eval/v20_expansion/interventions/A6_0005__video_only.mp4",
+      "sha256": "20bea9569798ee53765ce4ac27327d2bd0d6ea38011ae0a31739d8bdf157423e",
+      "bytes": 6538
+    }
+  ]
+}

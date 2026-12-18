@@ -1,0 +1,23 @@
+{
+  "verification_method": "analytical_markov_bayesian_posterior",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Initial release face=1 visible before occlusion; 1 occluded acoustic bounce(s) yield exact analytical Markov posterior.",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": "1",
+    "confidence": 0.2,
+    "predicted_distribution": {
+      "1": 0.2,
+      "2": 0.2,
+      "3": 0.2,
+      "4": 0.2,
+      "5": 0.2,
+      "6": 0.0
+    },
+    "abstained": false,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": null
+  }
+}

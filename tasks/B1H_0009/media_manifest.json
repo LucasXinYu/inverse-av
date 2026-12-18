@@ -1,0 +1,13 @@
+{
+  "task_id": "B1H_0009",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v11_expansion/B1_hard_4cup_perm/B1H_0009.mp4",
+    "sha256": "8e15cb11725161d92a845d9b161fcea6dd672324a7335a5255c8142262b59f24",
+    "bytes": 110171,
+    "fps": 12,
+    "duration_sec": 9.0,
+    "raw_audit_path": "data/mp4_eval/v11_expansion/B1_hard_4cup_perm/B1H_0009.mp4",
+    "raw_audit_sha256": "8e15cb11725161d92a845d9b161fcea6dd672324a7335a5255c8142262b59f24"
+  },
+  "counterfactual_variants": []
+}

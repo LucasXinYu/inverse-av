@@ -1,0 +1,39 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S2_0046",
+  "task_family": "C_stochastic_physics",
+  "subtask": "C2_dice_L2_partial",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L2_partial",
+  "prior_regime": "uniform_physical",
+  "question_prompt": "Determine the final top face (1-6) of the die from the video frames and impact audio. Output both your top guess (or set abstained=true if physically unidentifiable) and a calibrated probability distribution over '1'..'6'. Do NOT fabricate unobserved physical cues. Return JSON: {predicted_label, confidence, predicted_distribution, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "4",
+    "verified": true,
+    "target_distribution": {
+      "1": 0.2,
+      "2": 0.16,
+      "3": 0.16,
+      "4": 0.16,
+      "5": 0.16,
+      "6": 0.16
+    },
+    "script_details": {
+      "start_face": "1",
+      "unobserved_bounces": 2,
+      "posterior_entropy_bits": 2.5795,
+      "bayes_optimal_accuracy": 0.2,
+      "frame_count": 24
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-15",
+    "recorder_or_generator": "synthetic_engine_v2",
+    "consent_id": "N/A_synthetic",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

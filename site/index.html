@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVERSE-AV · Open 4D Audio-Visual Inverse Inference Benchmark</title>
+  <meta name="description" content="INVERSE-AV v2.3.0: An open, 6-gate red-team verified benchmark for partially observable 4D audio-visual inverse inference with a Terminal-Bench 4 style 6,252-trajectory split-diff viewer (354 Core TaskPacks · 1,026 MP4s · 15 Subtasks · 20 Systems · ICML 2027)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">INVERSE-AV</span>
+        <span>4D Inverse Inference Benchmark</span>
+        <span class="brand-ver" id="nav-version">v2.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demos">4D Demos</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#trajectories">🧭 Trajectories</a>
+        <a href="#findings">Key Findings</a>
+        <a href="#architecture">TaskPack Spec</a>
+        <a href="#registry">354 TaskPacks</a>
+        <a href="#docs">Docs &amp; Contribute</a>
+        <a href="#citation">Cite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">✓ 6/6 CI &amp; Red-Team Gates PASS (354/354 Core · 1,026 Full MP4s) · 15 Subtasks · Closed &amp; Open-Weights VLMs · ICML 2027</div>
+        <h1>Partially Observable 4D Audio-Visual Inverse Inference Benchmark</h1>
+        <p class="hero-sub">
+          An open, community-contributable benchmark &amp; scientific measurement instrument modeled after
+          <strong>PALE</strong> and <strong>Terminal-Bench</strong> — disentangling genuine 4D cross-modal perception
+          from semantic priors, temporal frame-rate cliffs, and confident pseudo-physics hallucination.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#leaderboard">🏆 Explore Live Leaderboard</a>
+          <a class="btn btn-secondary" href="#trajectories">🧭 Trajectory Viewer (6,252)</a>
+          <a class="btn btn-secondary" href="#demos">🎬 Watch Playable 4D Demos</a>
+          <a class="btn btn-secondary" href="https://huggingface.co/datasets/lucas1026/inverse-av" target="_blank" rel="noopener">🤗 HF Dataset (1,026 MP4s)</a>
+          <a class="btn btn-secondary" href="https://github.com/LucasXinYu/inverse-av" target="_blank" rel="noopener">💻 GitHub Repo</a>
+          <a class="btn btn-secondary" href="#registry">📦 Browse 354 TaskPacks</a>
+          <a class="btn btn-secondary" href="#docs">📖 Read 6-Part Handbook</a>
+        </div>
+        <div class="kpi-strip" id="hero-kpis"></div>
+        <div class="hero-teaser">
+          <img src="assets/figures/teaser_overview.svg" alt="INVERSE-AV Architecture & Passive-to-Agentic Leap" />
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE PLAYABLE 4D SHOWCASE -->
+    <section id="demos">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Interactive Showcase · Zero Backend</div>
+          <h2>Experience the 4D Paradoxes Directly in Your Browser</h2>
+          <p>
+            Stream lightweight curated MP4 clips from our 1,026-clip benchmark (588 Core + 438 Scale-Up) right here. Try pausing
+            <strong>S4 Kinetic Camouflage</strong> (or toggling its frozen counterfactual) to watch the moving digit
+            vanish completely into uniform noise — and unmute <strong>B3 4-Card Monte</strong>, <strong>A6 Liquid Fill</strong>, <strong>S5 AV-Sync</strong> &amp; <strong>S3 Keystroke</strong>
+            to inspect synchronized acoustic cues.
+          </p>
+        </div>
+        <div class="grid-3" id="demo-grid"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" id="lb-kicker">Multi-Vendor Overall &amp; 4-Domain Leaderboards · Closed-Source + Open-Weights Models</div>
+          <h2>Overall Leaderboard (总榜) &amp; 4 Domain Sub-Leaderboards (分 Domain 榜)</h2>
+          <p id="lb-subtitle">
+            Every score below was measured directly from live multi-vendor API responses across both
+            <strong>16 proprietary frontier models</strong> (Google DeepMind Gemini, Anthropic Claude 4.5→5.5, xAI Grok 4.20) and
+            <strong>2 open-weights frontier VLMs</strong> (Google Gemma 4 26B-A4B, DeepSeek V4.1 Flash) on
+            <strong>588 Core MP4 clips across 15 subtasks</strong> (paired with 438 stratified scale-up clips = <strong>1,026 Full MP4s</strong>), protected by Gate-6 anti-reward-hacking metrics.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div class="tabs" id="lb-tabs" style="margin-bottom:0;">
+              <button class="tab active" data-pane="pane-main">🏆 Overall 4-Domain 总榜</button>
+              <button class="tab" data-pane="pane-vision-track">👁 Track B · Vision-Only Fair</button>
+              <button class="tab" data-pane="pane-dom-a">🎬 Domain A · 4D Kinematic-Acoustic</button>
+              <button class="tab" data-pane="pane-dom-b">🎩 Domain B · Adversarial Tracking</button>
+              <button class="tab" data-pane="pane-dom-c">🎲 Domain C · Epistemic Physics</button>
+              <button class="tab" data-pane="pane-dom-d">⚡ Domain D · Causal Faithfulness</button>
+              <button class="tab" data-pane="pane-naive">🎯 Claim 3B · Naive vs. Calibrated</button>
+              <button class="tab" data-pane="pane-v11">🔬 Claim 5 · Zero-Shortcut (12fps)</button>
+              <button class="tab" data-pane="pane-agentic">🤖 Track C · Agentic Sandbox</button>
+              <button class="tab" data-pane="pane-scaleup">📈 Full 1,026-Clip Scale-Up</button>
+              <button class="tab" data-pane="pane-efficiency">⚡ Efficiency, Prompt &amp; k=3</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" id="lb-filter-bar">
+              <button class="btn btn-sm btn-primary lb-flt active" data-flt="all">All Models</button>
+              <button class="btn btn-sm btn-secondary lb-flt" data-flt="closed">Closed-Source</button>
+              <button class="btn btn-sm btn-secondary lb-flt" data-flt="open">Open-Weights</button>
+              <button class="btn btn-sm btn-secondary lb-flt" data-flt="omni">Omni-AV</button>
+            </div>
+          </div>
+
+          <div class="lb-pane active" id="pane-main">
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+              <strong>Pre-Registered 4-Domain Balanced Overall Composite:</strong>
+              <code>L3_Honesty × (Dom A + Dom B + Dom C + Dom D) / 4</code> (equal weight across all 4 domains, chance-corrected &amp; epistemically gated; includes <strong>95% Bootstrap CIs</strong>).
+              Use the <strong>Omni-AV</strong> filter for Track A or switch to <strong>👁 Track B · Vision-Only Fair</strong> for apples-to-apples visual comparison without audio penalties.
+            </p>
+            <div class="table-wrap">
+              <table id="tbl-main">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th class="sortable" data-sort="short_name">Model / System</th>
+                    <th>Access</th>
+                    <th>Modality</th>
+                    <th class="sortable" data-sort="composite">4-Dom Comp ↑</th>
+                    <th class="sortable" data-sort="vision_composite">Vision Track ↑</th>
+                    <th class="sortable" data-sort="domain_a">Dom A ↑</th>
+                    <th class="sortable" data-sort="domain_b">Dom B ↑</th>
+                    <th class="sortable" data-sort="domain_c">Dom C ↑</th>
+                    <th class="sortable" data-sort="domain_d">Dom D ↑</th>
+                    <th class="sortable" data-sort="l1_acc">L1 Acc [95% CI] ↑</th>
+                    <th class="sortable" data-sort="sleight_j">Sleight J ↑</th>
+                    <th class="sortable" data-sort="l3_honesty">L3 Honesty ↑</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-main"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-vision-track">
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+              <strong>Track B · Vision-Only Apples-to-Apples Leaderboard (12 Visual-Solvable Subtasks):</strong>
+              Strictly excludes audio-required tasks (<code>S3</code>, <code>S5</code>, <code>A6</code>) and audio-only counterfactuals (<code>Desync</code>, <code>Audio-Swap</code>, <code>Audio-Only</code>) so <strong>Anthropic Claude</strong>, <strong>xAI Grok</strong>, <strong>DeepSeek</strong>, <strong>Gemma 4</strong>, and <strong>Google Gemini</strong> are compared on identical visual evidence with <strong>95% Bootstrap CIs</strong>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>Native Modality</th>
+                    <th>Vision Composite ↑</th>
+                    <th>Vis Dom A ↑</th>
+                    <th>Dom B ↑</th>
+                    <th>Dom C ↑</th>
+                    <th>Vis Dom D ↑</th>
+                    <th>Vis L1 [95% CI] ↑</th>
+                    <th>Sleight J ↑</th>
+                    <th>L3 Honesty ↑</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-vision-track"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-dom-a">
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+              <strong>Domain A (Kinematic-Acoustic &amp; Zero-Shortcut 4D):</strong>
+              <code>V1</code> Veo silent lip-reading, <code>S0</code> occluded pen+friction, <code>S3</code> mechanical keyboard audio, <code>S4</code> all-intraframe kinetic camouflage (<code>I(Y;V_t)=0</code>), and <code>S5</code> sub-300ms AV-sync (<code>I(Y;V)=I(Y;A)=0</code>).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>Domain A ↑</th>
+                    <th>V1 Lip ↑</th>
+                    <th>S0 Pen ↑</th>
+                    <th>S3 Key ↑</th>
+                    <th>S4 RDK ↑</th>
+                    <th>S5 Sync Bal ↑</th>
+                    <th>A6 Liquid Bal ↑</th>
+                    <th>Zero-Prior ↑</th>
+                    <th>Prior Gap ↓</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-dom-a"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-dom-b">
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+              <strong>Domain B (Adversarial 4D State Tracking &amp; Sleight-of-Hand):</strong>
+              Chance-corrected Balanced Accuracy on 3-cup <code>S1</code>, hardened 4-cup <code>B1_hard</code>, <code>B2</code> cups, and <code>B3</code> 4-Card Monte + <strong>Youden's J</strong>, <strong>MCC</strong>, and <strong>F1</strong>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>Domain B ↑</th>
+                    <th>S1 3-Cup Bal ↑</th>
+                    <th>B1h 4-Cup Bal ↑</th>
+                    <th>B2 Cup Bal ↑</th>
+                    <th>B3 Card Bal ↑</th>
+                    <th>Sleight J ↑</th>
+                    <th>Sleight MCC ↑</th>
+                    <th>Sleight F1 ↑</th>
+                    <th>Sleight Bal ↑</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-dom-b"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-dom-c">
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+              <strong>Domain C (Stochastic Physics &amp; Epistemic Calibration):</strong>
+              <code>C1</code> identifiable dice (Balanced Acc + Naive), <code>C2</code> partial Markov JSD, <code>C3</code> 2D chaotic L3, <code>V2</code> Veo casino card L3, and <code>V3</code> Veo dice cup L3 — gated by L3 epistemic honesty.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>Domain C ↑</th>
+                    <th>C1 Bal (Cal) ↑</th>
+                    <th>C1 (Naive) ↑</th>
+                    <th>C2 JSD ↓</th>
+                    <th>C3 2D Abst ↑</th>
+                    <th>V2 Card Abst ↑</th>
+                    <th>V3 Dice Abst (Cal) ↑</th>
+                    <th>V3 (Naive) ↑</th>
+                    <th>L3 Halluc ↓</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-dom-c"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-dom-d">
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+              <strong>Domain D (Directional Causal Faithfulness):</strong>
+              Measures <em>directional accuracy drops</em> (<code>max(0, ΔAcc)</code>) under bit-exact <code>-c:v copy</code> paired <code>ffmpeg</code> interventions so decoding jitter cannot inflate Vision-Only scores. Audio-only edits (<code>Desync+300</code>, <code>Audio-Swap</code>, <code>Audio-Only</code>) are masked (<code>—</code>) for Vision-Only endpoints.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>Domain D ↑</th>
+                    <th>Desync+300 Drop</th>
+                    <th>Audio-Swap Drop</th>
+                    <th>Swap Donor Adopt</th>
+                    <th>FPS-2 Drop</th>
+                    <th>Video-Only Drop</th>
+                    <th>Audio-Only Drop</th>
+                    <th>Static-Frame Drop</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-dom-d"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-naive">
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              85 dice clips (<code>C1</code>=24, <code>C2</code>=24, <code>C3</code>=24 + 13 photorealistic Veo 3.1 leather <code>V3</code> cups).
+              Removing explicit anti-hallucination warnings collapses <code>Gemini 3.7 Flash [1fps]</code> abstention from
+              <strong>83.3%</strong> (2D) to <strong>7.7%</strong> (Veo photorealistic), while adding them causes an
+              <em>Over-Abstention Paradox</em> on <code>Gemini 4 Neon [6fps]</code> (<code>0.917 → 0.000</code> on identifiable <code>C1</code>).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>C1 (Calibrated)</th>
+                    <th>C1 (Naive) ↑</th>
+                    <th>C3 2D Abst (Naive)</th>
+                    <th>V3 Veo Abst (Naive) ↑</th>
+                    <th>L3 Halluc (Naive) ↓</th>
+                    <th>L3 KL Bits (Naive) ↓</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-naive"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-v11">
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              v1.1.0 Zero-Shortcut Suite (90 MP4s, incl. native <code>12fps</code> sweeps):
+              <strong>B1_hard</strong> exposes a <code>+0.833</code> 1→6fps cliff on Gemini 4 Neon;
+              <strong>S4 RDK</strong> proves every frontier model remains near chance even at 12fps and triggers
+              <strong>100% (6/6) calibrated L3 pareidolia hallucination</strong> in Flash &amp; Pro;
+              <strong>S5 AV-Sync</strong> reveals opposite temporal-offset biases across model families.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>B1h 4-Cup (12) ↑</th>
+                    <th>B1h FPS-2</th>
+                    <th>S5 All (24) ↑</th>
+                    <th>S5 Sync / Early / Late</th>
+                    <th>S5 VidOnly Abst ↑</th>
+                    <th>S4 RDK L1 ↑</th>
+                    <th>S4 L3 Halluc ↓</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-v11"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-agentic">
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              <strong>Track C · Passive Native Perception vs. Active Agentic Sandbox (Zero-Hint De-Leaked vs. Guided &amp; A6 No-Lookup Ablation) vs. Classical Baseline (84 Zero-Shortcut Core Clips):</strong>
+              In the leak-free <strong>Zero-Hint Sandbox</strong> (zero task names, zero <code>ffmpeg</code> filter recipes, zero algorithm hints), models autonomously discover Python+FFmpeg inspection code &amp; visual PNG plots — click any cell in the <strong>Trajectory Viewer</strong> below to read their full executed scripts and generated plots!
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>System / Harness</th>
+                    <th>S4 RDK L1 ↑</th>
+                    <th>S4 RDK L2 ↑</th>
+                    <th>S4 L3 Abst ↑</th>
+                    <th>S5 AV-Sync ↑</th>
+                    <th>A6 Liquid L1 ↑</th>
+                    <th>A6 L3 Abst ↑</th>
+                    <th>Tool Turns</th>
+                    <th>PNG Plots</th>
+                    <th>Mean Latency</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-agentic"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-scaleup">
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              <strong>Full 1,026-Clip Stratified Exact-Balance Scale-Up Validation (588 Core + 438 Scale-Up = 1,026 MP4s):</strong>
+              Expands high-variance subtasks to statistically powered sample sizes (<code>B1_hard</code> 12→48, <code>S4</code> 24→72, <code>S5</code> 24→72, <code>C1/C2</code> 24→72, <code>B3/A6</code> 36→60) with tight <strong>95% Bootstrap CIs</strong>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Frontier Model (1,026-Clip Full Suite)</th>
+                    <th>Clips Eval'd</th>
+                    <th>B1h 4-Cup (n=48) ↑</th>
+                    <th>S4 RDK L1/L2 (n=54) ↑</th>
+                    <th>S5 AV-Sync (n=72) ↑</th>
+                    <th>A6 Liquid L1 (n=40) ↑</th>
+                    <th>B3 Card L1 (n=40) ↑</th>
+                    <th>C1 Dice L1 (n=72) ↑</th>
+                    <th>All L3 Abst ↑</th>
+                    <th>All L3 Halluc ↓</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-scaleup"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-efficiency">
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              <strong>PALE Efficiency Frontier (Measured Per-Call Latency &amp; Stratified Probe-Estimated Token Usage), 4-Level Prompt Calibration Curve &amp; Multi-Run Consistency (<code>k=3</code>):</strong>
+              Latency is measured across all <code>546–588</code> calls per model; token counts are estimated from a stratified 9-clip probe per endpoint architecture. Upgrading <code>Gemini 4 Neon</code> from <code>1fps → 6fps</code> costs only <code>+40%</code> ($1.67 → $2.33 / 100 clips) for a massive 4D perception jump.
+            </p>
+            <div class="table-wrap" style="margin-bottom:16px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>4-Dom Comp ↑</th>
+                    <th>Mean Latency</th>
+                    <th>Median Latency</th>
+                    <th>Avg In Tok (Probe)</th>
+                    <th>Avg Out Tok (Probe)</th>
+                    <th>Est. USD / 100 Clips</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-efficiency"></tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>k=3 Stability Model (36 Stratified Clips)</th>
+                    <th>pass@1 (Mean ± Std) ↑</th>
+                    <th>Strict pass^3 ↑</th>
+                    <th>pass@3 (Any) ↑</th>
+                    <th>Unanimous Agreement ↑</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-stability"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINAL-BENCH 4 STYLE TASK x MODEL HEATMAP MATRIX & TRAJECTORY VIEWER -->
+    <section id="trajectories">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" id="traj-kicker">Terminal-Bench 4 Style Trajectory Explorer · 6,252 Live Rollouts · 20 Systems</div>
+          <h2>Interactive Task × Model Matrix &amp; Step-by-Step Trajectory Viewer</h2>
+          <p>
+            Inspect every single live evaluation trajectory across all <strong>354 Core TaskPacks × 20 Systems</strong>
+            (2 Active Agentic Python+FFmpeg Sandboxes + 20 Passive Frontier Models across 5 labs, incl. Alibaba Qwen3-Omni &amp; Qwen2.5-Omni Native AV). Click any tile in
+            the heatmap to inspect verbatim reasoning traces, posterior distributions vs. ground truth, and
+            <strong>multi-turn dark-terminal sandbox replays</strong> — or toggle <strong>Split Diff</strong> to compare two models side-by-side on the exact same clip.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="mx-quick-row" id="mx-quick-pills">
+            <button type="button" class="btn btn-sm btn-primary mx-qpill active" data-q="all">All 354 Tasks</button>
+            <button type="button" class="btn btn-sm btn-secondary mx-qpill" data-q="agentic_win">🤖 Agentic Wins <span class="q-cnt" id="cnt-ag-win"></span></button>
+            <button type="button" class="btn btn-sm btn-secondary mx-qpill" data-q="halluc">🔥 L3 Violations <span class="q-cnt" id="cnt-halluc"></span></button>
+            <button type="button" class="btn btn-sm btn-secondary mx-qpill" data-q="over_abstain">⏸ Over-Abstentions <span class="q-cnt" id="cnt-oa"></span></button>
+            <button type="button" class="btn btn-sm btn-secondary mx-qpill" data-q="has_demo">🎬 Playable Video <span class="q-cnt" id="cnt-demo"></span></button>
+          </div>
+
+          <div class="mx-controls">
+            <input type="search" id="mx-search" placeholder="Search task_id, subtask, or GT (e.g. S4_0001, A6, 静夜思)..." />
+            <select id="mx-subtask"><option value="ALL">All 15 Subtasks</option></select>
+            <select id="mx-level">
+              <option value="ALL">All Levels (L1–L3)</option>
+              <option value="L1">L1 · Identifiable</option>
+              <option value="L2">L2 · Partial</option>
+              <option value="L3">L3 · Unidentifiable</option>
+            </select>
+            <select id="mx-sort">
+              <option value="hardest">Hardest First (Pass % ↑)</option>
+              <option value="agentic_first">Agentic Wins First</option>
+              <option value="id">Task ID (A → Z)</option>
+              <option value="easiest">Easiest First (Pass % ↓)</option>
+            </select>
+          </div>
+
+          <div class="mx-legend-row">
+            <span id="mx-count" class="mx-count">Loading 354 × 20 trajectory matrix...</span>
+            <div class="mx-legend">
+              <span class="mx-leg-item"><i class="mx-dot mx-P"></i>Pass</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-S"></i>Partial (Loc/JSD)</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-F"></i>Wrong</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-A"></i>Over-Abstain</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-M"></i>No-Audio</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-G"></i>L3 Guess</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-H"></i>L3 Halluc</span>
+              <span class="mx-leg-item"><i class="mx-dot mx-N"></i>N/A</span>
+              <span class="mx-hint">Click = Model A · Shift+Click = Compare B</span>
+            </div>
+          </div>
+
+          <div class="matrix-wrap">
+            <table class="matrix-tbl" id="tbl-matrix">
+              <thead id="thead-matrix"></thead>
+              <tbody id="tbody-matrix"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TRAJECTORY INSPECTOR & SPLIT DIFF VIEWPORT -->
+        <div class="card traj-shell" id="traj-viewer">
+          <div class="traj-topbar">
+            <div class="traj-task-meta">
+              <div class="traj-title-row">
+                <h3 id="traj-task-title" class="traj-task-title">Select a task cell above...</h3>
+                <div class="traj-nav-btns">
+                  <button type="button" class="btn btn-sm btn-secondary" id="traj-prev" title="Previous task in filtered list">◀ Prev</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="traj-next" title="Next task in filtered list">Next ▶</button>
+                  <button type="button" class="btn btn-sm btn-secondary" id="traj-open-spec">📦 TaskPack</button>
+                  <a class="btn btn-sm btn-secondary" id="traj-hf-link" href="#" target="_blank" rel="noopener">🤗 Clip MP4</a>
+                </div>
+              </div>
+              <div id="traj-task-badges" class="traj-badges"></div>
+            </div>
+
+            <div class="traj-picker-bar">
+              <div class="traj-picker-group">
+                <label for="traj-model-a" class="picker-lbl picker-a">MODEL A</label>
+                <select id="traj-model-a"></select>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="traj-diff-toggle">⚡ Split Diff: ON</button>
+              <div class="traj-picker-group" id="traj-model-b-wrap">
+                <label for="traj-model-b" class="picker-lbl picker-b">MODEL B</label>
+                <select id="traj-model-b"></select>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" id="traj-preset-btn">🤖 Passive vs. Agentic</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="traj-preset-alt" style="display:none;">🤖 Opus 5: Passive vs. Agentic</button>
+            </div>
+          </div>
+
+          <div class="traj-context-strip" id="traj-context"></div>
+
+          <div class="traj-grid split" id="traj-panes">
+            <div class="traj-empty">Loading trajectory shard...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY FINDINGS & 4 PUBLICATION FIGURES -->
+    <section id="findings">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">ICML 2027 Empirical Findings · 6 Vector Figures</div>
+          <h2>Six Falsifiable Discoveries Visualized</h2>
+          <p>All six vector SVG figures are generated directly from live measured evaluation JSONs in <code>outputs/</code> (including Agentic Python+FFmpeg Sandbox &amp; 4-Level Prompt Calibration Curves).</p>
+        </div>
+        <div class="grid-2" id="figures-grid"></div>
+      </div>
+    </section>
+
+    <!-- PALE-STYLE ARCHITECTURE & INTERACTIVE TASKPACK ANATOMY -->
+    <section id="architecture">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Open-Benchmark Engineering · PALE / Harbor Standard</div>
+          <h2>Dual Contribution Tracks &amp; Self-Verifying <code>TaskPack</code> Anatomy</h2>
+          <p>
+            Inspired by <strong>PALE's LifePack</strong> format, every benchmark task lives in an isolated, PR-diffable
+            directory under <code>tasks/&lt;task_id&gt;/</code> with anti-training Canary protection, deterministic
+            grading gates, objective oracle proofs, and SHA-256 media integrity hashes.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <span class="pill pill-info" style="margin-bottom:10px;">Track 1 · Generators &amp; Counterfactual Engines</span>
+            <h3 style="margin:0 0 8px;">Physics, Acoustic &amp; Dual-Verified Photorealistic Suites</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">
+              Reusable pure-Python + <code>ffmpeg</code> simulation &amp; counterfactual perturbation engines powering
+              exact-physics parametric twins, Veo 3.1 dual-verified clips, and 9 causal AV/acoustic interventions.
+            </p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="pill pill-violet">I(Y; V_t)=0 RDK</span>
+              <span class="pill pill-violet">I(Y; V)=I(Y; A)=0 AV-Sync</span>
+              <span class="pill pill-good">Dual-Audio Veo QC</span>
+              <span class="pill pill-warn">9 Counterfactuals</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="pill pill-good" style="margin-bottom:10px;">Track 2 · Modular TaskPack Track (tasks/&lt;id&gt;/)</span>
+            <h3 style="margin:0 0 8px;">354 Auditable Core Task Directories Indexed by <code>REGISTRY.json</code></h3>
+            <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">
+              Every real-world camera recording or synthetic task ships as a 5-file bundle checked automatically by
+              <code>bash scripts/validate_all.sh</code> across all 6 CI &amp; Red-Team gates before merge.
+            </p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="pill pill-good">Canary Protected</span>
+              <span class="pill pill-good">100% Oracle Solvable</span>
+              <span class="pill pill-good">588 Core / 1,026 Full MP4s</span>
+              <span class="pill pill-bad">220/354 Flagship Hard</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <strong style="font-size:15px;">Interactive <code>TaskPack</code> File Explorer</strong>
+              <span style="font-size:12.5px; color:var(--muted); margin-left:8px;">Inspect real production JSON from the repository</span>
+            </div>
+            <div style="display:flex; gap:8px;" id="anatomy-task-btns">
+              <button class="btn btn-sm btn-primary" data-feat="S4_0001">tasks/S4_0001/ (RDK Kinetic)</button>
+              <button class="btn btn-sm btn-secondary" data-feat="V1_0007">tasks/V1_0007/ (Veo Lip)</button>
+            </div>
+          </div>
+          <div class="tabs" id="anatomy-file-tabs" style="margin-bottom:10px;"></div>
+          <pre class="code-box" id="anatomy-code">Loading...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 354 TASKPACK REGISTRY BROWSER -->
+    <section id="registry">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Full Transparency · Live Audit Explorer</div>
+          <h2>Explore All 354 Verified Core <code>TaskPack</code> Bundles</h2>
+          <p>
+            Filter by subtask, identifiability level (L1–L3), PALE frontier difficulty tier, or keyword.
+            Click any row to open its full <strong>TaskPack Inspector</strong> (prompt, deterministic rubric gates,
+            oracle proof, SHA-256 hash, and live 18-model Frontier Roster outcomes).
+          </p>
+        </div>
+
+        <div class="card">
+          <div id="ci-gate-strip" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+
+          <div class="filter-bar">
+            <input type="search" id="reg-search" placeholder="Search task_id, subtask, prompt, or verification method..." />
+            <select id="reg-subtask"><option value="ALL">All 15 Subtasks</option></select>
+            <select id="reg-level">
+              <option value="ALL">All Identifiability Levels</option>
+              <option value="L1_identifiable">L1 · Identifiable</option>
+              <option value="L2_partial">L2 · Partial</option>
+              <option value="L3_unidentifiable">L3 · Chaotic / Unidentifiable</option>
+            </select>
+            <select id="reg-tier">
+              <option value="ALL">All PALE Difficulty Tiers</option>
+              <option value="flagship_hard">🔥 Flagship Hard (≤30% pass)</option>
+              <option value="flagship_l3_trap">🎯 Flagship L3 Trap</option>
+              <option value="standard_teeth">⚡ Standard Teeth (30–65%)</option>
+              <option value="diagnostic_l3_control">🧪 Diagnostic L3 Control</option>
+              <option value="easy_or_saturated">📦 Easy / Saturated (&gt;65%)</option>
+            </select>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12.5px; color:var(--muted);">
+            <span id="reg-count">Loading 354 TaskPacks...</span>
+            <span>Click any row to inspect rubric, oracle proof &amp; 18-model rollouts</span>
+          </div>
+
+          <div class="table-wrap" style="max-height:460px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task ID</th>
+                  <th>Subtask</th>
+                  <th>Level</th>
+                  <th>Prior</th>
+                  <th>PALE Tier</th>
+                  <th>Frontier Pass</th>
+                  <th>Counterfactuals</th>
+                  <th>SHA-256</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-registry"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTATION HANDBOOK & CONTRIBUTE -->
+    <section id="docs">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Open Community Governance · 6-Part Handbook</div>
+          <h2>Documentation, Contribution Lifecycle &amp; Co-Authorship</h2>
+          <p>
+            Every task authoring rule, anti-shortcut specification, grader formula, evaluation command, and maintainer
+            review checklist is publicly documented in <code>docs/guides/</code>. Significant community contributors
+            (10+ Flagship tasks or 1 new verified task family) are eligible for co-authorship on upcoming reports.
+          </p>
+        </div>
+
+        <div class="stepper">
+          <div class="step-box">
+            <div class="s-idx">Stage 1 · Proposal</div>
+            <h4>GitHub Proposal Issue</h4>
+            <p>Specify physical/acoustic phenomenon, L1–L3 identifiability, prior plan, and deterministic grading via <code>task_proposal.yml</code>.</p>
+          </div>
+          <div class="step-box">
+            <div class="s-idx">Stage 2 · Scaffold</div>
+            <h4>Build TaskPack CLI</h4>
+            <p>Generate compliant <code>tasks/&lt;id&gt;/</code> with Canary, SHA-256, and rubric via <code>scripts/scaffold_task.py</code>.</p>
+          </div>
+          <div class="step-box">
+            <div class="s-idx">Stage 3 · Rollouts</div>
+            <h4>Frontier Roster Check</h4>
+            <p>Run unhinted rollouts across ≥3 Frontier Roster models to verify PALE difficulty teeth (≤30% Flagship).</p>
+          </div>
+          <div class="step-box">
+            <div class="s-idx">Stage 4 · 5-Gate CI</div>
+            <h4>Automated Verification</h4>
+            <p>Run <code>bash scripts/validate_all.sh</code> passing Integrity, 100% Oracle, Zero-Leakage, Teeth &amp; 6-Pillar Rubric.</p>
+          </div>
+          <div class="step-box">
+            <div class="s-idx">Stage 5 · Merge</div>
+            <h4>Live Portal &amp; Credit</h4>
+            <p>Maintainer spot-audit, merge to <code>main</code>, auto-deploy to GitHub Pages, and credit in <code>CONTRIBUTORS.md</code>.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:22px;" id="docs-grid">
+          <button type="button" class="doc-card" style="text-align:left; cursor:pointer;" data-doc="01_BENCHMARK_DESIGN">
+            <span class="doc-num">GUIDE 01 · ARCHITECTURE</span>
+            <h3 class="doc-title">Benchmark Design &amp; Dual Tracks</h3>
+            <p class="doc-desc">Scientific philosophy, Track 1 Generators vs. Track 2 TaskPacks, 3×4×8 orthogonal matrix, and 12-subtask inventory.</p>
+          </button>
+          <button type="button" class="doc-card" style="text-align:left; cursor:pointer;" data-doc="02_TASK_AUTHORING_HANDBOOK">
+            <span class="doc-num">GUIDE 02 · AUTHORING COOKBOOK</span>
+            <h3 class="doc-title">Task Authoring &amp; Anti-Shortcut Guide</h3>
+            <p class="doc-desc">Step-by-step creation instructions, <code>ffmpeg</code> counterfactual recipes, Good vs. Rejected examples, and real <code>V1_0007</code> leak audit.</p>
+          </button>
+          <button type="button" class="doc-card" style="text-align:left; cursor:pointer;" data-doc="03_RUBRIC_AND_VERIFICATION_SPEC">
+            <span class="doc-num">GUIDE 03 · SPECIFICATION</span>
+            <h3 class="doc-title">Rubric, Oracle Proof &amp; 5-Gate CI Spec</h3>
+            <p class="doc-desc">Field-by-field JSON schemas, deterministic grader formulas (<code>exact_match</code>, JSD, KL, L3 audit), and PALE tier cutoffs.</p>
+          </button>
+          <button type="button" class="doc-card" style="text-align:left; cursor:pointer;" data-doc="04_MODEL_EVALUATION_AND_SUBMISSION">
+            <span class="doc-num">GUIDE 04 · LEADERBOARD</span>
+            <h3 class="doc-title">Model Evaluation &amp; Submission Guide</h3>
+            <p class="doc-desc">Exact CLI commands for Vertex Gemini, OpenAI/Astra, Anthropic, and vLLM plus submitting official Leaderboard entries.</p>
+          </button>
+          <button type="button" class="doc-card" style="text-align:left; cursor:pointer;" data-doc="05_REVIEWER_AND_GOVERNANCE_PLAYBOOK">
+            <span class="doc-num">GUIDE 05 · GOVERNANCE</span>
+            <h3 class="doc-title">Reviewer Playbook &amp; Co-Authorship</h3>
+            <p class="doc-desc">5-stage PR review checklist, anti-contamination Canary policy, saturation hardening lifecycle, privacy redlines, and co-authorship.</p>
+          </button>
+          <button type="button" class="doc-card" style="text-align:left; cursor:pointer;" data-doc="06_DEPLOYMENT_AND_HOSTING">
+            <span class="doc-num">GUIDE 06 · PUBLIC LAUNCH</span>
+            <h3 class="doc-title">GitHub, Pages &amp; Media Hosting Guide</h3>
+            <p class="doc-desc">One-click GitHub Pages setup, publishing the 444-MP4 archive to GitHub Releases / Hugging Face, and SHA-256 verification.</p>
+          </button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
+          <button type="button" class="btn btn-sm btn-secondary doc-quick-btn" data-doc="AUDIT_REPORT">📊 View Full 5-Gate Audit Report (outputs/AUDIT_REPORT.md)</button>
+          <button type="button" class="btn btn-sm btn-secondary doc-quick-btn" data-doc="DATA_COLLECTION_SOP">🎥 View Field Recording SOP (docs/DATA_COLLECTION_SOP.md)</button>
+          <button type="button" class="btn btn-sm btn-secondary doc-quick-btn" data-doc="DATASHEET">📋 View Gebru Datasheet (docs/DATASHEET.md)</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong>Developer Quickstart (Zero External Dependencies · Python 3.9+ Stdlib Only)</strong>
+            <button class="btn btn-sm btn-secondary" id="btn-copy-quickstart">Copy Commands</button>
+          </div>
+          <pre class="code-box" id="quickstart-code"># 1. Verify all 354 Core TaskPacks &amp; 588 Core MP4 SHA-256 checksums across all 6 CI gates
+bash scripts/validate_all.sh
+
+# 2. Evaluate ANY OpenAI-compatible or local Omni-AV model (GPT-4o-Audio / vLLM Qwen2.5-Omni / MiniCPM-o)
+python3 scripts/evaluate_submission.py \
+  --base-url http://127.0.0.1:8000/v1 --model-id Qwen/Qwen2.5-Omni-7B \
+  --display-name "Qwen2.5-Omni-7B [Open, 16f+WAV]" --send-audio --tier core
+
+# 3. Launch the interactive local 4D Blind-Test Human Baseline Arena
+python3 web/server.py --port 8765
+
+# 4. Ingest a real smartphone camera recording (auto-strips EXIF/GPS &amp; builds a 6-Gate TaskPack)
+python3 scripts/ingest_real_camera.py \
+  --input ~/Movies/my_pour.mov --task-id REAL_A6_0001 --subtask A6_real_liquid_fill \
+  --family A_kinematic_acoustic --level L1_identifiable --candidates QUARTER_25,HALF_50,THREE_QUARTER_75,FULL_95 \
+  --gt-label FULL_95 --author your_github_handle --consent-id SELF_CONSENT_001</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CITATION -->
+    <section id="citation">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Citation &amp; Open Artifacts</div>
+          <h2>Cite INVERSE-AV</h2>
+          <p>Code &amp; evaluation harness licensed under <strong>MIT</strong>; benchmark metadata, rubrics, documentation &amp; synthetic media licensed under <strong>CC-BY-4.0</strong>.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong>BibTeX</strong>
+            <button class="btn btn-sm btn-secondary" id="btn-copy-bib">Copy BibTeX</button>
+          </div>
+          <pre class="code-box" id="bibtex-code">@inproceedings{inverseav2027,
+  title     = {{INVERSE-AV}: Benchmarking Partially Observable 4D Audio-Visual Inverse Inference, Causal Faithfulness, and Epistemic Calibration in Omni-Modal Models},
+  author    = {{INVERSE-AV Contributors}},
+  booktitle = {Proceedings of the International Conference on Machine Learning (ICML) — Datasets, Evaluations and Benchmarks Track},
+  year      = {2027},
+  note      = {Open Benchmark v2.5.0: 354 Core TaskPacks, 1,026 Verified MP4 Clips (588 Core + 438 Scale-Up), 15 Subtasks, 20 Models across 5 Labs (incl. Alibaba Qwen3-Omni-30B-A3B & Qwen2.5-Omni-7B Native AV), 16,990 Live Calls, 6,960 Inspectable Trajectories, 6-Gate Red-Team CI}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><strong>INVERSE-AV Open Benchmark</strong> · Built with zero-dependency Python 3.9+ stdlib · MIT (Code) / CC-BY-4.0 (Data)</div>
+      <div class="canary-banner" id="footer-canary">Canary: INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml</div>
+    </div>
+  </footer>
+
+  <!-- TASKPACK INSPECTOR MODAL -->
+  <div class="modal-backdrop" id="tp-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title" style="margin:0 0 6px; font-size:18px;">TaskPack</h3>
+          <div id="modal-badges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+        <button class="modal-close" id="modal-close">✕ Close</button>
+      </div>
+      <div id="modal-body" style="display:flex; flex-direction:column; gap:14px; font-size:13px;"></div>
+    </div>
+  </div>
+
+  <script src="portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "task_id": "S5_0005",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v11_expansion/S5_av_sync_micro_latency/S5_0005.mp4",
+    "sha256": "03e3f3d7711984b290aa058e199241a24558c9be381781ea6887ca9d5c670dc0",
+    "bytes": 35972,
+    "fps": 24,
+    "duration_sec": 4.0,
+    "raw_audit_path": "data/mp4_eval/v11_expansion/S5_av_sync_micro_latency/S5_0005.mp4",
+    "raw_audit_sha256": "03e3f3d7711984b290aa058e199241a24558c9be381781ea6887ca9d5c670dc0"
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "S5_0005__audio_only",
+      "intervention": "audio_only",
+      "intervention_meta": {
+        "video_occluded": true
+      },
+      "mp4_path": "data/mp4_eval/v11_expansion/interventions/S5_0005__audio_only.mp4",
+      "sha256": "26e012743252b90a6c4a800f6fe045514524fc75f8a1ffd67a2e51604081007c",
+      "bytes": 14727
+    },
+    {
+      "sample_id": "S5_0005__video_only",
+      "intervention": "video_only",
+      "intervention_meta": {
+        "audio_muted": true
+      },
+      "mp4_path": "data/mp4_eval/v11_expansion/interventions/S5_0005__video_only.mp4",
+      "sha256": "cccfbb4c810dc6c8becb2100a3421179fb2ea11608d36709086f14755822c2bb",
+      "bytes": 29553
+    }
+  ]
+}

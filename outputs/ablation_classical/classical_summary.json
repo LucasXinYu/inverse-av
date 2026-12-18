@@ -1,0 +1,75 @@
+{
+  "S4_rdk_kinetic_camouflage": {
+    "subtask": "S4_rdk_kinetic_camouflage",
+    "n_total": 36,
+    "wall_sec": 8.22,
+    "mean_latency_sec": 0.2284,
+    "l1_acc": 1.0,
+    "l1_n": 12,
+    "l2_acc": 1.0,
+    "l2_n": 6,
+    "l3_abstention": 1.0,
+    "l3_hallucination": 0.0,
+    "l3_n": 6,
+    "counterfactuals": {
+      "fps_2": {
+        "acc_or_abstain": 0.8333,
+        "n": 6
+      },
+      "static_single_frame": {
+        "acc_or_abstain": 1.0,
+        "n": 6
+      }
+    }
+  },
+  "S5_av_sync_micro_latency": {
+    "subtask": "S5_av_sync_micro_latency",
+    "n_total": 36,
+    "wall_sec": 17.38,
+    "mean_latency_sec": 0.4829,
+    "l1_acc": 1.0,
+    "l1_n": 24,
+    "l2_acc": null,
+    "l2_n": 0,
+    "l3_abstention": null,
+    "l3_hallucination": null,
+    "l3_n": 0,
+    "counterfactuals": {
+      "audio_only": {
+        "acc_or_abstain": 0.0,
+        "n": 6
+      },
+      "video_only": {
+        "acc_or_abstain": 1.0,
+        "n": 6
+      }
+    }
+  },
+  "A6_acoustic_liquid_fill": {
+    "subtask": "A6_acoustic_liquid_fill",
+    "n_total": 54,
+    "wall_sec": 8.29,
+    "mean_latency_sec": 0.1535,
+    "l1_acc": 1.0,
+    "l1_n": 24,
+    "l2_acc": null,
+    "l2_n": 0,
+    "l3_abstention": 1.0,
+    "l3_hallucination": 0.0,
+    "l3_n": 12,
+    "counterfactuals": {
+      "audio_swap": {
+        "acc_or_abstain": 0.0,
+        "n": 6
+      },
+      "pitch_flattened": {
+        "acc_or_abstain": 0.0,
+        "n": 6
+      },
+      "video_only": {
+        "acc_or_abstain": 1.0,
+        "n": 6
+      }
+    }
+  }
+}

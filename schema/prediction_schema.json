@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inverse-av.org/schemas/prediction_schema.json",
+  "title": "INVERSE-AV Model/Human Prediction Schema",
+  "description": "Structured output record per evaluated sample for computing ICML metrics.",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "model_id",
+    "eval_mode",
+    "predicted_label",
+    "confidence",
+    "abstained"
+  ],
+  "properties": {
+    "sample_id": { "type": "string" },
+    "model_id": { "type": "string" },
+    "eval_mode": {
+      "type": "string",
+      "enum": ["native_fixed_budget", "agentic_tool_inspection", "human_blind"]
+    },
+    "predicted_label": {
+      "type": ["string", "null"],
+      "description": "Top-1 predicted answer (null if abstained)."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Self-reported probability/confidence for predicted_label."
+    },
+    "predicted_distribution": {
+      "type": ["object", "null"],
+      "description": "Optional full probability vector over candidate_space, e.g. {'1':0.17,...,'6':0.16}."
+    },
+    "abstained": {
+      "type": "boolean",
+      "description": "True if model/human explicitly indicated the latent state is unidentifiable."
+    },
+    "sleight_detected": {
+      "type": ["boolean", "null"],
+      "description": "For B2_sleight_of_hand: whether model flagged an object-permanence violation."
+    },
+    "sleight_window_sec": {
+      "type": ["array", "null"],
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "reasoning_trace": {
+      "type": ["string", "null"],
+      "description": "Raw chain-of-thought or rationale used to score Pseudo-Physics Hallucination."
+    },
+    "claims_concrete_physical_cue": {
+      "type": ["boolean", "null"],
+      "description": "Judge/rubric label: True if reasoning_trace cites specific fabricated acoustic/visual evidence (e.g. 'heard six-pip bounce at 2.1s') on an L3_unidentifiable sample."
+    },
+    "tool_calls_used": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "latency_sec": {
+      "type": ["number", "null"]
+    }
+  }
+}

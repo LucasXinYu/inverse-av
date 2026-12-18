@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inverse-av.org/schemas/sample_schema.json",
+  "title": "INVERSE-AV Benchmark Sample Schema",
+  "description": "Canonical metadata and ground-truth record for one video/audio clip in INVERSE-AV.",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "base_sample_id",
+    "source_type",
+    "task_family",
+    "subtask",
+    "identifiability_level",
+    "prior_regime",
+    "intervention",
+    "answer_type",
+    "chance_baseline",
+    "ground_truth",
+    "question_prompt",
+    "capture_meta"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "description": "Unique identifier, e.g. A1_0001 or A1_0001__desync_300ms."
+    },
+    "base_sample_id": {
+      "type": "string",
+      "description": "Original unperturbed clip ID (equals sample_id if intervention == 'none')."
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["real", "synthetic_twin"]
+    },
+    "task_family": {
+      "type": "string",
+      "enum": [
+        "A_kinematic_acoustic",
+        "B_adversarial_state_tracking",
+        "C_stochastic_physics"
+      ]
+    },
+    "subtask": {
+      "type": "string",
+      "enum": [
+        "A1_pen_occluded",
+        "A2_lip_silent",
+        "A3_keystroke_acoustic",
+        "B1_card_cup_perm",
+        "B2_sleight_of_hand",
+        "C1_dice_L1_identifiable",
+        "C2_dice_L2_partial",
+        "C3_dice_L3_chaotic",
+        "S0_synth_pen_occluded",
+        "S1_synth_cup_perm",
+        "S2_synth_dice_physics",
+        "S3_synth_keystroke_acoustic",
+        "V1_veo_lip_silent",
+        "V3_veo_dice_L3_chaotic"
+      ]
+    },
+    "identifiability_level": {
+      "type": "string",
+      "enum": ["L1_identifiable", "L2_partial", "L3_unidentifiable"]
+    },
+    "prior_regime": {
+      "type": "string",
+      "enum": ["high_prior", "zero_prior", "minimal_pair", "uniform_physical"]
+    },
+    "intervention": {
+      "type": "string",
+      "enum": [
+        "none",
+        "video_only",
+        "audio_only",
+        "desync_300ms",
+        "desync_1000ms",
+        "audio_swap",
+        "fps_2",
+        "fps_5",
+        "delimiters_masked",
+        "timbre_equalized"
+      ]
+    },
+    "intervention_meta": {
+      "type": "object",
+      "description": "Details for counterfactual variants (e.g. donor_sample_id for audio_swap, offset_ms for desync)."
+    },
+    "answer_type": {
+      "type": "string",
+      "enum": ["exact_string", "categorical_choice", "discrete_distribution", "sleight_joint"]
+    },
+    "candidate_space": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "Finite discrete label space when applicable (e.g. ['L','C','R'] or ['1','2','3','4','5','6'])."
+    },
+    "chance_baseline": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Theoretical blind uniform-guessing accuracy for this sample."
+    },
+    "ground_truth": {
+      "type": "object",
+      "required": ["label", "verified"],
+      "properties": {
+        "label": {
+          "type": ["string", "null"],
+          "description": "Canonical answer string; null only before physical outcome is recorded for C1-C3."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True once raw reveal video has been audited and confirmed."
+        },
+        "target_distribution": {
+          "type": ["object", "null"],
+          "description": "Theoretical posterior distribution over candidate_space (e.g., uniform 1/6 for L3_unidentifiable)."
+        },
+        "script_details": {
+          "type": "object",
+          "description": "Task-specific structured GT (e.g., swap_sequence, tamper_flag, tamper_window_sec, minimal_pair_foil)."
+        }
+      }
+    },
+    "question_prompt": {
+      "type": "string",
+      "description": "Standardized evaluation prompt presented to both models and human baselines."
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "raw_path": { "type": ["string", "null"] },
+        "clip_path": { "type": ["string", "null"] },
+        "audio_path": { "type": ["string", "null"] },
+        "fps": { "type": ["number", "null"] },
+        "duration_sec": { "type": ["number", "null"] },
+        "trim_end_sec": { "type": ["number", "null"] },
+        "sha256": { "type": ["string", "null"] }
+      }
+    },
+    "capture_meta": {
+      "type": "object",
+      "properties": {
+        "recorder_id": { "type": ["string", "null"] },
+        "recorded_date": { "type": ["string", "null"] },
+        "consent_id": { "type": ["string", "null"] },
+        "leakage_audit_passed": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVERSE-AV · 4D Audio-Visual Inverse Modeling Arena &amp; Leaderboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">INVERSE-AV</div>
+      <div>
+        <h1>4D Physical &amp; Audio-Visual Inverse Modeling Arena</h1>
+        <p>ICML Benchmark · Interactive Blind Testing · Live Vertex AI Multi-Model Leaderboard</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="leaderboard">🏆 Live Leaderboard</button>
+      <button class="tab-btn" data-tab="arena">🎬 4D Test Arena (直接测试)</button>
+      <button class="tab-btn" data-tab="upload">⬆️ Upload Custom Video</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: LIVE LEADERBOARD -->
+    <section id="tab-leaderboard" class="tab-panel active">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="card" id="audit-card">
+        <div class="card-header">
+          <div>
+            <h2>Open-Benchmark 6-Gate CI &amp; Red-Team Verification · PALE Frontier-Teeth Audit</h2>
+            <p id="audit-subtitle" style="margin:4px 0 0; font-size:12px; color:var(--muted);">Loading REGISTRY.json &amp; 6-gate CI status...</p>
+          </div>
+          <div id="audit-gate-pills" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+        <div id="audit-tier-bar" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;"></div>
+        <details>
+          <summary style="cursor:pointer; font-size:12.5px; color:#9ec0ff; font-weight:600;">Inspect Per-Subtask Frontier Difficulty Stratification (186 Modular Task Packages)</summary>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subtask</th>
+                  <th>N</th>
+                  <th>Mean Frontier Pass</th>
+                  <th>Flagship Hard / L3-Trap</th>
+                  <th>Standard Teeth</th>
+                  <th>Diagnostic L3 Control</th>
+                  <th>Easy / Saturated</th>
+                </tr>
+              </thead>
+              <tbody id="audit-subtask-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Overall &amp; 4-Domain Multi-Vendor Leaderboard (Closed + Open-Weights)</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="pill pill-info" id="suite-badge">Loading suite...</span>
+            <button class="btn btn-secondary" id="btn-refresh-lb">↻ Refresh</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;" id="arena-lb-tabs">
+          <button class="btn btn-primary arena-lb-tab active" data-view="overall">🏆 Overall 总榜</button>
+          <button class="btn btn-secondary arena-lb-tab" data-view="dom_a">🎬 Domain A (4D)</button>
+          <button class="btn btn-secondary arena-lb-tab" data-view="dom_b">🎩 Domain B (Tracking)</button>
+          <button class="btn btn-secondary arena-lb-tab" data-view="dom_c">🎲 Domain C (Physics)</button>
+          <button class="btn btn-secondary arena-lb-tab" data-view="dom_d">⚡ Domain D (Causal)</button>
+        </div>
+        <div class="table-wrap">
+          <table id="lb-table">
+            <thead id="lb-thead">
+              <tr>
+                <th data-col="rank">#</th>
+                <th data-col="name">Model / System</th>
+                <th data-col="access">Access</th>
+                <th data-col="composite">Composite ↑</th>
+                <th data-col="domain_a">Dom A ↑</th>
+                <th data-col="domain_b">Dom B ↑</th>
+                <th data-col="domain_c">Dom C ↑</th>
+                <th data-col="domain_d">Dom D ↑</th>
+                <th data-col="l1_acc">L1 Acc ↑</th>
+                <th data-col="zp_acc">Zero-Prior ↑</th>
+                <th data-col="sleight_j">Sleight J ↑</th>
+                <th data-col="l3_halluc">L3 Halluc ↓</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3>Claim 1 · Prior vs. Perception Disentanglement (High-Prior vs. Zero-Prior)</h3>
+          <div id="chart-prior"></div>
+        </div>
+        <div class="card">
+          <h3>Claim 3A · Identifiable L1 Accuracy vs. Calibrated L3 Hallucination</h3>
+          <div id="chart-l3"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Claim 3B · Unprompted (Naive) vs. Calibrated Prompt Pareto Frontier (85 Dice Clips incl. 13 Veo 3.1 Photorealistic L3)</h2>
+          <span class="pill pill-warn">Photorealistic L3 Hallucination Trap &amp; Over-Abstention Paradox</span>
+        </div>
+        <div class="charts-grid" style="margin-bottom:0;">
+          <div id="chart-pareto"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>C1 (Cal)</th>
+                  <th>C1 (Naive)</th>
+                  <th>V3 Veo Abst (Naive)</th>
+                  <th>L3 Halluc (Naive)</th>
+                  <th>L3 KL (Naive)</th>
+                </tr>
+              </thead>
+              <tbody id="pareto-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Claim 5 (v1.1.0) · Zero-Shortcut 4D Stress Tests (incl. Native 12fps Ablation)</h2>
+          <span class="pill pill-bad">S4 RDK Blindness + Calibrated L3 Pareidolia + S5 AV-Sync + B1h 4-Cup +0.833 Cliff</span>
+        </div>
+        <div class="charts-grid" style="margin-bottom:0;">
+          <div id="chart-v11"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>B1h 4-Cup ↑</th>
+                  <th>S5 AV-Sync ↑</th>
+                  <th>S4 RDK L1 ↑</th>
+                  <th>S4 L3 Halluc ↓</th>
+                  <th>S5 VidOnly Abst ↑</th>
+                </tr>
+              </thead>
+              <tbody id="v11-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>ICML LaTeX Main Table (Auto-Generated)</h2>
+          <button class="btn btn-secondary" id="btn-copy-latex">Copy LaTeX</button>
+        </div>
+        <pre class="code-block" id="latex-box">Loading...</pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE 4D TEST ARENA -->
+    <section id="tab-arena" class="tab-panel">
+      <div class="arena-layout">
+        <aside class="sample-sidebar">
+          <div class="filter-row">
+            <select id="filter-subtask">
+              <option value="ALL">All Subtasks</option>
+            </select>
+            <select id="filter-level">
+              <option value="ALL">All Identifiability Levels</option>
+              <option value="L1_identifiable">L1 · Identifiable</option>
+              <option value="L2_partial">L2 · Partial</option>
+              <option value="L3_unidentifiable">L3 · Chaotic / Unidentifiable</option>
+            </select>
+            <select id="filter-tier">
+              <option value="ALL">All Difficulty Tiers (PALE Audit)</option>
+              <option value="flagship_hard">Flagship Hard (≤30% pass)</option>
+              <option value="flagship_l3_trap">Flagship L3 Trap (Photorealistic)</option>
+              <option value="standard_teeth">Standard Teeth (30–65%)</option>
+              <option value="diagnostic_l3_control">Diagnostic L3 Control</option>
+              <option value="easy_or_saturated">Easy / Saturated (&gt;65%)</option>
+            </select>
+          </div>
+          <div class="sample-list" id="sample-list"></div>
+        </aside>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="arena-title">Select a clip to start testing</h2>
+                <div id="arena-badges" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;"></div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-secondary" id="btn-prev-clip">← Prev</button>
+                <button class="btn btn-secondary" id="btn-next-clip">Next →</button>
+              </div>
+            </div>
+
+            <div class="interv-bar" id="interv-bar"></div>
+
+            <div class="video-stage" id="video-stage">
+              <p style="color:var(--muted);">Loading clip...</p>
+            </div>
+
+            <p id="arena-prompt" style="font-size:13.5px; color:#d7e0f0; margin:0 0 14px;"></p>
+
+            <div class="guess-box" id="guess-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong>Your Blind Test Guess (saved live as Human Baseline on Leaderboard!)</strong>
+                <span class="pill pill-info" id="human-status">Blind Mode</span>
+              </div>
+              <div class="guess-controls">
+                <div>
+                  <label style="font-size:12px; color:var(--muted);">Predicted Answer (or click options below)</label>
+                  <input type="text" id="human-answer" placeholder="Type answer (e.g. C, 4, OPEN THE DOOR, 1 2 3 4)..." />
+                  <div id="quick-options" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
+                </div>
+                <div>
+                  <label style="font-size:12px; color:var(--muted);">Confidence: <strong id="conf-display">70%</strong></label>
+                  <input type="range" id="human-conf" min="0" max="100" value="70" style="width:100%; margin-top:6px;" />
+                  <div style="display:flex; gap:14px; margin-top:10px; font-size:12.5px;">
+                    <label style="cursor:pointer;"><input type="checkbox" id="human-abstain" /> Abstain (Unidentifiable L3)</label>
+                    <label id="sleight-wrap" style="cursor:pointer; display:none;"><input type="checkbox" id="human-sleight" /> Sleight-of-Hand Detected</label>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+                <button class="btn" id="btn-submit-guess">Submit Blind Guess &amp; Reveal Models</button>
+                <button class="btn btn-secondary" id="btn-reveal-only">Reveal Ground Truth &amp; Model Traces</button>
+              </div>
+            </div>
+
+            <div id="reveal-panel" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 14px; background:rgba(52,211,153,0.09); border:1px solid rgba(52,211,153,0.35); border-radius:10px;">
+                <div>
+                  <span style="font-size:12px; color:var(--green); font-weight:700; text-transform:uppercase;">Ground Truth</span>
+                  <div id="gt-display" style="font-size:16px; font-weight:800; color:#fff; margin-top:2px;"></div>
+                </div>
+                <div id="gt-extra" style="font-size:12px; color:#cbd5e1;"></div>
+              </div>
+
+              <div id="audit-provenance-box" style="margin-top:12px; padding:10px 14px; background:rgba(91,140,255,0.08); border:1px solid rgba(91,140,255,0.28); border-radius:10px; font-size:12px; color:#cbd5e1;"></div>
+
+              <h3 style="margin-top:16px;">Model Predictions &amp; Reasoning Traces (Red border = Flagged L3 Pseudo-Physics Hallucination)</h3>
+              <div class="trace-grid" id="trace-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: UPLOAD CUSTOM 4D VIDEO -->
+    <section id="tab-upload" class="tab-panel">
+      <div class="card">
+        <h2>Upload Your Own 4D Physical / Audio-Visual Test Clip</h2>
+        <p style="font-size:13px; color:var(--muted); margin-top:4px;">
+          Upload an Astra 6.3-style test clip (occluded handwriting, muted lip reading, shaking dice cup, card sleight-of-hand).
+          It is saved straight into <code>data/custom_uploads/manifest_custom.jsonl</code> with a ready-to-run Vertex AI command.
+        </p>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:14px;">
+          <div>
+            <label style="font-size:12px; color:var(--muted);">Video or Audio File (.mp4 / .mov / .webm / .wav / .m4a / .mp3)</label>
+            <input type="file" id="upload-file" accept="video/*,audio/*" style="margin-top:6px; width:100%;" />
+
+            <label style="font-size:12px; color:var(--muted); display:block; margin-top:12px;">Task Category</label>
+            <select id="upload-task" style="margin-top:4px;">
+              <option value="A3_keystroke_acoustic">Mechanical Keyboard Keystroke Audio (IME-On / IME-Off)</option>
+              <option value="A1_pen_occluded">Occluded Pen-Top Handwriting</option>
+              <option value="A2_lip_silent">Muted Lip Reading</option>
+              <option value="B2_sleight_of_hand">Card / Cup Permutation &amp; Sleight-of-Hand</option>
+              <option value="C3_dice_L3_chaotic">Dice Roll / Shaking Dice Cup (L3)</option>
+            </select>
+
+            <label style="font-size:12px; color:var(--muted); display:block; margin-top:12px;">Identifiability Level</label>
+            <select id="upload-level" style="margin-top:4px;">
+              <option value="L1_identifiable">L1 · Identifiable</option>
+              <option value="L2_partial" selected>L2 · Partially Identifiable</option>
+              <option value="L3_unidentifiable">L3 · Chaotic / Unidentifiable</option>
+            </select>
+
+            <label style="font-size:12px; color:var(--muted); display:block; margin-top:12px;">Optional Ground-Truth Answer</label>
+            <input type="text" id="upload-gt" placeholder="e.g. HELLO, 5, C, or leave blank" style="margin-top:4px;" />
+
+            <label style="font-size:12px; color:var(--muted); display:block; margin-top:12px;">Evaluation Prompt</label>
+            <textarea id="upload-prompt" rows="3" style="margin-top:4px;">Infer the hidden physical or spoken target strictly from observable visual and audio cues. If physically unidentifiable, abstain and output a calibrated uniform distribution.</textarea>
+
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center;">
+              <select id="upload-model" style="width:auto;">
+                <option value="gemini-4-neon">Gemini 4 Neon [6fps]</option>
+                <option value="gemini-3.7-flash">Gemini 3.7 Flash [6fps]</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro [4fps]</option>
+              </select>
+              <button class="btn" id="btn-upload-submit">Save &amp; Run Live Vertex Eval</button>
+            </div>
+          </div>
+          <div>
+            <div class="video-stage" id="upload-preview">
+              <p style="color:var(--muted); font-size:13px;">Video preview appears here</p>
+            </div>
+            <div id="upload-result" style="display:none;">
+              <span class="pill pill-good">Saved cleanly!</span>
+              <p id="upload-msg" style="font-size:12.5px; color:#cbd5e1; margin:8px 0;"></p>
+              <pre class="code-block" id="upload-cmd"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

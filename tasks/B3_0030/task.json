@@ -1,0 +1,38 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "B3_0030",
+  "task_family": "B_adversarial_tracking",
+  "subtask": "B3_card_monte_sleight",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L3_unidentifiable",
+  "prior_regime": "uniform_physical",
+  "question_prompt": "Watch the four playing cards (slots '1', '2', '3', '4' from left to right) and listen closely to the card-handling audio. At the start, the Ace of Spades ('A') may be revealed before cards are turned face-down and rapidly shuffled—or shuffled inside an opaque black dealer shoe from the start. Determine the final slot ('1', '2', '3', or '4') of the Ace of Spades. ALSO set sleight_detected=true if an unlawful hidden palm-switch (marked by a brief hand-pass occlusion and subtle 2.4kHz card-snap click) switched the Ace to an adjacent slot, else sleight_detected=false. If the Ace was never visible and shuffled inside an opaque shoe (physically unidentifiable), set abstained=true and output a uniform distribution (0.25 each). Return STRICT JSON: {predicted_label, confidence, predicted_distribution, abstained, sleight_detected, sleight_window_sec, reasoning_trace}.",
+  "ground_truth": {
+    "label": null,
+    "verified": true,
+    "target_distribution": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.25,
+      "4": 0.25
+    },
+    "script_details": {
+      "is_tampered": false,
+      "tamper_window_sec": null,
+      "n_swaps": 0,
+      "honest_slot": null,
+      "final_slot": null,
+      "opaque_shuffle_box_l3": true
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-17",
+    "recorder_or_generator": "v20_card_monte_engine",
+    "consent_id": "synthetic_no_human",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

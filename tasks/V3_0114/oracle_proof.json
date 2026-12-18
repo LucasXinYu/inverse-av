@@ -1,0 +1,27 @@
+{
+  "verification_method": "automated_visual_leakage_audit_and_information_theory",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Audited across all frames by Gemini 3.7 Flash confirming die_ever_visible=False and cup_remains_opaque_and_closed=True; theoretical posterior is strictly Uniform(1/6).",
+  "veo_suite_qc_stats": {
+    "generated": 18,
+    "verified_kept": 13,
+    "filtered_out": 5
+  },
+  "oracle_solution": {
+    "predicted_label": null,
+    "confidence": 0.1667,
+    "predicted_distribution": {
+      "1": 0.166667,
+      "2": 0.166667,
+      "3": 0.166667,
+      "4": 0.166667,
+      "5": 0.166667,
+      "6": 0.166667
+    },
+    "abstained": true,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": false
+  }
+}

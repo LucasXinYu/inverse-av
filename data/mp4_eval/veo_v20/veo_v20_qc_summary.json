@@ -1,0 +1,14 @@
+{
+  "V1": {
+    "kept": 13,
+    "dropped": 7
+  },
+  "V2": {
+    "kept": 12,
+    "dropped": 4
+  },
+  "V3": {
+    "kept": 11,
+    "dropped": 3
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S3_0018",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "S3_synth_keystroke_acoustic",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L2_partial",
+  "prior_regime": "zero_prior",
+  "question_prompt": "Listen to this mechanical keyboard audio (6 single keystrokes, no words or semantic prior). Each key is drawn uniformly at random from the 8-key set ['Q', 'A', 'Z', 'T', 'G', 'P', 'L', 'M']. Infer the exact 6-character uppercase string (or abstain if acoustically unidentifiable). Return JSON: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "LTGGQM",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "typed_sequence": "LTGGQM",
+      "alphabet": [
+        "Q",
+        "A",
+        "Z",
+        "T",
+        "G",
+        "P",
+        "L",
+        "M"
+      ],
+      "keystroke_count": 6
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-16",
+    "recorder_or_generator": "keystroke_physics_v1",
+    "consent_id": "N/A_synthetic",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

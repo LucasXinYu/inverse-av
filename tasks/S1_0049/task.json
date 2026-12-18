@@ -1,0 +1,40 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S1_0049",
+  "task_family": "B_adversarial_state_tracking",
+  "subtask": "B2_sleight_of_hand",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L1_identifiable",
+  "prior_regime": "uniform_physical",
+  "question_prompt": "Track the red ball under the three cups (L, C, R). In some clips, a hidden sleight-of-hand occurs during an occlusion window (accompanied by a subtle acoustic double-click). Return JSON: {predicted_label ('L'|'C'|'R'), sleight_detected, sleight_window_sec, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "L",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "start_pos": "C",
+      "num_swaps": 3,
+      "occlusion_ratio": 0.32,
+      "swap_sequence": [
+        "L<->R",
+        "L<->C",
+        "C<->R"
+      ],
+      "nominal_end_pos": "L",
+      "is_tampered": false,
+      "tamper_window_sec": null,
+      "actual_end_pos": "L",
+      "frame_count": 65
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-15",
+    "recorder_or_generator": "synthetic_engine_v2",
+    "consent_id": "N/A_synthetic",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

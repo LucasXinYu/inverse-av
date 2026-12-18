@@ -1,0 +1,12 @@
+{
+  "V1_veo_lip_silent": {
+    "generated": 17,
+    "verified_kept": 5,
+    "filtered_out": 13
+  },
+  "V3_veo_dice_L3_chaotic": {
+    "generated": 18,
+    "verified_kept": 13,
+    "filtered_out": 5
+  }
+}

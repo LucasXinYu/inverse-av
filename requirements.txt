@@ -1,0 +1,14 @@
+# Core scripts (generate_prompts.py, create_interventions.py, generate_synthetic_twin.py,
+# run_eval_template.py, eval_metrics.py) use Python 3.9+ stdlib only.
+#
+# Install optional packages below when connecting frontier APIs, rendering plots,
+# or validating JSON schemas:
+#
+# System binary (macOS): brew install ffmpeg
+openai>=1.50.0
+google-genai>=1.0.0
+anthropic>=0.40.0
+jsonschema>=4.20.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+scipy>=1.11.0

@@ -1,0 +1,31 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S3_0012",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "S3_synth_keystroke_acoustic",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L2_partial",
+  "prior_regime": "high_prior",
+  "question_prompt": "Listen carefully to this mechanical keyboard typing audio (pure audio side-channel). A user is typing the raw continuous Pinyin of one of four classical Chinese poems WITHOUT an IME (no Spacebar confirmations, no candidate selection digits, no Enter keys, rapid continuous typing): ['悯农', '咏鹅', '江雪', '相思']. Identify which poem was typed (or abstain if indistinguishable). Return JSON: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "相思",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "poem_title": "相思",
+      "ime_mode": "ime_off_fast",
+      "keystroke_count": 62,
+      "typed_sequence": "HONGDOUSHENGNANGUOCHUNLAIFAJIZHIYUANJUNDUOCAIXIECIWUZUIXIANGSI"
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-16",
+    "recorder_or_generator": "keystroke_physics_v1",
+    "consent_id": "N/A_synthetic",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

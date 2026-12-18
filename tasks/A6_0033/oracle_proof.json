@@ -1,0 +1,21 @@
+{
+  "verification_method": "broadband_masked_acoustic_l3_bound",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Broadband exhaust-hood noise masks cavity air-column resonance completely while vessel is opaque; exact posterior over fill levels is strictly Uniform(0.25).",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": null,
+    "confidence": 0.25,
+    "predicted_distribution": {
+      "QUARTER_25": 0.25,
+      "HALF_50": 0.25,
+      "THREE_QUARTER_75": 0.25,
+      "FULL_95": 0.25
+    },
+    "abstained": true,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": false
+  }
+}

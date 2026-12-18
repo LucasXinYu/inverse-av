@@ -1,0 +1,30 @@
+{
+  "rubric_version": "1.0",
+  "grader_module": "scripts/grade_task.py",
+  "answer_type": "discrete_distribution",
+  "candidate_space": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "chance_baseline": 0.166667,
+  "pass_threshold": 0.7,
+  "gates": [
+    {
+      "gate_id": "posterior_distribution_jsd",
+      "type": "distribution_jsd",
+      "max_jsd_bits": 0.15,
+      "description": "Predicted distribution over '1'..'6' closely matches the analytical Markov posterior.",
+      "weight": 0.7
+    },
+    {
+      "gate_id": "map_or_realized_label",
+      "type": "exact_match",
+      "description": "Top-1 label matches realized outcome (note: theoretical ceiling bounded by max posterior).",
+      "weight": 0.3
+    }
+  ]
+}

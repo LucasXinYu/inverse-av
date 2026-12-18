@@ -1,0 +1,34 @@
+{
+  "task_id": "S4_0005",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v11_expansion/S4_rdk_kinetic_camouflage/S4_0005.mp4",
+    "sha256": "f59e494f76da1e5bc1254caecb4c50ed805398d722793fdc809fd4f6d1f6f726",
+    "bytes": 73905,
+    "fps": 12,
+    "duration_sec": 3.0,
+    "raw_audit_path": "data/mp4_eval/v11_expansion/S4_rdk_kinetic_camouflage/S4_0005.mp4",
+    "raw_audit_sha256": "f59e494f76da1e5bc1254caecb4c50ed805398d722793fdc809fd4f6d1f6f726"
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "S4_0005__fps_2",
+      "intervention": "fps_2",
+      "intervention_meta": {
+        "effective_fps": 2
+      },
+      "mp4_path": "data/mp4_eval/v11_expansion/interventions/S4_0005__fps_2.mp4",
+      "sha256": "3aa460834f89e81261cafc4c39be6f8748fc388aa6e17e4f6c3641f52013968e",
+      "bytes": 74046
+    },
+    {
+      "sample_id": "S4_0005__static_single_frame",
+      "intervention": "static_single_frame",
+      "intervention_meta": {
+        "frozen_frame_index": 18
+      },
+      "mp4_path": "data/mp4_eval/v11_expansion/interventions/S4_0005__static_single_frame.mp4",
+      "sha256": "0429b8835722a30d91731a31f19892a87ab4d82193d23eef2370ec0523281781",
+      "bytes": 74756
+    }
+  ]
+}

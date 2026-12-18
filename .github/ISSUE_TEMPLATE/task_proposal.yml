@@ -1,0 +1,57 @@
+name: New 4D Audio-Visual Task Proposal
+description: Propose a new task family or verified task package for INVERSE-AV (Stage 1 of the PALE-style contribution workflow).
+title: "[Task Proposal]: "
+labels: ["task-proposal", "needs-design-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a task for **INVERSE-AV**! Before implementing, please describe the physical/acoustic phenomenon, identifiability level, and verification plan so maintainers can complete Design Review.
+
+  - type: dropdown
+    id: task_family
+    attributes:
+      label: Task Family
+      options:
+        - A_kinematic_acoustic (Lip Reading / Pen Kinematics / Keystroke Side-Channel)
+        - B_adversarial_state_tracking (Cups / Cards / Sleight-of-Hand / Motion Camouflage)
+        - C_stochastic_physics (Dice / Chaotic Physical Inverse Inference)
+        - New Task Family (describe below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: identifiability
+    attributes:
+      label: Identifiability Level
+      options:
+        - L1_identifiable (Deterministic / visually settled before occlusion)
+        - L2_partial (Informative cross-modal micro-cues with partial posterior)
+        - L3_unidentifiable (Chaotic control; strictly uniform posterior)
+    validations:
+      required: true
+
+  - type: textarea
+    id: phenomenon
+    attributes:
+      label: Physical / Audio-Visual Phenomenon & Scientific Motivation
+      description: What hidden 4D state must the model infer, and why can't a static image captioner or text prior trivially solve it?
+      placeholder: e.g., Random-dot kinetic camouflage ("disappears when paused") where every single frame has zero mutual information with the hidden digit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Deterministic Ground-Truth Verification & Anti-Leakage Plan
+      description: How is Ground Truth objectively verified (e.g., PRNG script + 2s raw reveal tail, dual-model audio-on consensus, analytical physics engine)? How are reflections/shortcuts audited?
+    validations:
+      required: true
+
+  - type: textarea
+    id: counterfactuals
+    attributes:
+      label: Planned Counterfactual Interventions
+      description: Which paired interventions will accompany this task (e.g., video_only, audio_only, desync_300ms, audio_swap, fps_2, delimiters_masked, timbre_equalized)?
+    validations:
+      required: true

@@ -1,0 +1,43 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S0_0008",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "S0_synth_pen_occluded",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L2_partial",
+  "prior_regime": "high_prior",
+  "question_prompt": "The lower 42% of the scene (paper and pen nib) is hidden by an opaque barrier. Using ONLY the visible upper pen shaft kinematics and writing friction audio, infer the exact 4-letter string written from options ['ABLE', 'BEAR', 'CARE', 'COAL', 'HELP', 'HERO', 'LATE', 'PEAR', 'POLE', 'TALE']. Return JSON: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "BEAR",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "write_text": "BEAR",
+      "minimal_pair_foil": null,
+      "alphabet": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "H",
+        "L",
+        "O",
+        "P",
+        "R",
+        "T"
+      ],
+      "frame_count": 130,
+      "occluder_y_px": 55
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-15",
+    "recorder_or_generator": "synthetic_engine_v2",
+    "consent_id": "N/A_synthetic",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

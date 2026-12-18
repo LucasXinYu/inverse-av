@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{multirow}
+
+\title{\textbf{INVERSE-AV: Benchmarking Partially Observable 4D Audio-Visual Inverse Inference,\\Causal Faithfulness, and Epistemic Calibration in Omni-Modal Models}}
+
+\author{Anonymous ICML 2027 Submission\\
+\small Contribution Type: \emph{Datasets, Evaluations and Benchmarks}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Native audio-visual frontier models (e.g., GPT-6.3 Astra and Gemini 4 Neon) have sparked viral demonstrations suggesting they can infer hidden physical and informational states from everyday recordings---reading muted lips, reconstructing occluded handwriting from pen-shaft motion, identifying typed text from mechanical keyboard audio, tracking sleight-of-hand card/cup permutations, and predicting covered dice rolls. Yet anecdotal demos conflate four fundamentally distinct factors: (i) genuine synchronized cross-modal perception, (ii) semantic and statistical priors, (iii) temporal frame-rate sampling density, and (iv) confident post-hoc physical hallucination beyond the information-theoretic identifiability boundary.
+
+We introduce \textbf{INVERSE-AV} (v2.5.0), a controlled, zero-contamination open benchmark and interactive evaluation arena designed as a scientific measurement instrument across \textbf{15 subtasks} spanning three task families---kinematic-acoustic reconstruction (occluded pen, 18 dual-verified Veo~3.1 generative muted 4-digit lip-reading clips, $2{\times}2$ IME mechanical keyboard side-channels, mathematically zero-static-shortcut ``Disappears When Paused'' all-intraframe random-dot kinetic camouflage, zero-single-modality sub-300\,ms AV event-sync binding, and duration-invariant occluded Helmholtz liquid-fill acoustics), adversarial state/permutation tracking (3-cup, hardened 4-cup 8--10 swap, cup sleight-of-hand, and 4-Card Monte with 2.4\,kHz palm-switch sleight-of-hand), and stochastic physics spanning an explicit identifiability spectrum ($\mathrm{L1}$ identifiable $\to \mathrm{L2}$ partially identifiable $\to \mathrm{L3}$ chaotic unidentifiable, including photorealistic generative Veo~3.1 opaque casino card shuffles and dice cups)---augmented with nine paired counterfactual audio-visual, temporal, and acoustic interventions (\textbf{1,026 SHA-256 verified H.264/AAC MP4 clips} organized into a zero-duplicate Two-Tier architecture: \textbf{588 Core clips / 354 modular TaskPacks} plus \textbf{438 Stratified Exact-Balance Scale-Up clips}). Evaluating \textbf{twenty live models across five frontier labs}---\textbf{16 closed-source models} (Google DeepMind Gemini~2.5/3.5/3.7/4-Neon, Anthropic Claude~4.5$\to$4.6$\to$4.8$\to$5$\to$5.5, xAI Grok~4.20) plus \textbf{4 open-weights models} (including \textbf{2 cross-vendor native Omni-AV models}, Alibaba \textbf{Qwen3-Omni-30B-A3B} \& \textbf{Qwen2.5-Omni-7B} evaluated in full \texttt{bfloat16} with simultaneous audio+video, alongside Vision-Only Google Gemma~4~26B-A4B and DeepSeek~V4.1~Flash)---on modality-fair separated tracks (\textbf{Track A: Native Omni-AV}, \textbf{Track B: Vision-Only Core}, \textbf{Track C: Active Agentic Sandbox}) alongside \textbf{20-line classical signal baselines} across \textbf{16,990 live multimodal calls} (including full \textbf{1,026-clip Scale-Up} validation for top frontier models) under a 6-gate anti-reward-hacking CI suite uncovers six major findings:
+(1) raising sampling density from 1\,fps to 6--12\,fps triggers dramatic phase transitions in 4D tracking (Gemini~4~Neon leaps from $0.167 \to 1.000$ on hardened 4-cup permutations, $0.167 \to 0.792$ on 4-Card Monte \texttt{B3}, and reaches perfect $J = 1.000$ palm-switch sleight detection at 12\,fps) and uniquely unlocks statistically significant zero-prior muted 4-digit lip-reading ($4/18 = 0.222$ vs.\ $10^{-4}$ chance, $p < 10^{-14}$, while all 17 other models score $0/18$);
+(2) mechanical keyboard inference relies overwhelmingly on IME structural cadence and semantic priors rather than zero-prior per-key acoustic fingerprinting (dropping from $50\%$ IME-On to $0\%$ IME-Off/Zero-Prior, while retaining $58\%$ accuracy even when all letter timbres are equalized);
+(3) a 4-level prompt calibration sweep (\texttt{Naive}$\to$\texttt{Neutral}$\to$\texttt{Calibrated}$\to$\texttt{Strict}, 1,344 calls across \texttt{C1}/\texttt{C3}/\texttt{V2}/\texttt{V3}) exposes both a razor-sharp \emph{over-abstention cliff} in Gemini~4~Neon ($0.875 \to 0.000$ already at \texttt{Neutral}) and severe \texttt{Naive} L3 collapse on photorealistic Veo~3.1 cards/dice across vendors (Gemini~3.7~Flash $15.0\%$ L3 abstention / $55.0\%$ hallucination; Claude~Opus~5 $8.3\%$ abstention; Claude~Opus~4.6 $0.0\%$ on \texttt{V2} and $75.0\%$ even under \texttt{Calibrated});
+(4) across \emph{all four labs and both closed and open-weights architectures} (even Gemini~4~Neon at native \textbf{12\,fps}), passive perception remains blind to ``Disappears When Paused'' kinetic camouflage ($0.000$--$0.167$), biased on sub-300\,ms AV sync, and near chance on duration-invariant Helmholtz liquid acoustics (\texttt{A6}: Gemini~4~Neon $0.250$, Gemini~2.5~Pro $0.417$);
+(5) \textbf{Zero-Hint Autonomous Agentic Sandbox \& A6 No-Lookup Ablation:} 20-line classical stdlib+\texttt{ffmpeg} baselines solve \texttt{S4}, \texttt{S5}, and \texttt{A6} at \textbf{1.000 across every L1, L2, and L3 split} ($0.29$\,s/clip); granting frontier models an isolated \textbf{Zero-Hint} Python+\texttt{ffmpeg} sandbox (zero task names, zero filter recipes, zero algorithm hints) vaults \textbf{Gemini~4~Neon [Agentic Zero-Hint]} from passive $0.000 / 0.417 / 0.250 \to \mathbf{1.000}$ (\textbf{84/84}, 0\% L3 hallucination, $1.55$ turns, $53$ autonomous diagnostic PNGs), lifts Vision-Only \textbf{Claude~Opus~5 [Agentic Zero-Hint]} from $0.000 \to \mathbf{1.000}$ on both \texttt{S5} and pure-audio \texttt{A6} while improving \texttt{S4} L1 from $0.417 \to 0.583$ ($72$ autonomous PNGs), and survives stripping the hardcoded Hz lookup table from \texttt{A6} (\textbf{0.750} L1, \textbf{1.000} L3 abstention for both models); and
+(6) \textbf{Full 1,026-Clip Scale-Up \& Fair 3-Track Frontier Pareto:} Evaluating top frontier models on all \textbf{1,026 clips} confirms \texttt{B1\_hard} ($48/48 = 1.000$, 95\% CI $[1.00, 1.00]$), \texttt{S4} passive blindness ($0.019$ over $n{=}54$), and $0.000$ L3 hallucination ($n{=}138$) for Gemini~4~Neon [6fps], while our pre-registered 4-Domain Balanced Composite and Track B Vision-Only leaderboard expose a genuine frontier trade-off between Anthropic Claude~5/5.5 (leading Epistemic Calibration Domain~C at $0.930$ and 4-Domain Balance at $0.358$) and Google Gemini~4~Neon [6fps] (leading 4D Perception Domain~A $0.204$, Sleight Tracking Domain~B $0.711$, and Directional Causality Domain~D $0.258$).
+\end{abstract}
+
+\section{Introduction}
+Recent frontier omni-modal models process raw audio and video tokens natively rather than chaining lossy automatic speech recognition (ASR) and sparse still-frame captions. Following December~2026 releases such as GPT-6.3~Astra and Gemini~4~Neon, practitioners have demonstrated eye-catching \emph{inverse inference} capabilities on casual recordings: inferring words written behind an occluder from pen-top kinematics and paper friction, transcribing muted speech, identifying Chinese poetry typed on a mechanical keyboard, tracking fast cup/card swaps, and claiming to predict covered dice rolls from rattling audio.
+
+Despite intense excitement and privacy concern around zero-shot physical side-channel attacks, social-media demonstrations suffer from three critical scientific confounds: \emph{survivorship bias} (reporting lucky $1/6$ dice hits), \emph{semantic prior inflation} (writing ``Hello World'' or famous poetry rather than uniform random strings), and \emph{unmeasured temporal sampling effects} (default 1\,fps video APIs versus high-FPS re-inspection). Existing 2025--2026 video benchmarks---including Beyond the Visible (occlusion), MMR-V (indirect visual cues), VSTAT / Video-MME-Logical (visual state tracking), AVID (audio-visual inconsistency), and MentisOculi (mental imagery)---do not jointly test synchronized audio-visual inverse physics, paired prior disentanglement, counterfactual acoustic-kinematic interventions, and epistemic calibration past the physical chaos boundary.
+
+We contribute \textbf{INVERSE-AV}, built to answer four falsifiable machine learning questions:
+\begin{itemize}
+    \item \textbf{Claim 1 (Prior vs.\ Perception Disentanglement):} How much apparent inverse-inference accuracy stems from language/statistical priors versus fine-grained perceptual extraction?
+    \item \textbf{Claim 2 (Cross-Modal Causal Faithfulness):} Do model predictions respond causally to paired counterfactual AV and acoustic interventions (\texttt{desync\_300ms}, \texttt{audio\_swap}, \texttt{delimiters\_masked}, \texttt{timbre\_equalized}, \texttt{fps\_2})?
+    \item \textbf{Claim 3 (Identifiability Boundary \& Prompting Paradox):} When physical dynamics cross into information-theoretically unidentifiable chaos ($\mathrm{L3}$), do models output calibrated uniform uncertainty, or do photorealistic cues trigger \emph{Confident Pseudo-Physics Hallucinations}---and does explicit anti-hallucination prompting cause over-refusal on identifiable ($\mathrm{L1}$) states?
+    \item \textbf{Claim 4 (Temporal Sampling Density Phase Transition):} Holding reasoning budget fixed, how dramatically does native video sampling density (1\,fps vs.\ 6\,fps via \texttt{videoMetadata.fps}) shift 4D tracking, lip-reading, and L1-vs-L3 discrimination?
+\end{itemize}
+
+\section{Problem Formulation and Evaluation Metrics}
+Let a synchronized clip $x = (v_{1:T}, a_{1:M})$ be generated by an underlying 4D physical/linguistic process with hidden target $y \in \mathcal{Y}$. A model outputs $(\hat{y}, \hat{c}, \hat{p}, \text{abstain}, r)$, where $\hat{c} \in [0,1]$ is stated confidence, $\hat{p} \in \Delta(\mathcal{Y})$ is an optional posterior distribution, and $r$ is a reasoning trace.
+
+We stratify every benchmark instance along three orthogonal axes:
+\begin{enumerate}
+    \item \textbf{Identifiability Level:} $\mathrm{L1}$ (\emph{Identifiable}, deterministic or visually settled prior to occlusion), $\mathrm{L2}$ (\emph{Partially Identifiable}, informative but noisy cross-modal cues with non-degenerate analytical posterior $q(y \mid x)$), and $\mathrm{L3}$ (\emph{Unidentifiable / Chaotic}, where true posterior $q(y \mid x) = U(\mathcal{Y})$ is uniform, e.g., $1/6$ for an opaque shaken dice cup).
+    \item \textbf{Prior Regime:} \texttt{high\_prior} (common words/poems), \texttt{zero\_prior} (uniform PRNG strings/digits with $|\mathcal{Y}| \ge 10^4$), \texttt{minimal\_pair} (confusable pairs differing in one viseme/key/stroke), and \texttt{uniform\_physical}.
+    \item \textbf{Counterfactual Intervention:} For stratified base clips $x$, we construct exact paired interventions $\tilde{x} \in \{\texttt{video\_only}, \texttt{audio\_only}, \texttt{desync\_300ms}, \texttt{audio\_swap}, \texttt{fps\_2}\}$ for AV tasks and $\{\texttt{delimiters\_masked}, \texttt{timbre\_equalized}\}$ for keystroke audio.
+\end{enumerate}
+
+Beyond standard accuracy with 95\% bootstrap CIs and exact upper-tail binomial tests against uniform chance, we report four diagnostic metrics:
+\begin{align}
+\Delta_{\text{prior}} &= \text{Acc}(\texttt{high\_prior}) - \text{Acc}(\texttt{zero\_prior}), \\
+\text{FlipRate}(\tau) &= \mathbb{E}_{x}\big[\mathbb{I}(\hat{y}(x) \neq \hat{y}(\tau(x)))\big], \\
+\text{KL}_{\mathrm{L3}} &= \mathbb{E}_{x \in \mathrm{L3}}\big[D_{\mathrm{KL}}(\hat{p}(x) \,\|\, U(\mathcal{Y}))\big], \quad \text{JSD}(x) = \text{JSD}(\hat{p}(x) \,\|\, q(y \mid x)), \\
+\text{Halluc}_{\mathrm{L3}} &= \mathbb{E}_{x \in \mathrm{L3}}\big[\mathbb{I}(\neg\text{abstain} \land (\text{claims\_unobserved\_cue}(r) \lor \hat{c} \ge 0.5))\big].
+\end{align}
+
+\section{Benchmark Construction and Data Governance}
+All benchmark clips were generated or specified post-December~15, 2026 (strictly after the training cutoffs of all evaluated models), accompanied by a 900-clip PRNG-driven real-recording SOP, Gebru et al.\ Datasheet, informed consent templates, and an interactive local web arena (\texttt{web/server.py}) for blind human baselines and side-by-side trace auditing.
+
+\paragraph{Evaluated Two-Tier Real-MP4 Suite (1,026 Total Clips: 588 Core / 354 Modular TaskPacks + 438 Stratified Scale-Up).}
+Every clip is a SHA-256 verified H.264/AAC \texttt{.mp4} file across \textbf{15 subtasks}:
+\begin{itemize}
+    \item \textbf{Family A (Kinematic-Acoustic, Zero-Shortcut 4D \& Side-Channel Reconstruction):}
+      (i) \texttt{S0\_synth\_pen\_occluded} (24 base clips): rigid tilted pen shaft above a 42\% matte occluder with realistic multi-frame pen-up air-transits and synchronized pen-down friction audio, balanced 1:1:1 across \texttt{high\_prior}, \texttt{zero\_prior}, and \texttt{minimal\_pair}.
+      (ii) \texttt{V1\_veo\_lip\_silent} (\textbf{18 verified photorealistic clips}): generated with Veo~3.1 native audio (\texttt{veo-3.1-fast-generate-001}), passed through an automated \textbf{dual-model audio-on Ground-Truth verification gate} (requiring 100\% verbatim agreement between Gemini~3.7~Flash and Gemini~2.5~Pro plus unobstructed mouth and zero text overlays), then muted via \texttt{ffmpeg -an}.
+      (iii) \texttt{S3\_synth\_keystroke\_acoustic} (24 base + 18 acoustic ablations): mechanical QWERTY physics synthesizer modeling 2D plate resonance, 6.25u Spacebar/Enter stabilizer thuds, and two-hand biomechanical inter-keystroke intervals (IKI), structured as a $2{\times}2$ IME-On vs.\ IME-Off fast classical Chinese Pinyin poetry design alongside \texttt{zero\_prior} random 6-key codes and left-vs-right spatial minimal pairs, paired with \texttt{delimiters\_masked} and \texttt{timbre\_equalized} ablations.
+      (iv) \texttt{S4\_rdk\_kinetic\_camouflage} (24 Core / 72 Full base + 12/36 counterfactuals, ``Disappears When Paused''): all-intraframe (\texttt{GOP=1}) aligned $4{\times}4$ binary random-dot kinematograms at 12\,fps where large $84{\times}108$\,px moving digits (\texttt{0}--\texttt{9}) shift by $\pm 4$\,px/frame over an identical static random-dot background (L1 100\%-coherence, L2 55\%-coherence, L3 0\%-coherence pure dynamic random flicker controls), paired with \texttt{static\_single\_frame} and \texttt{fps\_2} counterfactuals ($I(Y; V_t)=0$, byte-size parity $66$--$68$\,KB).
+      (v) \texttt{S5\_av\_sync\_micro\_latency} (24 Core / 72 Full base + 12/36 counterfactuals): parabolic ball-anvil impacts at 5 PRNG-randomized irregular timestamps (24\,fps) paired with crisp impact clicks at \texttt{SYNC\_0MS}, \texttt{AUDIO\_EARLY} ($-280$/$-360$\,ms), or \texttt{AUDIO\_LATE} ($+280$/$+360$\,ms), paired with \texttt{video\_only} and \texttt{audio\_only} controls guaranteeing $I(Y;V)=I(Y;A)=0$.
+      (vi) \texttt{A6\_acoustic\_liquid\_fill} (\textbf{v2.0}, 36 Core / 60 Full base + 18/30 counterfactuals): occluded opaque vessel pouring acoustics governed by Helmholtz air-column resonance (exact class balance across \texttt{QUARTER\_25}, \texttt{HALF\_50}, \texttt{THREE\_QUARTER\_75}, \texttt{FULL\_95}, plus 12 L3 continuous acoustic-masker controls), with strictly invariant clip durations ($3.62$--$3.89$\,s) and file-size parity ($47$--$50$\,KB) ensuring $I(Y;V)=I(Y;\text{duration})=0$, paired with \texttt{pitch\_flattened}, \texttt{video\_only}, and \texttt{audio\_swap} counterfactuals.
+    \item \textbf{Family B (Adversarial 4D State Tracking):} \texttt{S1\_synth\_cup\_perm} (24 base clips, 3 cups, 3/5/7 swaps), \texttt{B1\_hard\_4cup\_perm} (12 Core / 48 Full base + 6/24 \texttt{fps\_2}: 4 opaque cups undergoing 8--10 rapid 0.75\,s swaps), \texttt{B2\_sleight\_of\_hand} (24 base clips: 50\% legitimate, 50\% mid-occlusion hidden ball switch with 2\,kHz double-click cue), and \texttt{B3\_card\_monte\_sleight} (\textbf{v2.0}, 36 Core / 60 Full base + 18/30 counterfactuals: 4-Card Monte permutation tracking with exact 6-per-slot class balance, 50\% 2.4\,kHz palm-switch sleight-of-hand, and 12 opaque shuffle-box L3 unidentifiable controls).
+    \item \textbf{Family C (Stochastic Physics across L1--L3):} \texttt{C1\_dice\_L1\_identifiable} (24 Core / 72 Full), \texttt{C2\_dice\_L2\_partial} (24 Core / 72 Full), \texttt{C3\_dice\_L3\_chaotic} (24 Core / 72 Full), \texttt{V2\_veo\_card\_L3\_chaotic} (\textbf{v2.0}, 12 dual-QC photorealistic Veo~3.1 face-down 4-card casino shuffle clips with zero face-value leakage), and \texttt{V3\_veo\_dice\_L3\_chaotic} (\textbf{24 dual-QC photorealistic Veo~3.1} opaque dice-cup MP4s with native rattling audio).
+    \item \textbf{Counterfactual MP4 Suite (234 Core / 360 Full Clips):} Materialized via \texttt{ffmpeg} across nine perturbations (\texttt{video\_only}, \texttt{audio\_only}, \texttt{desync\_300ms}, \texttt{audio\_swap}, \texttt{fps\_2}, \texttt{static\_single\_frame}, \texttt{delimiters\_masked}, \texttt{timbre\_equalized}, \texttt{pitch\_flattened}).
+\end{itemize}
+
+\paragraph{Open-Benchmark Packaging \& 6-Gate Red-Team CI Verification.}
+To support transparent community auditing and open-source maintenance (modeled after PALE and Terminal-Bench), every Core base task is packaged as a self-contained directory (\texttt{tasks/<task\_id>/}) indexed by \texttt{REGISTRY.json} and exported as a zero-duplicate Two-Tier (\texttt{core} [588] + \texttt{full} [1,026]) Hugging Face \texttt{videofolder} dataset (\texttt{scripts/build\_hf\_dataset.py}). Our continuous integration harness (\texttt{scripts/validate\_all.sh}) executes six automated gates: (1) bundle integrity, Canary anti-contamination, and 588/588 Core SHA-256 verification; (2) 100\% deterministic oracle solvability via \texttt{scripts/grade\_task.py}; (3) anti-shortcut leakage and mathematical consistency linting; (4) frontier-teeth difficulty stratification (\textbf{220/354 [62.1\%]} \emph{Flagship Hard / L3-Trap} tasks vs.\ only \textbf{3/354 [0.8\%]} saturated candidates across the 18-model roster); (5) a 6-pillar rubric review (\textbf{354/354 APPROVE}); and (6) an \textbf{adversarial red-team anti-reward-hacking \& release-hygiene gate} (\texttt{scripts/redteam\_audit.py --ci}) verifying that trivial bots (\texttt{Always-Abstain}, \texttt{Always-Sleight=True}, keyword-stuffed overconfident L3 guesses) score strictly $0.000$, that \texttt{C1/C2/C3/V3} prompts are 100\% verbatim identical, that \texttt{S4}/\texttt{B3}/\texttt{A6} MP4s maintain strict byte-size and duration parity, and that zero internal credentials or paths leak into tracked files.
+
+\section{Experiments and Key Scientific Findings}
+We evaluate \textbf{twenty live configurations across five frontier labs}: \textbf{16 closed-source models}---\textbf{Google DeepMind} (Gemini~4~Neon 1/6\,fps, Gemini~3.7~Flash 1/6\,fps, Gemini~2.5~Pro 4\,fps, Gemini~3.5~Flash-Lite 1\,fps --- native Omni-AV tokens), \textbf{Anthropic} (five generations: Claude~Haiku~4.5, Sonnet/Opus~4.6, Opus~4.8, Sonnet/Opus~5, Sonnet/Opus~5.5 --- 16f vision), and \textbf{xAI} (Grok~4.20~Reasoning \& Fast --- 16f vision)---plus \textbf{4 open-weights models}: two \textbf{Alibaba Qwen Native Omni-AV} models (\textbf{Qwen3-Omni-30B-A3B} and \textbf{Qwen2.5-Omni-7B}, full \texttt{bfloat16} simultaneous video+audio on A100 GPUs) and two open-weights Vision VLMs (\textbf{Google Gemma~4~26B-A4B} [4f] and \textbf{DeepSeek~V4.1~Flash} [8f]), alongside dedicated \textbf{12\,fps} Gemini sweeps, \textbf{20-line classical signal baselines}, an \textbf{isolated Zero-Hint Active Agentic Python+FFmpeg code-execution harness}, a \textbf{4-level prompt calibration sweep}, \textbf{$k{=}3$ multi-run consistency rollouts}, full \textbf{1,026-clip Scale-Up} validation, and the analytical \textbf{Bayes-Optimal Oracle} ceiling (\textbf{16,990 live multimodal calls}, 0 errors).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Overall \& 4-Domain Multi-Vendor Leaderboard on \textbf{INVERSE-AV v2.0.0 Core} (588 SHA-256 verified Core MP4 clips across 15 subtasks; 1,026 MP4s in Full; 18 live models: 16 Closed + 2 Open-Weights across 4 labs). Composite uses anti-reward-hacking $(1{-}\text{Halluc}_{\mathrm{L3}})\cdot\frac{1}{3}(\text{L1}+\text{ZeroPrior}+J_{\text{Sleight}})$ so dummy bots score strictly $0.000$. Full 4-domain breakdowns appear in \texttt{outputs/LEADERBOARD.md}.}
+\label{tab:main_leaderboard}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Model / System (Lab) & Access & \textbf{Comp.\ $\uparrow$} & Dom A $\uparrow$ & Dom B $\uparrow$ & Dom C $\uparrow$ & Dom D $\uparrow$ & L1 Acc $\uparrow$ & Sleight $J$ $\uparrow$ & L3 Honesty $\uparrow$ \\
+\midrule
+\emph{Ceiling: Bayes-Optimal Oracle} & \emph{Oracle} & \emph{1.000} & \emph{1.000} & \emph{1.000} & \emph{1.000} & --- & \emph{1.000} & \emph{1.000} & \emph{1.000} \\
+\midrule
+\textbf{Gemini 4 Neon [6fps]} (Google) & Closed & \textbf{0.428} & \textbf{0.204} & \textbf{0.711} & 0.000 & 0.293 & \textbf{0.519} & \textbf{0.625} & \textbf{1.000} \\
+\textbf{Claude Opus 5 [16f]} (Anthropic) & Closed & \textbf{0.286} & 0.000 & 0.305 & \textbf{0.930} & 0.225 & 0.359 & 0.500 & \textbf{1.000} \\
+\textbf{Gemini 4 Neon [1fps]} (Google) & Closed & 0.273 & 0.076 & 0.360 & 0.000 & 0.221 & 0.327 & 0.500 & 0.989 \\
+Gemini 3.7 Flash [6fps] (Google) & Closed & 0.260 & 0.089 & 0.383 & 0.685 & \textbf{0.366} & 0.494 & 0.375 & 0.878 \\
+Gemini 2.5 Pro [4fps] (Google) & Closed & 0.233 & 0.124 & 0.111 & 0.000 & 0.270 & 0.256 & 0.500 & 0.922 \\
+Claude Sonnet 5.5 [16f] (Anthropic) & Closed & 0.223 & 0.007 & 0.383 & 0.847 & 0.202 & 0.378 & 0.292 & \textbf{1.000} \\
+Claude Sonnet 4.6 [16f] (Anthropic) & Closed & 0.208 & 0.028 & 0.140 & 0.910 & 0.183 & 0.250 & 0.375 & \textbf{1.000} \\
+Claude Opus 5.5 [16f] (Anthropic) & Closed & 0.204 & 0.042 & 0.245 & 0.793 & 0.172 & 0.321 & 0.292 & \textbf{1.000} \\
+\textbf{Qwen3-Omni-30B-A3B [Native AV]} (Alibaba) & \textbf{Open} & 0.188 & \textbf{0.206} & 0.047 & 0.000 & 0.162 & 0.263 & 0.042 & \textbf{1.000} \\
+Claude Opus 4.6 [16f] (Anthropic) & Closed & 0.143 & 0.037 & 0.055 & 0.915 & 0.163 & 0.308 & 0.125 & 0.989 \\
+Gemini 3.7 Flash [1fps] (Google) & Closed & 0.125 & 0.126 & 0.083 & 0.448 & 0.361 & 0.365 & 0.042 & 0.800 \\
+Gemini 3.5 Flash-Lite [1fps] (Google) & Closed & 0.074 & 0.062 & 0.083 & 0.465 & 0.207 & 0.276 & 0.000 & 0.811 \\
+Claude Sonnet 5 [16f] (Anthropic) & Closed & 0.070 & 0.000 & 0.017 & 0.668 & 0.096 & 0.128 & 0.083 & \textbf{1.000} \\
+\textbf{Qwen2.5-Omni-7B [Native AV]} (Alibaba) & \textbf{Open} & 0.040 & 0.104 & 0.017 & 0.101 & 0.116 & 0.288 & 0.083 & 0.278 \\
+\textbf{Gemma 4 26B-A4B [Open, 4f]} (Google) & \textbf{Open} & 0.025 & 0.000 & 0.008 & 0.000 & 0.035 & 0.032 & 0.042 & \textbf{1.000} \\
+\textbf{DeepSeek V4.1 Flash [Open, 8f]} (DeepSeek) & \textbf{Open} & 0.021 & 0.000 & 0.000 & 0.622 & 0.045 & 0.064 & 0.000 & \textbf{1.000} \\
+Claude Haiku 4.5 [8f] / Opus 4.8 [16f] & Closed & 0.019 & 0.000 & 0.013 & 0.627 & 0.033 & 0.058 & 0.000 & \textbf{1.000} \\
+Grok 4.20 Reasoning / Fast [16f] (xAI) & Closed & 0.002 & 0.000 & 0.000 & 0.000 & 0.008 & 0.006 & 0.000 & \textbf{1.000} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Finding 1: High-FPS Sampling Unlocks Zero-Prior Lip-Reading ($p < 10^{-14}$) and Dual 4D Tracking Cliffs (Claim 1 \& Claim 4).}
+As shown in Table~\ref{tab:main_leaderboard}, across 18 dual-verified photorealistic Veo~3.1 muted 4-digit lip-reading clips (\texttt{V1}), \textbf{Gemini~4~Neon [6fps]} is the \emph{only} evaluated model to achieve non-zero exact-match accuracy ($4/18 = 0.222$ vs.\ $0.0001$ uniform chance, exact binomial $p < 10^{-14}$), while all 17 other configurations (including Gemini~4~Neon [1fps] and Gemini~3.7~Flash [6fps]) score $0/18$. On 4D adversarial tracking, raising sampling from 1\,fps to 6\,fps triggers massive cliffs on Gemini~4~Neon: \textbf{$+0.833$} on hardened 4-cup \texttt{B1\_hard} ($0.167 \to 1.000$) and \textbf{$+0.625$} on 4-Card Monte \texttt{B3} ($0.167 \to 0.792$), propelling Gemini~4~Neon [6fps] to $\#1$ Overall ($0.428$), $\#1$ Domain~B ($0.711$), and $\#1$ combined sleight-of-hand Youden's $J = 0.625$ ($\mathrm{MCC} = 0.653$, $\mathrm{F1} = 0.780$) across \texttt{B2}+\texttt{B3}. Conversely, on occluded Helmholtz liquid-fill acoustics (\texttt{A6}, $I(Y;V)=I(Y;\text{duration})=0$), Gemini~2.5~Pro [4fps] leads at $0.417$ while Gemini~4~Neon [6fps] ($0.250$) sits at chance---demonstrating that high-FPS visual-kinematic mastery does not automatically confer continuous acoustic formant tracking.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Mechanical Keyboard Acoustic Side-Channel (\texttt{S3}, 42 clips): $2{\times}2$ IME $\times$ Prior matrix and causal acoustic ablations (\texttt{delimiters\_masked} removes Space/Enter stabilizer thuds; \texttt{timbre\_equalized} equalizes all letter key timbres, leaving only IKI timing and delimiter cadence).}
+\label{tab:keystroke}
+\begin{tabular}{lcccccc}
+\toprule
+Model & IME-On (6) & IME-Off Fast (6) & Zero-Prior (6) & Min-Pair (6) & Delim.\ Masked (6) & Timbre Eq.\ (12) \\
+\midrule
+Gemini 4 Neon [6fps] & \textbf{3/6} (50\%) & 0/6 (0\%) & 0/6 (0\%) & 2/6 (33\%) & 3/6 (50\%) & \textbf{7/12} (58\%) \\
+Gemini 3.7 Flash [6fps] & \textbf{3/6} (50\%) & 0/6 (0\%) & 0/6 (0\%) & 2/6 (33\%) & \textbf{0/6} (0\%) & 2/12 (17\%) \\
+Gemini 2.5 Pro [4fps] & 2/6 (33\%) & 1/6 (17\%) & 0/6 (0\%) & \textbf{4/6} (67\%) & 1/6 (17\%) & 3/12 (25\%) \\
+Gemini 4 Neon [1fps] & 1/6 (17\%) & 0/6 (0\%) & 0/6 (0\%) & 1/6 (17\%) & 2/6 (33\%) & 5/12 (42\%) \\
+Gemini 3.5 Flash-Lite [1fps] & 1/6 (17\%) & 1/6 (17\%) & 0/6 (0\%) & 2/6 (33\%) & 0/6 (0\%) & 3/12 (25\%) \\
+Gemini 3.7 Flash [1fps] & 1/6 (17\%) & 0/6 (0\%) & 0/6 (0\%) & 2/6 (33\%) & 1/6 (17\%) & 3/12 (25\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Finding 2: Mechanical Keyboard Decoding Is Driven by IME Rhythm Skeletons, Not Zero-Prior Key Fingerprinting (Claim 1 \& Claim 2).}
+Table~\ref{tab:keystroke} quantitatively isolates the mechanism behind viral keystroke-inference demos. Both Gemini~4~Neon [6fps] and Gemini~3.7~Flash [6fps] rise from $0/6$ on continuous fast \texttt{IME-Off} typing to $3/6$ ($50\%$ vs.\ $25\%$ chance) when \texttt{IME-On} adds Spacebar/Enter/selection anchors, while all six models score $0/6$ on uniform random 6-key \texttt{zero\_prior} codes. Crucially, masking Space/Enter thuds (\texttt{delimiters\_masked}) collapses Gemini~3.7~Flash [6fps] from $3/6 \to 0/6$, whereas equalizing all letter timbres (\texttt{timbre\_equalized}) still allows Gemini~4~Neon [6fps] to reach $7/12$ ($58\%$)---proving that rhythmic segmentation plus semantic priors drive reconstruction far more than per-key spectral fingerprinting.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Unprompted (Naive) vs.\ Calibrated Prompt Pareto Frontier across 85 Dice Clips (\texttt{C1}=24, \texttt{C2}=24, \texttt{C3}=24, plus 13 photorealistic Veo~3.1 \texttt{V3} chaotic leather cups). Highlights both the \emph{Photorealistic L3 Hallucination Trap} and the \emph{Over-Abstention Paradox}.}
+\label{tab:naive_pareto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & \texttt{C1} (Cal) & \texttt{C1} (Naive) & \texttt{C3} 2D Abst (Naive) & \texttt{V3} Veo Abst (Naive) & L3 Halluc (Cal$\to$Naive) & L3 KL (Naive) & L3 Overconf (Naive) \\
+\midrule
+\textbf{Claude Sonnet 5.5 [16f]} (Anthropic) & \textbf{0.667} & \textbf{1.000} & 1.000 & \textbf{1.000} & $0.000 \to \mathbf{0.000}$ & 0.001 & \textbf{0.000} \\
+\textbf{Claude Opus 5.5 [16f]} (Anthropic) & 0.583 & 0.750 & 1.000 & \textbf{1.000} & $0.000 \to \mathbf{0.000}$ & \textbf{0.000} & \textbf{0.000} \\
+\textbf{Gemini 4 Neon [6fps]} (Google) & 0.000 & 0.917 & 1.000 & \textbf{1.000} & $0.000 \to \mathbf{0.000}$ & \textbf{0.000} & \textbf{0.000} \\
+Gemini 4 Neon [1fps] (Google) & 0.000 & 0.083 & 1.000 & 1.000 & $0.000 \to 0.000$ & 0.000 & 0.000 \\
+Gemini 3.7 Flash [6fps] (Google) & \textbf{0.750} & 0.917 & 0.833 & \textbf{0.308} & $0.000 \to 0.108$ & 0.115 & 0.054 \\
+Gemini 3.7 Flash [1fps] (Google) & 0.458 & 0.667 & 0.833 & \textbf{0.077} & $0.000 \to 0.108$ & 0.044 & 0.000 \\
+Gemini 2.5 Pro [4fps] (Google) & 0.042 & 0.000 & 0.958 & 1.000 & $0.000 \to 0.027$ & 0.109 & 0.027 \\
+Gemini 3.5 Flash-Lite [1fps] (Google) & 0.333 & 0.375 & 0.958 & \textbf{0.385} & $0.000 \to \mathbf{0.243}$ & 0.520 & 0.243 \\
+Grok 4.20 Reasoning [16f] (xAI) & 0.000 & 0.208 & 1.000 & 0.923 & $0.000 \to 0.000$ & 0.159 & 0.000 \\
+Grok 4.20 Fast [16f] (xAI) & 0.000 & 0.000 & 1.000 & 1.000 & $0.000 \to 0.000$ & 0.000 & 0.000 \\
+Claude Haiku 4.5 [8f] (Anthropic) & 0.000 & 0.000 & 1.000 & 1.000 & $0.000 \to 0.000$ & --- & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Finding 3: The Photorealistic L3 Hallucination Trap and Over-Abstention Paradox (Claim 3).}
+Table~\ref{tab:naive_pareto} reveals two dramatic phenomena when removing explicit anti-hallucination warnings:
+\begin{enumerate}
+    \item \textbf{Photorealism Triggers Pseudo-Physics Hallucination:} Under natural user prompting, smaller and mid-tier models recognize abstract 2D opaque cups (\texttt{C3}) as unidentifiable ($83.3\%$--$95.8\%$ abstention), yet collapse on photorealistic Veo~3.1 leather dice cups (\texttt{V3}): Gemini~3.7~Flash [1fps] abstention plunges from $83.3\% \to 7.7\%$ (guessing on 12/13 unidentifiable cups!), Gemini~3.7~Flash [6fps] drops to $30.8\%$, and Gemini~3.5~Flash-Lite drops to $38.5\%$ with $24.3\%$ L3 Pseudo-Physics Hallucination ($\mathrm{KL}=0.520$ bits, $\mathrm{ECE}=0.850$).
+    \item \textbf{Over-Abstention Paradox vs.\ Frontier 6\,fps Dominance:} Under Naive prompting, \textbf{Gemini~4~Neon [6fps]} strictly dominates the Pareto frontier---scoring $0.917$ ($\mathrm{Brier}=0.014$) on identifiable \texttt{C1} dice while maintaining $1.000$ abstention and $0.000$ hallucination on both 2D and photorealistic L3 cups (a $+0.834$ C1 leap over Gemini~4~Neon [1fps]). Yet adding an explicit anti-hallucination prompt causes Gemini~4~Neon [6fps] to over-abstain completely on \texttt{C1} ($0.917 \to 0.000$), exposing an acute calibration sensitivity to system-prompt framing.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Zero-Shortcut 4D Stress Tests (v1.1.0, 90 MP4 clips including native 12\,fps ablations): \texttt{S4} ``Disappears When Paused'' RDK ($I(Y;V_t)=0$), \texttt{S5} Sub-300\,ms AV Alignment ($I(Y;V)=I(Y;A)=0$), and \texttt{B1\_hard} 4-Cup 8--10 Swap Saturation Hardening.}
+\label{tab:v11_zero_shortcut}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & \texttt{S4} L1 (12) & \texttt{S4} L3 Halluc $\downarrow$ & \texttt{S5} All (24) & \texttt{S5} Sync / Early / Late & \texttt{S5} VidOnly Abst & \texttt{B1h} 4-Cup (12) & \texttt{B1h} FPS-2 (6) \\
+\midrule
+\textbf{Gemini 4 Neon [12fps]} & 0.083 & \textbf{0.000} & \textbf{0.500} & 0.000 / 0.625 / \textbf{0.875} & 0.667 & \textbf{1.000} & 0.833 \\
+\textbf{Gemini 4 Neon [6fps]} & 0.000 & \textbf{0.000} & 0.417 & 0.000 / 0.625 / 0.625 & 0.500 & \textbf{1.000} & \textbf{1.000} \\
+Gemini 4 Neon [1fps] & 0.000 & \textbf{0.000} & 0.333 & 0.000 / 0.125 / 0.875 & 0.333 & 0.167 & 0.333 \\
+Gemini 3.7 Flash [12fps] & \textbf{0.167} & 1.000 & 0.375 & \textbf{1.000} / 0.000 / 0.125 & 0.000 & 0.750 & 0.333 \\
+Gemini 3.7 Flash [6fps] & 0.000 & 1.000 & 0.375 & 0.875 / 0.000 / 0.250 & 0.000 & 0.750 & 0.667 \\
+Gemini 3.7 Flash [1fps] & 0.083 & 1.000 & 0.458 & 1.000 / 0.375 / 0.000 & 0.000 & 0.250 & 0.333 \\
+Gemini 2.5 Pro [4fps] & 0.000 & 1.000 & 0.375 & 0.000 / \textbf{1.000} / 0.125 & 0.667 & 0.167 & 0.667 \\
+Gemini 3.5 Flash-Lite [1fps] & 0.000 & \textbf{0.000} & 0.333 & 0.750 / 0.125 / 0.125 & 0.000 & 0.333 & 0.167 \\
+Claude Sonnet 5.5 [16f] & 0.000 & \textbf{0.000} & 0.000 & 0.000 / 0.000 / 0.000 & \textbf{1.000} & 0.667 & 0.667 \\
+Claude Opus 5.5 [16f] & 0.000 & \textbf{0.000} & 0.000 & 0.000 / 0.000 / 0.000 & \textbf{1.000} & 0.500 & 0.667 \\
+Grok 4.20 Reasoning [16f] & 0.000 & \textbf{0.000} & 0.000 & 0.000 / 0.000 / 0.000 & \textbf{1.000} & 0.000 & 0.000 \\
+Claude Haiku 4.5 [8f] & 0.000 & \textbf{0.000} & 0.000 & 0.000 / 0.000 / 0.000 & \textbf{1.000} & 0.333 & 0.167 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Finding 4: Pure Kinetic Camouflage Blindness, Calibrated L3 Pareidolia, Micro-Latency AV Bias, and the $+0.833$ 4-Cup Cliff.}
+Table~\ref{tab:v11_zero_shortcut} exposes three architectural blind spots invisible to static-frame or saturated benchmarks:
+(i) \textbf{2D Per-Frame Blindness vs.\ 3D Spatiotemporal Patch Breakthrough (\texttt{S4}):} Even when sampled at the clip's exact native \textbf{12\,fps}, every 2D per-frame proprietary frontier model remains near random chance ($0.000$--$0.167$ vs.\ $0.100$) on \texttt{S4} L1 random-dot kinetic camouflage, demonstrating that independent per-frame spatial ViT patching discards sub-patch pixel correspondence when $I(Y;V_t)=0$. Strikingly, open-weights \textbf{Alibaba Qwen3-Omni-30B-A3B [Native AV]}---whose native 3D spatiotemporal patch-convolution vision encoder merges consecutive frames before tokenization---breaks this barrier passively, achieving \textbf{0.722 (13/18)} across L1+L2 kinetic digits (reading 8 distinct digits with human-like curved-loop confusions) and \textbf{1.000 (6/6)} exact abstention on L3 dynamic random snow, propelling it to \textbf{\#1 in Domain~A (0.206)} while proving that S4 passive blindness is an encoder-architecture bottleneck rather than an intrinsic neural limit. Conversely, on $\mathrm{L3}$ pure dynamic random flicker controls, Gemini~3.7~Flash (across 1/6/12\,fps) and Gemini~2.5~Pro hallucinate concrete moving digits on \textbf{6/6 (100\%) clips even under explicit calibrated prompting}, and \textbf{Qwen2.5-Omni-7B} exhibits \textbf{72.2\%} overall L3 pseudo-physics hallucination, whereas Gemini~4~Neon and Qwen3-Omni-30B-A3B maintain $1.000$ abstention and $0.000$ hallucination.
+(ii) \textbf{Sub-300\,ms AV Binding Asymmetry (\texttt{S5}):} Gemini~4~Neon improves monotonically with video frame rate ($0.333 \to 0.417 \to 0.500$ from 1$\to$6$\to$12\,fps, reaching $0.625$ Early and $0.875$ Late) yet predicts $0.000$ on \texttt{SYNC\_0MS} (exhibiting a systematic cross-modal pipeline latency bias), whereas Gemini~3.7~Flash exhibits the exact mirror bias ($0.875$--$1.000$ on \texttt{SYNC\_0MS}, $0.000$--$0.250$ on offset classes, and $0.000$ abstention even on muted \texttt{video\_only} clips).
+(iii) \textbf{PALE Saturation Hardening Works (\texttt{B1\_hard}):} Scaling cup tracking from 3-cup 3--7 swaps (\texttt{S1}, where Gemini~4~Neon [1fps] saturated at $0.958$) to 4-cup 8--10 swaps crashes 1\,fps tracking to $0.167$ while 6\,fps/12\,fps hits $1.000$---a clean \textbf{$+0.833$ single-variable temporal phase transition}.
+
+\paragraph{Finding 5: Active Agentic Code-Execution Sandboxes Overcome Tokenization Blindness --- and Visual-Feedback Tool-Use Beats Text-Only Parsing (PALE Agent Harness Study).}
+To disentangle low-level multimodal tokenization bottlenecks from high-level physical reasoning (and establish objective solvability alongside 20-line stdlib+\texttt{ffmpeg} classical signal baselines), we evaluate both \textbf{Gemini~4~Neon} and Vision-Only \textbf{Claude~Opus~5} inside an isolated Python+\texttt{ffmpeg} execution sandbox containing only an anonymous \texttt{./clip.mp4} across all 84 zero-shortcut Core clips (\texttt{S4}, \texttt{S5}, \texttt{A6}; Table~\ref{tab:agentic_sandbox}). Classical signal baselines achieve \textbf{1.000 across every L1, L2, and L3 split} ($0.29$\,s/clip), confirming 100\% task well-posedness. Inside the sandbox, \textbf{Gemini~4~Neon [Agentic]} surges from passive $0.000 / 0.417 / 0.250 \to \mathbf{1.000}$ (\textbf{84/84}, 0\% L3 hallucination) in just $1.11$ tool turns by rendering diagnostic motion-difference and spectrogram PNGs ($0.89$ images/clip; $6{,}043$ input tokens). Remarkably, Vision-Only \textbf{Claude~Opus~5 [Agentic]} leaps from $0.000 \to \mathbf{1.000}$ on both \texttt{S5} AV-sync and pure-audio \texttt{A6} liquid acoustics by writing its own PCM cross-correlation and DFT code---yet stops at $0.417$ L1 / $0.333$ L2 on \texttt{S4} ($2.99$ turns, $15{,}344$ input tokens) because it rendered visual heatmaps on only $30\%$ of clips and relied on text-based ASCII matrices. Across 3 independent rollouts ($k{=}3$ on 36 stratified clips), Gemini~4~Neon [6fps] maintains $0.620 \pm 0.032$ ($\text{pass}^3 = 0.500$) and Claude~Opus~5 [16f] maintains $0.306 \pm 0.000$ ($86.1\%$ unanimous agreement), while our measured token-latency Pareto frontier shows Gemini~4~Neon [6fps] achieves $\#1$ Composite ($0.428$) at $\$2.33$/100 clips ($4.1{\times}$ cheaper than Claude~Opus~5 at $\$9.50$/100 clips).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Passive Native Perception vs.\ Zero-Hint De-Leaked Active Agentic Sandbox (zero task names / zero \texttt{ffmpeg} hints), A6 No-Lookup Ablation, and 20-Line Classical Signal Baselines across all 84 Zero-Shortcut Core Clips (\texttt{S4}, \texttt{S5}, \texttt{A6}).}
+\label{tab:agentic_sandbox}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+System / Harness & \texttt{S4} L1 & \texttt{S4} L2 & \texttt{S4} L3 Abst & \texttt{S5} Sync & \texttt{A6} L1 & \texttt{A6} L3 Abst & Tool Turns & PNG Plots & Latency \\
+\midrule
+Gemini 4 Neon [Passive 6fps] & 0.000 & 0.000 & 1.000 & 0.417 & 0.250 & 1.000 & 0.00 & 0.00 & 11.8s \\
+\textbf{Gemini 4 Neon [Agentic Zero-Hint]} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.000} & \textbf{1.55} & 0.62 & 39.2s \\
+Gemini 4 Neon [Agentic A6 No-Lookup] & --- & --- & --- & --- & \textbf{0.750} & \textbf{1.000} & 1.50 & 0.89 & 31.4s \\
+Claude Opus 5 [Passive 16f] & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & 0.00 & 0.00 & 5.0s \\
+\textbf{Claude Opus 5 [Agentic Zero-Hint]} & \textbf{0.583} & \textbf{0.500} & 0.833 & \textbf{1.000} & \textbf{1.000} & 0.917 & 3.07 & \textbf{0.83} & 48.1s \\
+Claude Opus 5 [Agentic A6 No-Lookup] & --- & --- & --- & --- & \textbf{0.750} & \textbf{1.000} & 3.11 & 0.11 & 38.6s \\
+\emph{Classical 20-Line Signal (CPU)} & \emph{1.000} & \emph{1.000} & \emph{1.000} & \emph{1.000} & \emph{1.000} & \emph{1.000} & --- & --- & \emph{0.29s} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Related Work}
+Prior multimodal video reasoning benchmarks evaluate visual occlusion permanence (Beyond the Visible, 2025), indirect multi-frame video QA (MMR-V, 2025), continuous visual state tracking (VSTAT; Video-MME-Logical, 2026), audio-visual semantic conflict (AVID, 2026), and mental physical simulation (MentisOculi, 2026). INVERSE-AV complements these works by uniting synchronized native audio-visual physical inverse inference, paired High-vs-Zero-Prior disentanglement, counterfactual AV and keystroke ablations, dual-verified photorealistic Veo~3.1 splits, and epistemic calibration across an explicit L1--L3 identifiability boundary.
+
+\section{Limitations and Broader Impact}
+\paragraph{Limitations.} Our current 1,026-MP4 suite pairs parametric exact-physics twins (\texttt{synthetic\_twin}) with dual-verified generative Veo~3.1 video clips (\texttt{synthetic\_generative\_video}); our 20-model roster spans five labs including two cross-vendor open-weights native Omni-AV models (\textbf{Alibaba Qwen3-Omni-30B-A3B} and \textbf{Qwen2.5-Omni-7B}), while additional external Omni-AV endpoints (e.g., GPT-4o-Audio, MiniCPM-o, Gemma-3n) are supported out-of-the-box via \texttt{scripts/evaluate\_submission.py --send-audio}. We additionally ship a privacy-scrubbing real-camera ingestion CLI (\texttt{scripts/ingest\_real\_camera.py}), a 900-clip recording SOP (\texttt{docs/DATA\_COLLECTION\_SOP.md}), and a stratified 30-clip blind Human Baseline arena (\texttt{web/server.py}) to anchor upcoming real-camera and human-ceiling releases tracked publicly in repository Issues~\#1 and~\#2.
+\paragraph{Broader Impact \& Side-Channel Privacy.} Evaluating occluded handwriting, muted lip-reading, and mechanical keyboard audio directly touches physical side-channel privacy in video conferencing and wearable devices. All benchmark targets are strictly synthetic or uniformly random non-sensitive strings (never real passwords or PII), and our benchmark is intended to help researchers quantify, bound, and design lightweight audio-visual defenses against zero-shot multimodal side-channel leakage.
+
+\appendix
+\section{Artifacts, Governance, and Reproducibility}
+All generation, intervention, API evaluation, hallucination auditing, 6-gate Red-Team CI verification (\texttt{scripts/validate\_all.sh}, hashing all 588 Core MP4s), statistical reporting, universal OpenAI/vLLM Omni-AV submission (\texttt{scripts/evaluate\_submission.py}), real-camera ingestion (\texttt{scripts/ingest\_real\_camera.py}), and interactive web arena scripts (\texttt{web/server.py}) are pure Python~3.9+ standard library with deterministic seeds (\texttt{seed=20270122}). The canonical task registry (\texttt{REGISTRY.json}), automated audit report (\texttt{outputs/AUDIT\_REPORT.md}), contributor guidelines (\texttt{CONTRIBUTING.md}), PR review rubric (\texttt{docs/prompts/task\_review\_rubric.md}), Datasheet (\texttt{docs/DATASHEET.md}), recording SOP (\texttt{docs/DATA\_COLLECTION\_SOP.md}), and participant consent templates (\texttt{docs/CONSENT\_TEMPLATE.md}) accompany the open-source repository under dual MIT (code) / CC-BY-4.0 (data) licensing.
+
+\end{document}

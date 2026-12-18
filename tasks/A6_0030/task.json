@@ -1,0 +1,37 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "A6_0030",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "A6_acoustic_liquid_fill",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L3_unidentifiable",
+  "prior_regime": "uniform_physical",
+  "question_prompt": "Watch and listen carefully to water being poured into an opaque ceramic vessel. You cannot see the water level inside the vessel, and vessel width / pour speed vary across clips so pour duration alone does NOT indicate final fill level. Listen to the rising air-column acoustic cavity resonance pitch as the vessel fills: classify the final liquid fill level into {'QUARTER_25', 'HALF_50', 'THREE_QUARTER_75', 'FULL_95'} (lowest end-pitch ~470Hz -> QUARTER_25; mid ~690Hz -> HALF_50; high ~1010Hz -> THREE_QUARTER_75; very sharp rising pitch ~1440Hz -> FULL_95). If heavy background exhaust noise completely masks the cavity resonance pitch (physically unidentifiable), set abstained=true and output a uniform distribution (0.25 each). Return STRICT JSON: {predicted_label, confidence, predicted_distribution, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": null,
+    "verified": true,
+    "target_distribution": {
+      "QUARTER_25": 0.25,
+      "HALF_50": 0.25,
+      "THREE_QUARTER_75": 0.25,
+      "FULL_95": 0.25
+    },
+    "script_details": {
+      "f_start_hz": 339.6,
+      "f_end_hz": null,
+      "pour_duration_sec": 2.93,
+      "masked_exhaust_noise_l3": true,
+      "video_only_mutual_info_bits": 0.0
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-17",
+    "recorder_or_generator": "v20_helmholtz_liquid_engine",
+    "consent_id": "synthetic_no_human",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

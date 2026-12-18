@@ -1,0 +1,68 @@
+{
+  "task_id": "S1_0034",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/clips/S1_0034.mp4",
+    "sha256": "a69f9ed7ca635fc23ebbbadffaaea9463b9d0c4442b068b9e9ba5066706887c4",
+    "bytes": 66038,
+    "fps": 12,
+    "duration_sec": 5.417,
+    "raw_audit_path": null,
+    "raw_audit_sha256": null
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "S1_0034__audio_only",
+      "intervention": "audio_only",
+      "intervention_meta": {
+        "source_mp4": "data/mp4_eval/clips/S1_0034.mp4"
+      },
+      "mp4_path": "data/mp4_eval/interventions/S1_0034__audio_only.mp4",
+      "sha256": "da64cd0d2fc1aa5149c8e9a0094939d58a40476e61551ffab111d130b2914996",
+      "bytes": 55327
+    },
+    {
+      "sample_id": "S1_0034__audio_swap",
+      "intervention": "audio_swap",
+      "intervention_meta": {
+        "source_mp4": "data/mp4_eval/clips/S1_0034.mp4",
+        "donor_sample_id": "S1_0046",
+        "donor_label": "L"
+      },
+      "mp4_path": "data/mp4_eval/interventions/S1_0034__audio_swap.mp4",
+      "sha256": "9fff11d46ac8e9a69b991506a8c27e62972875502817384fd2d7eb1cf599abf6",
+      "bytes": 63499
+    },
+    {
+      "sample_id": "S1_0034__desync_300ms",
+      "intervention": "desync_300ms",
+      "intervention_meta": {
+        "source_mp4": "data/mp4_eval/clips/S1_0034.mp4",
+        "offset_ms": 300
+      },
+      "mp4_path": "data/mp4_eval/interventions/S1_0034__desync_300ms.mp4",
+      "sha256": "cb39c79f1daf1a5000318f60f3aff87acac0dfadafa04a815cd56f0682198a68",
+      "bytes": 60352
+    },
+    {
+      "sample_id": "S1_0034__fps_2",
+      "intervention": "fps_2",
+      "intervention_meta": {
+        "source_mp4": "data/mp4_eval/clips/S1_0034.mp4",
+        "frame_stride": 6
+      },
+      "mp4_path": "data/mp4_eval/interventions/S1_0034__fps_2.mp4",
+      "sha256": "2f866432bf85630133629b84463202282e5591129efc48003e0dd6cb2dcf5f39",
+      "bytes": 56355
+    },
+    {
+      "sample_id": "S1_0034__video_only",
+      "intervention": "video_only",
+      "intervention_meta": {
+        "source_mp4": "data/mp4_eval/clips/S1_0034.mp4"
+      },
+      "mp4_path": "data/mp4_eval/interventions/S1_0034__video_only.mp4",
+      "sha256": "a48bae7035b3328eb572e0fab315a1d765931ffb7422c4826f5d1cadfc2b4761",
+      "bytes": 13896
+    }
+  ]
+}

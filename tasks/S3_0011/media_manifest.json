@@ -1,0 +1,13 @@
+{
+  "task_id": "S3_0011",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/keystroke/clips/S3_0011.mp4",
+    "sha256": "583fa90798488d72417827848a4a966b2cf593e8ed88279203a224d7c09e2aa8",
+    "bytes": 294058,
+    "fps": 12,
+    "duration_sec": 6.564,
+    "raw_audit_path": null,
+    "raw_audit_sha256": null
+  },
+  "counterfactual_variants": []
+}

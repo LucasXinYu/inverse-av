@@ -1,0 +1,44 @@
+name: INVERSE-AV Open Benchmark CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync Core MP4 Media from Hugging Face Dataset (when HF_TOKEN secret is configured)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -n "${HF_TOKEN:-}" ]; then
+            python3 scripts/download_from_hf.py --repo-id lucas1026/inverse-av --tier core
+          else
+            echo "[INFO] HF_TOKEN secret not set — running metadata/rubric/oracle/red-team CI (--skip-sha256)."
+          fi
+
+      - name: Run 6-Gate Open Benchmark & Red-Team Verification Pipeline
+        run: |
+          chmod +x scripts/validate_all.sh
+          if [ -d "data/mp4_eval/clips" ]; then
+            bash scripts/validate_all.sh
+          else
+            bash scripts/validate_all.sh --skip-sha256
+          fi
+
+      - name: Upload Quality Audit Report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: inverse-av-audit-report
+          path: outputs/AUDIT_REPORT.md

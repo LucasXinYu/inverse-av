@@ -1,0 +1,20 @@
+{
+  "verification_method": "dual_model_audio_on_consensus",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Raw Veo 3.1 video with native audio was independently transcribed by BOTH Gemini 3.7 Flash and Gemini 2.5 Pro; kept only upon 100% verbatim transcript consensus, unobstructed mouth visibility, and zero burned-in subtitles, then muted via `ffmpeg -an`.",
+  "veo_suite_qc_stats": {
+    "generated": 17,
+    "verified_kept": 5,
+    "filtered_out": 13
+  },
+  "oracle_solution": {
+    "predicted_label": "7 2 9 4",
+    "confidence": 1.0,
+    "predicted_distribution": null,
+    "abstained": false,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": null
+  }
+}

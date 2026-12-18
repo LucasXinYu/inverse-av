@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440">
+<defs>
+  <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#2563eb"/>
+    <stop offset="50%" stop-color="#06b6d4"/>
+    <stop offset="100%" stop-color="#10b981"/>
+  </linearGradient>
+  <linearGradient id="barG0" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#2563eb" stop-opacity="1.0"/>
+    <stop offset="100%" stop-color="#2563eb" stop-opacity="0.78"/>
+  </linearGradient>
+  <linearGradient id="barG1" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#9ca3af" stop-opacity="1.0"/>
+    <stop offset="100%" stop-color="#9ca3af" stop-opacity="0.78"/>
+  </linearGradient>
+  <linearGradient id="barG2" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#f59e0b" stop-opacity="1.0"/>
+    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.78"/>
+  </linearGradient>
+  <linearGradient id="barG3" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#10b981" stop-opacity="1.0"/>
+    <stop offset="100%" stop-color="#10b981" stop-opacity="0.78"/>
+  </linearGradient>
+</defs>
+<rect x="1" y="1" width="858" height="438" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="1" y="1" width="858" height="5" rx="2.5" fill="url(#topAccent)"/>
+<text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" fill="#0f172a">Figure 3: Mechanical Keyboard Side-Channel — IME Delimiters vs. Timbre Equalization</text>
+<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Classical Chinese Pinyin poems (IME-On vs. IME-Off Fast) + causal acoustic ablations (all models 0% on Zero-Prior)</text>
+<rect x="28.0" y="66.0" width="158.0" height="20" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="35.0" y="71.0" width="10" height="10" rx="3" fill="#2563eb"/>
+<text x="50.0" y="80.0" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">IME-On (Space+Enter)</text>
+<rect x="194.0" y="66.0" width="190.5" height="20" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="201.0" y="71.0" width="10" height="10" rx="3" fill="#9ca3af"/>
+<text x="216.0" y="80.0" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">IME-Off (Continuous Fast)</text>
+<rect x="392.5" y="66.0" width="138.5" height="20" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="399.5" y="71.0" width="10" height="10" rx="3" fill="#f59e0b"/>
+<text x="414.5" y="80.0" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">Delimiters Masked</text>
+<rect x="539.0" y="66.0" width="223.0" height="20" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="546.0" y="71.0" width="10" height="10" rx="3" fill="#10b981"/>
+<text x="561.0" y="80.0" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e293b">Timbre Equalized (Rhythm Only)</text>
+<rect x="72" y="108" width="758" height="246" rx="6" fill="#f8fafc"/>
+<line x1="72" y1="354.0" x2="830" y2="354.0" stroke="#64748b" stroke-width="1.4"/>
+<text x="62" y="358.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748b">0.00</text>
+<line x1="72" y1="292.5" x2="830" y2="292.5" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="62" y="296.5" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748b">0.25</text>
+<line x1="72" y1="231.0" x2="830" y2="231.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="62" y="235.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748b">0.50</text>
+<line x1="72" y1="169.5" x2="830" y2="169.5" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="62" y="173.5" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748b">0.75</text>
+<line x1="72" y1="108.0" x2="830" y2="108.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="62" y="112.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#64748b">1.00</text>
+<line x1="72" y1="108" x2="72" y2="354" stroke="#64748b" stroke-width="1.4"/>
+<text x="20" y="231.0" transform="rotate(-90 20 231.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Accuracy</text>
+<rect x="98.8" y="231.0" width="30.5" height="123.0" rx="4" fill="url(#barG0)"/>
+<text x="114.0" y="226.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.50</text>
+<rect x="132.8" y="352.0" width="30.5" height="2.0" rx="1" fill="#9ca3af" opacity="0.45"/>
+<text x="148.0" y="348.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.00</text>
+<rect x="166.8" y="231.0" width="30.5" height="123.0" rx="4" fill="url(#barG2)"/>
+<text x="182.0" y="226.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.50</text>
+<rect x="200.8" y="210.5" width="30.5" height="143.5" rx="4" fill="url(#barG3)"/>
+<text x="216.0" y="205.5" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.58</text>
+<text x="166.8" y="373" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Gemini 4</text>
+<text x="166.8" y="387" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Neon [6fps]</text>
+<rect x="288.2" y="231.0" width="30.5" height="123.0" rx="4" fill="url(#barG0)"/>
+<text x="303.5" y="226.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.50</text>
+<rect x="322.2" y="352.0" width="30.5" height="2.0" rx="1" fill="#9ca3af" opacity="0.45"/>
+<text x="337.5" y="348.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.00</text>
+<rect x="356.2" y="352.0" width="30.5" height="2.0" rx="1" fill="#f59e0b" opacity="0.45"/>
+<text x="371.5" y="348.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.00</text>
+<rect x="390.2" y="313.0" width="30.5" height="41.0" rx="4" fill="url(#barG3)"/>
+<text x="405.5" y="308.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.17</text>
+<text x="356.2" y="373" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Gemini 3.7</text>
+<text x="356.2" y="387" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Flash [6fps]</text>
+<rect x="477.8" y="272.0" width="30.5" height="82.0" rx="4" fill="url(#barG0)"/>
+<text x="493.0" y="267.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.33</text>
+<rect x="511.8" y="313.0" width="30.5" height="41.0" rx="4" fill="url(#barG1)"/>
+<text x="527.0" y="308.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.17</text>
+<rect x="545.8" y="313.0" width="30.5" height="41.0" rx="4" fill="url(#barG2)"/>
+<text x="561.0" y="308.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.17</text>
+<rect x="579.8" y="292.5" width="30.5" height="61.5" rx="4" fill="url(#barG3)"/>
+<text x="595.0" y="287.5" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.25</text>
+<text x="545.8" y="373" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Gemini 2.5</text>
+<text x="545.8" y="387" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Pro [4fps]</text>
+<rect x="667.2" y="313.0" width="30.5" height="41.0" rx="4" fill="url(#barG0)"/>
+<text x="682.5" y="308.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.17</text>
+<rect x="701.2" y="313.0" width="30.5" height="41.0" rx="4" fill="url(#barG1)"/>
+<text x="716.5" y="308.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.17</text>
+<rect x="735.2" y="352.0" width="30.5" height="2.0" rx="1" fill="#f59e0b" opacity="0.45"/>
+<text x="750.5" y="348.0" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.00</text>
+<rect x="769.2" y="292.5" width="30.5" height="61.5" rx="4" fill="url(#barG3)"/>
+<text x="784.5" y="287.5" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700" fill="#0f172a">0.25</text>
+<text x="735.2" y="373" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Gemini 3.5</text>
+<text x="735.2" y="387" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1e293b">Flash-Lite</text>
+<text x="832" y="428" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#94a3b8">INVERSE-AV v2.1 · 13,706 Live API Calls · 6-Gate Red-Team Verified</text>
+</svg>

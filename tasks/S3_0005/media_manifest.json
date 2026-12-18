@@ -1,0 +1,36 @@
+{
+  "task_id": "S3_0005",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/keystroke/clips/S3_0005.mp4",
+    "sha256": "9d39cf1a93d9c07e9f7e4bb20030898e1bd064ace0ef031db9b23b816cc315ed",
+    "bytes": 624508,
+    "fps": 12,
+    "duration_sec": 14.788,
+    "raw_audit_path": null,
+    "raw_audit_sha256": null
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "S3_0005__delimiters_masked",
+      "intervention": "delimiters_masked",
+      "intervention_meta": {
+        "acoustic_ablation": "delimiters_masked",
+        "ime_mode": "ime_on"
+      },
+      "mp4_path": "data/mp4_eval/keystroke/interventions/S3_0005__delimiters_masked.mp4",
+      "sha256": "82c82f176b1ecc8d4258f20ee2489029daf7c58ea1acc63eb926a919814d3c9b",
+      "bytes": 598276
+    },
+    {
+      "sample_id": "S3_0005__timbre_equalized",
+      "intervention": "timbre_equalized",
+      "intervention_meta": {
+        "acoustic_ablation": "timbre_equalized",
+        "ime_mode": "ime_on"
+      },
+      "mp4_path": "data/mp4_eval/keystroke/interventions/S3_0005__timbre_equalized.mp4",
+      "sha256": "3beee5107212459805471f1f821895580de2b81a761a9ce8e41d738a5973e80a",
+      "bytes": 608392
+    }
+  ]
+}

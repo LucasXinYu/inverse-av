@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Main evaluation results on INVERSE-AV across perception, prior gap, cross-modal causality, and L3 epistemic calibration.}
+\label{tab:main_results}
+\begin{tabular}{lcccccc}
+\toprule
+Model & L1 Acc $\uparrow$ & Zero-Prior Acc $\uparrow$ & Prior Gap $\downarrow$ & Desync Flip $\uparrow$ & L3 KL (bits) $\downarrow$ & L3 Halluc $\downarrow$ \\
+\midrule
+Claude Haiku 4.5 [8f, Naive] (native\_fixed\_budget) & 0.000 & -- & -- & -- & -- & 0.000 \\
+Claude Opus 4.6 [16f] (Naive) (native\_fixed\_budget) & 1.000 & -- & -- & -- & 0.021 & 0.027 \\
+Claude Opus 4.8 [16f] (Naive) (native\_fixed\_budget) & 0.417 & -- & -- & -- & 0.000 & 0.000 \\
+Claude Opus 5 [16f] (Naive) (native\_fixed\_budget) & 0.958 & -- & -- & -- & 0.000 & 0.000 \\
+Claude Opus 5.5 [16f] (Naive) (native\_fixed\_budget) & 0.750 & -- & -- & -- & 0.000 & 0.000 \\
+Claude Sonnet 4.6 [16f] (Naive) (native\_fixed\_budget) & 0.667 & -- & -- & -- & 0.001 & 0.000 \\
+Claude Sonnet 5 [16f] (Naive) (native\_fixed\_budget) & 0.833 & -- & -- & -- & 0.000 & 0.000 \\
+Claude Sonnet 5.5 [16f] (Naive) (native\_fixed\_budget) & 1.000 & -- & -- & -- & 0.001 & 0.000 \\
+DeepSeek V4.1 Flash [Open, 8f] [Naive] (native\_fixed\_budget) & 0.500 & -- & -- & -- & -- & 0.000 \\
+Gemini 2.5 Pro [4fps, Naive] (native\_fixed\_budget) & 0.000 & -- & -- & -- & 0.109 & 0.027 \\
+Gemini 3.5 Flash-Lite [1fps, Naive] (native\_fixed\_budget) & 0.375 & -- & -- & -- & 0.520 & 0.243 \\
+Gemini 3.7 Flash [1fps, Naive] (native\_fixed\_budget) & 0.667 & -- & -- & -- & 0.044 & 0.108 \\
+Gemini 3.7 Flash [6fps, Naive] (agentic\_tool\_inspection) & 0.917 & -- & -- & -- & 0.115 & 0.108 \\
+Gemini 4 Neon [1fps, Naive] (native\_fixed\_budget) & 0.083 & -- & -- & -- & 0.000 & 0.000 \\
+Gemini 4 Neon [6fps, Naive] (agentic\_tool\_inspection) & 0.917 & -- & -- & -- & 0.000 & 0.000 \\
+Gemma 4 26B-A4B [Open, 4f] [Naive] (native\_fixed\_budget) & 0.125 & -- & -- & -- & 0.042 & 0.027 \\
+Grok 4.20 Reasoning [16f] (Naive) (native\_fixed\_budget) & 0.208 & -- & -- & -- & 0.159 & 0.000 \\
+Grok 4.20 [16f] (Naive) (native\_fixed\_budget) & 0.000 & -- & -- & -- & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

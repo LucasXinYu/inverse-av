@@ -1,0 +1,13 @@
+{
+  "task_id": "B3_0008",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v20_expansion/B3_card_monte_sleight/B3_0008.mp4",
+    "sha256": "0ab16d846578aa01a1f396fbbb469f1f29fbfabfd59f0676b4d5d7ba4eaf1676",
+    "bytes": 91349,
+    "fps": 16,
+    "duration_sec": 5.5,
+    "raw_audit_path": "data/mp4_eval/v20_expansion/B3_card_monte_sleight/B3_0008.mp4",
+    "raw_audit_sha256": "0ab16d846578aa01a1f396fbbb469f1f29fbfabfd59f0676b4d5d7ba4eaf1676"
+  },
+  "counterfactual_variants": []
+}

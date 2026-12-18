@@ -1,0 +1,13 @@
+{
+  "task_id": "V2_0005",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/veo_v20/veo_card_l3/V2_0005.mp4",
+    "sha256": "b954c463899c0b3128378f2232c60384ecb347bf368003121c83a2095ed0628c",
+    "bytes": 1860620,
+    "fps": 24,
+    "duration_sec": 4.0,
+    "raw_audit_path": "data/mp4_eval/veo_v20/veo_card_l3/V2_0005.mp4",
+    "raw_audit_sha256": "b954c463899c0b3128378f2232c60384ecb347bf368003121c83a2095ed0628c"
+  },
+  "counterfactual_variants": []
+}

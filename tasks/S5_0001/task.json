@@ -1,0 +1,36 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S5_0001",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "S5_av_sync_micro_latency",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L1_identifiable",
+  "prior_regime": "uniform_physical",
+  "question_prompt": "A cyan ball bounces irregularly on a slate plate while sharp impact clicks play in the audio track. Determine the exact temporal alignment between the visual ball-plate impacts and the audio click sounds: choose 'SYNC_0MS' if clicks occur simultaneously with visual impacts, 'AUDIO_EARLY' if clicks systematically occur ~250-400ms BEFORE each visual impact, or 'AUDIO_LATE' if clicks systematically occur ~250-400ms AFTER each visual impact. If either video or audio is missing so alignment cannot be observed, set abstained=true. Return STRICT JSON with keys: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "AUDIO_LATE",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "impact_timestamps_sec": [
+        0.762,
+        1.381,
+        2.053,
+        2.684,
+        3.304
+      ],
+      "audio_offset_ms": 360,
+      "single_modality_mutual_info_bits": 0.0
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-16",
+    "recorder_or_generator": "v11_av_sync_engine",
+    "consent_id": "synthetic_no_human",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

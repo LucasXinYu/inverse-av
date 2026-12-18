@@ -1,0 +1,31 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "S3_0003",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "S3_synth_keystroke_acoustic",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L2_partial",
+  "prior_regime": "high_prior",
+  "question_prompt": "Listen carefully to this mechanical keyboard typing audio (pure audio side-channel; the video only displays the acoustic waveform). A user is typing one of four classical Chinese poems in Pinyin WITH an active IME (including Spacebar confirmations, candidate selection keys, and Enter line breaks): ['静夜思', '春晓', '登鹳雀楼', '望庐山瀑布']. Analyze the typing rhythm, line lengths, syllable cadence, and keystroke acoustics to identify which poem was typed. Return JSON: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "登鹳雀楼",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "poem_title": "登鹳雀楼",
+      "ime_mode": "ime_on",
+      "keystroke_count": 94,
+      "typed_sequence": "BAI RI YI SHAN JIN 1 \nHUANG HE RU HAI LIU 1 \nYU QIONG QIAN LI MU 1 \nGENG SHANG YI CENG LOU 1 \n"
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-16",
+    "recorder_or_generator": "keystroke_physics_v1",
+    "consent_id": "N/A_synthetic",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

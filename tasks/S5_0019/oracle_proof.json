@@ -1,0 +1,16 @@
+{
+  "verification_method": "zero_single_modality_av_sync_prng",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Irregular PRNG anvil impact timestamps=[0.674, 1.382, 2.066, 2.739, 3.331] with exact audio offset=0ms; mathematically zero single-modality information I(Y;V)=I(Y;A)=0.",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": "SYNC_0MS",
+    "confidence": 1.0,
+    "predicted_distribution": null,
+    "abstained": false,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": null
+  }
+}

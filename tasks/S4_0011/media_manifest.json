@@ -1,0 +1,13 @@
+{
+  "task_id": "S4_0011",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v11_expansion/S4_rdk_kinetic_camouflage/S4_0011.mp4",
+    "sha256": "3b34ef8c549af40965fef5a45aeaff658c41a7f45adacae4607d8a99ea8e0d10",
+    "bytes": 66797,
+    "fps": 12,
+    "duration_sec": 3.0,
+    "raw_audit_path": "data/mp4_eval/v11_expansion/S4_rdk_kinetic_camouflage/S4_0011.mp4",
+    "raw_audit_sha256": "3b34ef8c549af40965fef5a45aeaff658c41a7f45adacae4607d8a99ea8e0d10"
+  },
+  "counterfactual_variants": []
+}

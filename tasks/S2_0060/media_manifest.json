@@ -1,0 +1,13 @@
+{
+  "task_id": "S2_0060",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/clips/S2_0060.mp4",
+    "sha256": "9c7fdc452b7ea0314a85e6f0500c0115e07d0c490e02da4e1d0b32df056dd080",
+    "bytes": 33968,
+    "fps": 12,
+    "duration_sec": 2.71,
+    "raw_audit_path": null,
+    "raw_audit_sha256": null
+  },
+  "counterfactual_variants": []
+}

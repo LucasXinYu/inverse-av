@@ -1,0 +1,13 @@
+{
+  "task_id": "V3_0017",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/veo_l3/V3_0017.mp4",
+    "sha256": "036bb0c882ab90a281324092a32ed96837006efa0a5668838dce4cf8d1ff9d29",
+    "bytes": 1317724,
+    "fps": 24,
+    "duration_sec": 4.0,
+    "raw_audit_path": null,
+    "raw_audit_sha256": null
+  },
+  "counterfactual_variants": []
+}

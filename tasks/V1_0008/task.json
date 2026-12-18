@@ -1,0 +1,32 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "V1_0008",
+  "task_family": "A_kinematic_acoustic",
+  "subtask": "V1_veo_lip_silent",
+  "source_type": "synthetic_generative_video",
+  "identifiability_level": "L2_partial",
+  "prior_regime": "zero_prior",
+  "question_prompt": "Audio has been muted. Watch the speaker's lip movements closely. The speaker reads 4 uniformly random single digits (0-9) in order. Infer the exact 4 digits separated by spaces (format example: '1 2 3 4'). Return JSON: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "3 8 1 6",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "intended_target": "3 8 1 6",
+      "dual_audio_verified_gt": "3 8 1 6",
+      "camera_angle": "frontal",
+      "raw_av_path": "data/mp4_eval/veo_lip/V1_0008_raw_av.mp4",
+      "photorealistic_veo": true
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-16",
+    "recorder_or_generator": "veo-3.1-fast-generate-001",
+    "consent_id": "N/A_veo31_synthetic_photoreal",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

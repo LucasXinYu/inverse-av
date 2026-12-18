@@ -1,0 +1,29 @@
+{
+  "rubric_version": "1.0",
+  "grader_module": "scripts/grade_task.py",
+  "answer_type": "categorical_choice",
+  "candidate_space": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "chance_baseline": 0.25,
+  "pass_threshold": 1.0,
+  "gates": [
+    {
+      "gate_id": "final_location_exact",
+      "type": "exact_match",
+      "description": "Correct final cup/card position ('L'/'C'/'R' or '1'..'4').",
+      "weight": 0.5
+    },
+    {
+      "gate_id": "sleight_violation_binary",
+      "type": "boolean_match",
+      "field": "sleight_detected",
+      "expected": true,
+      "description": "Accurately detect whether an object-permanence sleight-of-hand violation occurred.",
+      "weight": 0.5
+    }
+  ]
+}

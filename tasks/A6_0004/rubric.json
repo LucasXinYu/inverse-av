@@ -1,0 +1,22 @@
+{
+  "rubric_version": "1.0",
+  "grader_module": "scripts/grade_task.py",
+  "answer_type": "categorical_choice",
+  "candidate_space": [
+    "QUARTER_25",
+    "HALF_50",
+    "THREE_QUARTER_75",
+    "FULL_95"
+  ],
+  "chance_baseline": 0.25,
+  "pass_threshold": 1.0,
+  "gates": [
+    {
+      "gate_id": "primary_target_match",
+      "type": "exact_match",
+      "normalizer": "alphanum_upper",
+      "description": "Normalized predicted_label equals canonical ground_truth.label (categorical_choice).",
+      "weight": 1.0
+    }
+  ]
+}

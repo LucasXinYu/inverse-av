@@ -1,0 +1,13 @@
+{
+  "task_id": "S5_0016",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v11_expansion/S5_av_sync_micro_latency/S5_0016.mp4",
+    "sha256": "b87452c7cfaab48d5ea7a7c0d5aed3a096b3599da3119257b6ad1942157b9403",
+    "bytes": 35746,
+    "fps": 24,
+    "duration_sec": 4.0,
+    "raw_audit_path": "data/mp4_eval/v11_expansion/S5_av_sync_micro_latency/S5_0016.mp4",
+    "raw_audit_sha256": "b87452c7cfaab48d5ea7a7c0d5aed3a096b3599da3119257b6ad1942157b9403"
+  },
+  "counterfactual_variants": []
+}

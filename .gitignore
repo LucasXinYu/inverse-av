@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.key
+logs/
+
+# Heavy binary media assets (hosted via GitHub Releases / Hugging Face Datasets;
+# SHA-256 checksums for all 444 MP4s are tracked in tasks/*/media_manifest.json)
+data/raw/
+data/custom_uploads/
+data/synthetic/
+data/interventions/
+data/mp4_eval/**/*.mp4
+data/mp4_eval/**/*.wav
+data/mp4_eval/**/*.png
+
+# Scratch / internal dev-only files (kept locally, excluded from public GitHub repo)
+docs/INTERNAL_ASTRA_BENCHMARK_IDEAS.md
+scripts/probe_vertex_*.py
+scripts/finish_s3.sh
+scripts/resume_mv.sh
+outputs/LEADERBOARD_VERTEX.md
+outputs/preds_mock.jsonl
+outputs/predictions_mp4/
+outputs/reports_mp4/
+outputs/ablation_v11/v11_*_12fps.jsonl
+hf_release/
+outputs/predictions_v20/
+outputs/ablation_agentic/plots_*/

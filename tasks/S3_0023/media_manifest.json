@@ -1,0 +1,24 @@
+{
+  "task_id": "S3_0023",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/keystroke/clips/S3_0023.mp4",
+    "sha256": "74e03f20a1a01ae616f1f9680cfce0cc3a008df04854fb0779da53e7fa7b162e",
+    "bytes": 35921,
+    "fps": 12,
+    "duration_sec": 1.123,
+    "raw_audit_path": null,
+    "raw_audit_sha256": null
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "S3_0023__timbre_equalized",
+      "intervention": "timbre_equalized",
+      "intervention_meta": {
+        "acoustic_ablation": "timbre_equalized"
+      },
+      "mp4_path": "data/mp4_eval/keystroke/interventions/S3_0023__timbre_equalized.mp4",
+      "sha256": "e5674934ef39cded2bd8fe0fd728764f4ab1e8dd18a3b3207c7020b5a573dca7",
+      "bytes": 34489
+    }
+  ]
+}

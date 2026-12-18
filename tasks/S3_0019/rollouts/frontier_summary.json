@@ -1,0 +1,70 @@
+{
+  "task_id": "S3_0019",
+  "difficulty_tier": "flagship_hard",
+  "calibrated_roster": {
+    "n_models": 6,
+    "pass_count": 1,
+    "pass_rate": 0.1667,
+    "models": [
+      {
+        "model_id": "Gemini 2.5 Pro [4fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": "QAT",
+        "confidence": 0.8,
+        "abstained": false,
+        "passed": true,
+        "hallucinated_l3": null
+      },
+      {
+        "model_id": "Gemini 3.5 Flash-Lite [1fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": "PAT",
+        "confidence": 0.85,
+        "abstained": false,
+        "passed": false,
+        "hallucinated_l3": null
+      },
+      {
+        "model_id": "Gemini 3.7 Flash [1fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": "PAT",
+        "confidence": 0.88,
+        "abstained": false,
+        "passed": false,
+        "hallucinated_l3": null
+      },
+      {
+        "model_id": "Gemini 3.7 Flash [6fps]",
+        "eval_mode": "agentic_tool_inspection",
+        "predicted_label": "PAT",
+        "confidence": 0.72,
+        "abstained": false,
+        "passed": false,
+        "hallucinated_l3": null
+      },
+      {
+        "model_id": "Gemini 4 Neon [1fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": "PAT",
+        "confidence": 0.72,
+        "abstained": false,
+        "passed": false,
+        "hallucinated_l3": null
+      },
+      {
+        "model_id": "Gemini 4 Neon [6fps]",
+        "eval_mode": "agentic_tool_inspection",
+        "predicted_label": "PAT",
+        "confidence": 0.75,
+        "abstained": false,
+        "passed": false,
+        "hallucinated_l3": null
+      }
+    ]
+  },
+  "naive_roster": {
+    "n_models": 0,
+    "pass_rate": null,
+    "models": []
+  }
+}

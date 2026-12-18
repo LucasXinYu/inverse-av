@@ -1,0 +1,47 @@
+{
+  "task_id": "B3_0004",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v20_expansion/B3_card_monte_sleight/B3_0004.mp4",
+    "sha256": "d81fac6d9e56730a8813408c15cd88a0903f2e57c2fc191454fe10d6740e1126",
+    "bytes": 97174,
+    "fps": 16,
+    "duration_sec": 5.5,
+    "raw_audit_path": "data/mp4_eval/v20_expansion/B3_card_monte_sleight/B3_0004.mp4",
+    "raw_audit_sha256": "d81fac6d9e56730a8813408c15cd88a0903f2e57c2fc191454fe10d6740e1126"
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "B3_0004__desync_300ms",
+      "intervention": "desync_300ms",
+      "intervention_meta": {
+        "audio_shift_ms": 300,
+        "tier": "core"
+      },
+      "mp4_path": "data/mp4_eval/v20_expansion/interventions/B3_0004__desync_300ms.mp4",
+      "sha256": "75c0d2e3444a97d16a56a7e01d7bc8fb87b55dfef38202637e970dfbdb6f8b85",
+      "bytes": 93085
+    },
+    {
+      "sample_id": "B3_0004__fps_2",
+      "intervention": "fps_2",
+      "intervention_meta": {
+        "effective_fps": 2,
+        "tier": "core"
+      },
+      "mp4_path": "data/mp4_eval/v20_expansion/interventions/B3_0004__fps_2.mp4",
+      "sha256": "ce89f84040c83e570a5d812811af49e3e4a403e3b617bdef0ccf72683e70e421",
+      "bytes": 77685
+    },
+    {
+      "sample_id": "B3_0004__video_only",
+      "intervention": "video_only",
+      "intervention_meta": {
+        "audio_muted": true,
+        "tier": "core"
+      },
+      "mp4_path": "data/mp4_eval/v20_expansion/interventions/B3_0004__video_only.mp4",
+      "sha256": "d71b17795b0a1c5c08615e00139c056deb37841a8d543e3b7de98853e854df5e",
+      "bytes": 35638
+    }
+  ]
+}

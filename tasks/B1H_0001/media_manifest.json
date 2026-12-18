@@ -1,0 +1,24 @@
+{
+  "task_id": "B1H_0001",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v11_expansion/B1_hard_4cup_perm/B1H_0001.mp4",
+    "sha256": "68200eece000f46e8a68a489f6b6ba1fc44326a5bc508db8683405fdd65afca3",
+    "bytes": 120500,
+    "fps": 12,
+    "duration_sec": 9.75,
+    "raw_audit_path": "data/mp4_eval/v11_expansion/B1_hard_4cup_perm/B1H_0001.mp4",
+    "raw_audit_sha256": "68200eece000f46e8a68a489f6b6ba1fc44326a5bc508db8683405fdd65afca3"
+  },
+  "counterfactual_variants": [
+    {
+      "sample_id": "B1H_0001__fps_2",
+      "intervention": "fps_2",
+      "intervention_meta": {
+        "effective_fps": 2
+      },
+      "mp4_path": "data/mp4_eval/v11_expansion/interventions/B1H_0001__fps_2.mp4",
+      "sha256": "61a5dc37cee5376a3602f9f17764646b4ae9e1d381bb0d83c921182d909f1a94",
+      "bytes": 102011
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "verification_method": "information_theoretic_uniform_bound",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "All four playing cards are shuffled inside an opaque matte-black dealer shoe from frame 0; exact posterior over slots '1'..'4' is strictly Uniform(0.25) with Shannon entropy 2.000 bits.",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": null,
+    "confidence": 0.25,
+    "predicted_distribution": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.25,
+      "4": 0.25
+    },
+    "abstained": true,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": false
+  }
+}

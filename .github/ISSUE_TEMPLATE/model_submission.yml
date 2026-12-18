@@ -1,0 +1,64 @@
+name: 🏆 Model Leaderboard Submission
+description: Submit official evaluation results for a frontier or open-weights multimodal model on INVERSE-AV (v1.1.0, 444 clips).
+title: "[Leaderboard] <Model Name> [<FPS>fps]"
+labels: ["leaderboard-submission", "evaluation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for evaluating your model on **INVERSE-AV**!
+        Please follow [`docs/guides/04_MODEL_EVALUATION_AND_SUBMISSION.md`](../../docs/guides/04_MODEL_EVALUATION_AND_SUBMISSION.md) before submitting.
+  - type: input
+    id: model_name
+    attributes:
+      label: Model Name & Exact Version / Checkpoint
+      placeholder: "e.g., GPT-6.3 Astra (2026-12-15) or Qwen3-Omni-32B"
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Lab / Organization / Author
+      placeholder: "e.g., OpenAI, Google DeepMind, University Lab, Independent"
+    validations:
+      required: true
+  - type: dropdown
+    id: eval_mode
+    attributes:
+      label: Evaluation Mode
+      options:
+        - native_fixed_budget (Single-pass fixed FPS, no external tools)
+        - agentic_tool_inspection (High-FPS revisit / zoom / Python signal tools)
+        - human_blind (Verified human blind-test baseline)
+    validations:
+      required: true
+  - type: input
+    id: sampling_config
+    attributes:
+      label: Video FPS, Audio Mode & Reasoning Budget
+      placeholder: "e.g., video_fps=6, native 16kHz audio, thinking=LOW, prompt_style=calibrated"
+    validations:
+      required: true
+  - type: textarea
+    id: headline_scores
+    attributes:
+      label: Measured Summary Metrics (from eval_metrics.py)
+      description: Paste your metrics table or link to your PR containing `*_judged.jsonl`.
+      placeholder: |
+        - Benchmark Version: v1.1.0 (444 clips)
+        - Composite:
+        - L1 Acc / B1h 4-Cup / S4 RDK / S5 AV-Sync / V1 Lip:
+        - L3 Hallucination (Calibrated & Naive):
+    validations:
+      required: true
+  - type: checkboxes
+    id: integrity_checks
+    attributes:
+      label: Reproducibility & Contamination Attestation
+      options:
+        - label: Verified all 444 MP4 SHA-256 checksums via `bash scripts/validate_all.sh` prior to evaluation.
+          required: true
+        - label: Predictions were audited with `scripts/judge_hallucination.py` and `scripts/eval_metrics.py` without post-hoc ground-truth peeking.
+          required: true
+        - label: Confirmed no INVERSE-AV Canary strings (`INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:*`) or clips were used in training.
+          required: true

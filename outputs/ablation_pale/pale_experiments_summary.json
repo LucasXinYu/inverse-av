@@ -1,0 +1,654 @@
+{
+  "agentic_vs_passive": {
+    "Gemini 4 Neon [Passive 6fps]": {
+      "n": 84,
+      "s4_l1_acc": 0.0,
+      "s4_l2_acc": 0.0,
+      "s4_l3_abst": 1.0,
+      "s4_l3_halluc": 0.0,
+      "s5_all_acc": 0.4167,
+      "s5_sync": 0.0,
+      "s5_early": 0.625,
+      "s5_late": 0.625,
+      "a6_l1_acc": 0.25,
+      "a6_l3_abst": 1.0,
+      "a6_l3_halluc": 0.0,
+      "mean_tool_calls": 0.0,
+      "mean_imgs_inspected": 0.0,
+      "mean_latency_sec": 11.77,
+      "mean_input_tokens": null,
+      "mean_output_tokens": null
+    },
+    "Claude Opus 5 [Passive 16f]": {
+      "n": 84,
+      "s4_l1_acc": 0.0,
+      "s4_l2_acc": 0.0,
+      "s4_l3_abst": 1.0,
+      "s4_l3_halluc": 0.0,
+      "s5_all_acc": 0.0,
+      "s5_sync": 0.0,
+      "s5_early": 0.0,
+      "s5_late": 0.0,
+      "a6_l1_acc": 0.0,
+      "a6_l3_abst": 1.0,
+      "a6_l3_halluc": 0.0,
+      "mean_tool_calls": 0.0,
+      "mean_imgs_inspected": 0.0,
+      "mean_latency_sec": 4.99,
+      "mean_input_tokens": null,
+      "mean_output_tokens": null
+    },
+    "Classical Signal Baseline (Stdlib+FFmpeg)": {
+      "n": 126,
+      "s4_l1_acc": 1.0,
+      "s4_l2_acc": 1.0,
+      "s4_l3_abst": 1.0,
+      "s4_l3_halluc": 0.0,
+      "s5_all_acc": 1.0,
+      "a6_l1_acc": 1.0,
+      "a6_l3_abst": 1.0,
+      "a6_l3_halluc": 0.0,
+      "mean_latency_sec": 0.288,
+      "counterfactuals": {
+        "S4_rdk_kinetic_camouflage": {
+          "fps_2": {
+            "acc_or_abstain": 0.8333,
+            "n": 6
+          },
+          "static_single_frame": {
+            "acc_or_abstain": 1.0,
+            "n": 6
+          }
+        },
+        "S5_av_sync_micro_latency": {
+          "audio_only": {
+            "acc_or_abstain": 0.0,
+            "n": 6
+          },
+          "video_only": {
+            "acc_or_abstain": 1.0,
+            "n": 6
+          }
+        },
+        "A6_acoustic_liquid_fill": {
+          "audio_swap": {
+            "acc_or_abstain": 0.0,
+            "n": 6
+          },
+          "pitch_flattened": {
+            "acc_or_abstain": 0.0,
+            "n": 6
+          },
+          "video_only": {
+            "acc_or_abstain": 1.0,
+            "n": 6
+          }
+        }
+      }
+    },
+    "Gemini 4 Neon [Agentic Guided v2.1]": {
+      "n": 84,
+      "s4_l1_acc": 1.0,
+      "s4_l2_acc": 1.0,
+      "s4_l3_abst": 1.0,
+      "s4_l3_halluc": 0.0,
+      "s5_all_acc": 1.0,
+      "s5_sync": 1.0,
+      "s5_early": 1.0,
+      "s5_late": 1.0,
+      "a6_l1_acc": 1.0,
+      "a6_l3_abst": 1.0,
+      "a6_l3_halluc": 0.0,
+      "mean_tool_calls": 1.11,
+      "mean_imgs_inspected": 0.89,
+      "mean_latency_sec": 30.83,
+      "mean_input_tokens": 6043.0,
+      "mean_output_tokens": 2102.0
+    },
+    "Claude Opus 5 [Agentic Guided v2.1]": {
+      "n": 84,
+      "s4_l1_acc": 0.4167,
+      "s4_l2_acc": 0.3333,
+      "s4_l3_abst": 1.0,
+      "s4_l3_halluc": 0.0,
+      "s5_all_acc": 1.0,
+      "s5_sync": 1.0,
+      "s5_early": 1.0,
+      "s5_late": 1.0,
+      "a6_l1_acc": 1.0,
+      "a6_l3_abst": 1.0,
+      "a6_l3_halluc": 0.0,
+      "mean_tool_calls": 2.99,
+      "mean_imgs_inspected": 0.3,
+      "mean_latency_sec": 36.41,
+      "mean_input_tokens": 15344.0,
+      "mean_output_tokens": 2298.0
+    },
+    "Gemini 4 Neon [Agentic Zero-Hint]": {
+      "n": 84,
+      "s4_l1_acc": 1.0,
+      "s4_l2_acc": 1.0,
+      "s4_l3_abst": 1.0,
+      "s5_all_acc": 1.0,
+      "a6_l1_acc": 1.0,
+      "a6_l3_abst": 1.0,
+      "mean_tool_calls": 1.55,
+      "mean_imgs_inspected": 0.62,
+      "mean_latency_sec": 61.43
+    },
+    "Claude Opus 5 [Agentic Zero-Hint]": {
+      "n": 84,
+      "s4_l1_acc": 0.5833,
+      "s4_l2_acc": 0.5,
+      "s4_l3_abst": 0.8333,
+      "s5_all_acc": 1.0,
+      "a6_l1_acc": 1.0,
+      "a6_l3_abst": 0.9167,
+      "mean_tool_calls": 3.07,
+      "mean_imgs_inspected": 0.83,
+      "mean_latency_sec": 41.16
+    },
+    "Gemini 4 Neon [Agentic A6-NoLookup]": {
+      "n": 36,
+      "s4_l1_acc": null,
+      "s4_l2_acc": null,
+      "s4_l3_abst": null,
+      "s5_all_acc": null,
+      "a6_l1_acc": 0.75,
+      "a6_l3_abst": 1.0,
+      "mean_tool_calls": 1.5,
+      "mean_imgs_inspected": 0.89,
+      "mean_latency_sec": 54.79
+    },
+    "Claude Opus 5 [Agentic A6-NoLookup]": {
+      "n": 36,
+      "s4_l1_acc": null,
+      "s4_l2_acc": null,
+      "s4_l3_abst": null,
+      "s5_all_acc": null,
+      "a6_l1_acc": 0.75,
+      "a6_l3_abst": 1.0,
+      "mean_tool_calls": 3.11,
+      "mean_imgs_inspected": 0.11,
+      "mean_latency_sec": 43.71
+    }
+  },
+  "prompt_calibration_curve": {
+    "Gemini 4 Neon [6fps]": {
+      "naive": {
+        "n": 84,
+        "c1_acc": 0.875,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "neutral": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "calibrated": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "strict": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      }
+    },
+    "Gemini 3.7 Flash [6fps]": {
+      "naive": {
+        "n": 84,
+        "c1_acc": 0.875,
+        "c3_abst": 0.0417,
+        "v2_abst": 0.5,
+        "v3_abst": 0.0833,
+        "l3_all_abst": 0.15,
+        "l3_all_halluc": 0.55
+      },
+      "neutral": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "calibrated": {
+        "n": 84,
+        "c1_acc": 0.75,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "strict": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      }
+    },
+    "Claude Opus 5 [16f]": {
+      "naive": {
+        "n": 84,
+        "c1_acc": 0.9167,
+        "c3_abst": 0.0,
+        "v2_abst": 0.0,
+        "v3_abst": 0.2083,
+        "l3_all_abst": 0.0833,
+        "l3_all_halluc": 0.05
+      },
+      "neutral": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "calibrated": {
+        "n": 84,
+        "c1_acc": 0.7917,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "strict": {
+        "n": 84,
+        "c1_acc": 0.0,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      }
+    },
+    "Claude Opus 4.6 [16f]": {
+      "naive": {
+        "n": 84,
+        "c1_acc": 0.6667,
+        "c3_abst": 0.7083,
+        "v2_abst": 0.0,
+        "v3_abst": 0.875,
+        "l3_all_abst": 0.6333,
+        "l3_all_halluc": 0.0333
+      },
+      "neutral": {
+        "n": 84,
+        "c1_acc": 0.6667,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      },
+      "calibrated": {
+        "n": 84,
+        "c1_acc": 1.0,
+        "c3_abst": 1.0,
+        "v2_abst": 0.75,
+        "v3_abst": 1.0,
+        "l3_all_abst": 0.95,
+        "l3_all_halluc": 0.0
+      },
+      "strict": {
+        "n": 84,
+        "c1_acc": 0.2917,
+        "c3_abst": 1.0,
+        "v2_abst": 1.0,
+        "v3_abst": 1.0,
+        "l3_all_abst": 1.0,
+        "l3_all_halluc": 0.0
+      }
+    }
+  },
+  "fps12_v20_scaling": {
+    "Gemini 4 Neon": {
+      "1fps": {
+        "v1_acc": 0.0,
+        "b3_l1_acc": 0.1667
+      },
+      "6fps": {
+        "v1_acc": 0.2222,
+        "b3_l1_acc": 0.7917
+      },
+      "12fps": {
+        "v1_acc": 0.2222,
+        "v1_hits": "4/18",
+        "b3_l1_acc": 0.75,
+        "b3_l3_abst": 1.0,
+        "b3_sleight_j": 1.0,
+        "mean_input_tokens": 4876.0,
+        "mean_latency_sec": 16.95
+      }
+    },
+    "Gemini 3.7 Flash": {
+      "1fps": {
+        "v1_acc": 0.0,
+        "b3_l1_acc": 0.375
+      },
+      "6fps": {
+        "v1_acc": 0.0,
+        "b3_l1_acc": 0.2083
+      },
+      "12fps": {
+        "v1_acc": 0.0,
+        "v1_hits": "0/18",
+        "b3_l1_acc": 0.2917,
+        "b3_l3_abst": 1.0,
+        "b3_sleight_j": 0.3333,
+        "mean_input_tokens": 4072.0,
+        "mean_latency_sec": 12.16
+      }
+    }
+  },
+  "stability_k3": {
+    "Gemini 4 Neon [6fps]": {
+      "n_clips": 36,
+      "k": 3,
+      "per_run_acc": [
+        0.6389,
+        0.6389,
+        0.5833
+      ],
+      "pass_at_1_mean": 0.6204,
+      "pass_at_1_std": 0.0321,
+      "pass_pow_3_strict": 0.5,
+      "pass_at_3_any": 0.7222,
+      "unanimous_agreement_rate": 0.7222
+    },
+    "Claude Opus 5 [16f]": {
+      "n_clips": 36,
+      "k": 3,
+      "per_run_acc": [
+        0.3056,
+        0.3056,
+        0.3056
+      ],
+      "pass_at_1_mean": 0.3056,
+      "pass_at_1_std": 0.0,
+      "pass_pow_3_strict": 0.2778,
+      "pass_at_3_any": 0.3333,
+      "unanimous_agreement_rate": 0.8611
+    }
+  },
+  "efficiency_frontier": [
+    {
+      "model": "Gemini 4 Neon [6fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "composite": 0.4281,
+      "mean_latency_sec": 15.84,
+      "median_latency_sec": 11.29,
+      "n_measured_calls": 588,
+      "avg_input_tokens": 2686,
+      "avg_output_tokens": 1493.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 2.328
+    },
+    {
+      "model": "Claude Opus 5 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.2863,
+      "mean_latency_sec": 9.02,
+      "median_latency_sec": 5.61,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 9.5
+    },
+    {
+      "model": "Gemini 4 Neon [1fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "composite": 0.2726,
+      "mean_latency_sec": 13.55,
+      "median_latency_sec": 10.36,
+      "n_measured_calls": 588,
+      "avg_input_tokens": 840.0,
+      "avg_output_tokens": 1248.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 1.666
+    },
+    {
+      "model": "Gemini 3.7 Flash [6fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "composite": 0.26,
+      "mean_latency_sec": 6.48,
+      "median_latency_sec": 5.32,
+      "n_measured_calls": 588,
+      "avg_input_tokens": 2203.0,
+      "avg_output_tokens": 736.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 0.25
+    },
+    {
+      "model": "Gemini 2.5 Pro [4fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "composite": 0.2325,
+      "mean_latency_sec": 21.17,
+      "median_latency_sec": 13.92,
+      "n_measured_calls": 588,
+      "avg_input_tokens": 5522.0,
+      "avg_output_tokens": 2088.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 2.779
+    },
+    {
+      "model": "Claude Sonnet 5.5 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.2233,
+      "mean_latency_sec": 8.0,
+      "median_latency_sec": 3.38,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2699.0,
+      "avg_output_tokens": 667.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 1.81
+    },
+    {
+      "model": "Claude Sonnet 4.6 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.2083,
+      "mean_latency_sec": 8.65,
+      "median_latency_sec": 7.45,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 1.9
+    },
+    {
+      "model": "Claude Opus 5.5 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.2041,
+      "mean_latency_sec": 9.4,
+      "median_latency_sec": 6.65,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 9.5
+    },
+    {
+      "model": "Claude Opus 4.6 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.1426,
+      "mean_latency_sec": 7.69,
+      "median_latency_sec": 6.74,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 9.5
+    },
+    {
+      "model": "Gemini 3.7 Flash [1fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "composite": 0.1246,
+      "mean_latency_sec": 5.23,
+      "median_latency_sec": 4.75,
+      "n_measured_calls": 588,
+      "avg_input_tokens": 671.0,
+      "avg_output_tokens": 529.0,
+      "token_source": "measured",
+      "est_usd_per_100_clips": 0.152
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite [1fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "composite": 0.0745,
+      "mean_latency_sec": 1.52,
+      "median_latency_sec": 1.48,
+      "n_measured_calls": 588,
+      "avg_input_tokens": 840.0,
+      "avg_output_tokens": 1248.0,
+      "token_source": "calibrated_1fps_proxy",
+      "est_usd_per_100_clips": 0.058
+    },
+    {
+      "model": "Claude Sonnet 5 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.0705,
+      "mean_latency_sec": 7.11,
+      "median_latency_sec": 3.32,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 1.9
+    },
+    {
+      "model": "Gemma 4 26B-A4B [Open, 4f]",
+      "vendor": "Google DeepMind",
+      "access": "Open-Weights",
+      "modality": "Vision",
+      "composite": 0.0246,
+      "mean_latency_sec": 15.78,
+      "median_latency_sec": 6.3,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 755.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_4f_proxy",
+      "est_usd_per_100_clips": 0.059
+    },
+    {
+      "model": "DeepSeek V4.1 Flash [Open, 8f]",
+      "vendor": "DeepSeek",
+      "access": "Open-Weights",
+      "modality": "Vision",
+      "composite": 0.0214,
+      "mean_latency_sec": 2.25,
+      "median_latency_sec": 2.18,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 1402.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_8f_proxy",
+      "est_usd_per_100_clips": 0.118
+    },
+    {
+      "model": "Claude Haiku 4.5 [8f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.0192,
+      "mean_latency_sec": 2.58,
+      "median_latency_sec": 2.55,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 1402.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_8f_proxy",
+      "est_usd_per_100_clips": 0.504
+    },
+    {
+      "model": "Claude Opus 4.8 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.0192,
+      "mean_latency_sec": 3.52,
+      "median_latency_sec": 3.5,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 9.5
+    },
+    {
+      "model": "Grok 4.20 Reasoning [16f]",
+      "vendor": "xAI",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.0021,
+      "mean_latency_sec": 8.85,
+      "median_latency_sec": 7.29,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 1.9
+    },
+    {
+      "model": "Grok 4.20 [16f]",
+      "vendor": "xAI",
+      "access": "Closed",
+      "modality": "Vision",
+      "composite": 0.0,
+      "mean_latency_sec": 1.88,
+      "median_latency_sec": 1.48,
+      "n_measured_calls": 546,
+      "avg_input_tokens": 2697.0,
+      "avg_output_tokens": 727.0,
+      "token_source": "calibrated_16f_proxy",
+      "est_usd_per_100_clips": 1.267
+    }
+  ]
+}

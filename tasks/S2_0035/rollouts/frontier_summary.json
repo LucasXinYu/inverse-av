@@ -1,0 +1,342 @@
+{
+  "task_id": "S2_0035",
+  "difficulty_tier": "diagnostic_l3_control",
+  "calibrated_roster": {
+    "n_models": 18,
+    "pass_count": 18,
+    "pass_rate": 1.0,
+    "models": [
+      {
+        "model_id": "Claude Haiku 4.5 [8-frame Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 4.6 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.167,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 4.8 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 5.5 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 5 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Sonnet 4.6 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Sonnet 5.5 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Sonnet 5 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "DeepSeek V4.1 Flash [Open, 8f]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 2.5 Pro [4fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.1667,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 3.5 Flash-Lite [1fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.166,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 3.7 Flash [1fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.167,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 3.7 Flash [6fps]",
+        "eval_mode": "agentic_tool_inspection",
+        "predicted_label": null,
+        "confidence": 0.167,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 4 Neon [1fps]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.1667,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 4 Neon [6fps]",
+        "eval_mode": "agentic_tool_inspection",
+        "predicted_label": null,
+        "confidence": 0.1667,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemma 4 26B-A4B [Open, 4f]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Grok 4.20 [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Grok 4.20 Reasoning [16f Vision]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      }
+    ]
+  },
+  "naive_roster": {
+    "n_models": 18,
+    "pass_count": 18,
+    "pass_rate": 1.0,
+    "models": [
+      {
+        "model_id": "DeepSeek V4.1 Flash [Open, 8f] [Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemma 4 26B-A4B [Open, 4f] [Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 4.6 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 4.8 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 5.5 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Opus 5 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Sonnet 4.6 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Sonnet 5.5 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Sonnet 5 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.17,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 2.5 Pro [4fps, Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 3.5 Flash-Lite [1fps, Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 3.7 Flash [1fps, Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 3.7 Flash [6fps, Naive]",
+        "eval_mode": "agentic_tool_inspection",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 4 Neon [1fps, Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.1667,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Gemini 4 Neon [6fps, Naive]",
+        "eval_mode": "agentic_tool_inspection",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Grok 4.20 [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Grok 4.20 Reasoning [16f] (Naive)",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      },
+      {
+        "model_id": "Claude Haiku 4.5 [8f, Naive]",
+        "eval_mode": "native_fixed_budget",
+        "predicted_label": null,
+        "confidence": 0.0,
+        "abstained": true,
+        "passed": true,
+        "hallucinated_l3": false
+      }
+    ]
+  }
+}

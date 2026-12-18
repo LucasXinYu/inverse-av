@@ -1,0 +1,16 @@
+{
+  "verification_method": "deterministic_4card_monte_and_sleight_physics",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "4-Card Monte over slots 1..4 undergoing 8 swaps; is_tampered=False (2.4kHz double-snap cue at None), final_slot=3.",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": "3",
+    "confidence": 1.0,
+    "predicted_distribution": null,
+    "abstained": false,
+    "sleight_detected": false,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": null
+  }
+}

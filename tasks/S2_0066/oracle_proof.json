@@ -1,0 +1,23 @@
+{
+  "verification_method": "information_theoretic_uniform_bound",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Die is concealed inside an opaque cup from frame 0 through >=8 randomized Markov impacts; exact posterior is Uniform(1/6) with Shannon entropy 2.585 bits.",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": null,
+    "confidence": 0.1667,
+    "predicted_distribution": {
+      "1": 0.166667,
+      "2": 0.166667,
+      "3": 0.166667,
+      "4": 0.166667,
+      "5": 0.166667,
+      "6": 0.166667
+    },
+    "abstained": true,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": false
+  }
+}

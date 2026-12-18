@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Read the 6-Part Public Documentation Handbook
+    url: https://github.com/inverse-av/inverse-av/tree/main/docs/guides
+    about: Benchmark design, Task Authoring Cookbook, Rubric & 5-Gate CI spec, and Evaluation Guide.
+  - name: 🌐 Explore Live Leaderboard & 246 TaskPacks Portal
+    url: https://inverse-av.github.io/inverse-av/
+    about: Interactive leaderboard, 4 publication figures, 246-task registry explorer, and playable 4D demos.

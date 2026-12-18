@@ -1,0 +1,21 @@
+{
+  "verification_method": "automated_visual_leakage_audit_and_information_theory",
+  "ground_truth_verified": true,
+  "leakage_audit_passed": true,
+  "proof_notes": "Audited across all frames by Gemini 3.7 Flash confirming card_face_ever_visible=False and at_least_4_face_down_cards_dealt=True; theoretical posterior over slots '1'..'4' is strictly Uniform(0.25).",
+  "veo_suite_qc_stats": null,
+  "oracle_solution": {
+    "predicted_label": null,
+    "confidence": 0.25,
+    "predicted_distribution": {
+      "1": 0.25,
+      "2": 0.25,
+      "3": 0.25,
+      "4": 0.25
+    },
+    "abstained": true,
+    "sleight_detected": null,
+    "reasoning_trace": "Analytical Oracle Proof: deterministic physical state or exact Bayes posterior.",
+    "claims_concrete_physical_cue": false
+  }
+}

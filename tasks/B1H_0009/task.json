@@ -1,0 +1,65 @@
+{
+  "canary": "INVERSE-AV-CANARY-2026-DO-NOT-TRAIN:8f4c9a2e-7b1d-4e6a-9c3f-2027icml",
+  "benchmark": "INVERSE-AV",
+  "benchmark_version": "2.1.0",
+  "task_id": "B1H_0009",
+  "task_family": "B_adversarial_state_tracking",
+  "subtask": "B1_hard_4cup_perm",
+  "source_type": "synthetic_twin",
+  "identifiability_level": "L1_identifiable",
+  "prior_regime": "uniform_physical",
+  "question_prompt": "Four opaque crimson cups sit at table positions A, B, C, and D (left to right). A gold ball is revealed under one cup at the start, covered, and then the cups undergo 8 to 10 fast legitimate swaps with no hidden switches. Track the cup containing the gold ball to the end and identify its final table position ('A', 'B', 'C', or 'D'). Return STRICT JSON with keys: {predicted_label, confidence, abstained, reasoning_trace}.",
+  "ground_truth": {
+    "label": "C",
+    "verified": true,
+    "target_distribution": null,
+    "script_details": {
+      "n_cups": 4,
+      "n_swaps": 8,
+      "start_slot": "D",
+      "swaps": [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "final_slot": "C"
+    }
+  },
+  "provenance": {
+    "author": "inverse-av-core",
+    "created_date": "2026-12-16",
+    "recorder_or_generator": "v11_4cup_hardening_engine",
+    "consent_id": "synthetic_no_human",
+    "license": "CC-BY-4.0",
+    "leakage_audit_passed": true
+  }
+}

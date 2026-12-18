@@ -1,0 +1,13 @@
+{
+  "task_id": "A6_0011",
+  "base_media": {
+    "mp4_path": "data/mp4_eval/v20_expansion/A6_acoustic_liquid_fill/A6_0011.mp4",
+    "sha256": "b736f735e79f488714806c50eb0d69a6b786eec265b70bc0070658b139912889",
+    "bytes": 45517,
+    "fps": 16,
+    "duration_sec": 3.45,
+    "raw_audit_path": "data/mp4_eval/v20_expansion/A6_acoustic_liquid_fill/A6_0011.mp4",
+    "raw_audit_sha256": "b736f735e79f488714806c50eb0d69a6b786eec265b70bc0070658b139912889"
+  },
+  "counterfactual_variants": []
+}
