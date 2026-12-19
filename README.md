@@ -9,7 +9,7 @@
 [![Real-Camera Split](https://img.shields.io/badge/📷%20Real--Camera-120%20Clips%20(R1--R5)-dc2626?style=for-the-badge)](data/mp4_eval/real_camera/manifest_real_camera.jsonl)
 [![6-Gate CI](https://img.shields.io/badge/6--Gate%20Red--Team%20CI-354%2F354%20PASS-10b981?style=for-the-badge)](outputs/AUDIT_REPORT.md)
 [![Live Models](https://img.shields.io/badge/Models-20%20(16%20Closed%20%2B%204%20Open)-7c3aed?style=for-the-badge)](outputs/LEADERBOARD.md)
-[![Live API Calls](https://img.shields.io/badge/Live%20Calls-16,990%20(0%20Errors)-0891b2?style=for-the-badge)](outputs/LEADERBOARD.md)
+[![Live API Calls](https://img.shields.io/badge/Live%20Calls-18,190%20(0%20Errors)-0891b2?style=for-the-badge)](outputs/LEADERBOARD.md)
 [![AI Agent Handoff](https://img.shields.io/badge/🤖%20Agent%20Guide-AGENTS.md-0f172a?style=for-the-badge)](AGENTS.md)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-475569?style=for-the-badge)](LICENSE)
 
@@ -32,10 +32,10 @@
 
 Viral omni-modal demonstrations (*GPT-6.3 Astra*, *Gemini 4 Neon*) suggest frontier models can infer hidden physical states from everyday recordings — reading muted lips, reconstructing occluded handwriting, decoding mechanical keyboard typing audio, catching sleight-of-hand card/cup switches, and predicting covered dice rolls. Yet anecdotal demos conflate **four fundamentally distinct mechanisms**: *(1) genuine 4D cross-modal perception*, *(2) semantic/language priors*, *(3) temporal frame-rate density*, and *(4) confident pseudo-physics hallucination past the identifiability boundary*.
 
-**INVERSE-AV (`v2.6.0`)** turns those anecdotes into a **zero-contamination, 6-gate red-team verified scientific measurement instrument** modeled after **PALE (*Personal Agents' Last Exam*)** and **Terminal-Bench 4 / Harbor** — now spanning **Three Tiers (`1,146` SHA-256 Verified MP4s)**: `588` Core Controlled + Veo 3.1 MP4s (`354` TaskPacks), `438` Stratified Scale-Up MP4s, and **`120` 100% Real-Camera Validation MP4s (`R1–R5`)** curated from openly licensed academic video datasets — paired with an interactive **354 × 22 Task Heatmap & 6,960-Trajectory Split-Diff Viewer** (`site/index.html`) displaying full model-authored Python scripts and inline diagnostic plots.
+**INVERSE-AV (`v2.7.0`)** turns those anecdotes into a **zero-contamination, 6-gate red-team verified scientific measurement instrument** modeled after **PALE (*Personal Agents' Last Exam*)** and **Terminal-Bench 4 / Harbor** — now spanning **Three Tiers (`1,146` SHA-256 Verified MP4s)**: `588` Core Controlled + Veo 3.1 MP4s (`354` TaskPacks), `438` Stratified Scale-Up MP4s, and **`120` 100% Real-Camera Validation MP4s (`R1–R5`)** curated from openly licensed academic video datasets **and live-evaluated across 10 frontier models (`1,200` real-camera calls, `0` errors; `18,190` total live calls!)** — paired with an interactive **354 × 22 Task Heatmap & 6,960-Trajectory Split-Diff Viewer** (`site/index.html`).
 
 > [!TIP]
-> **Continuing development on a new machine or with an AI coding agent?** Read **[`AGENTS.md`](AGENTS.md)** for the exact current state (`v2.6.0`), one-command Hugging Face MP4 sync (`python3 scripts/download_from_hf.py --tier full` or `--tier real`), rebuild pipeline, and remaining TODOs ([Issue #1 Real-Camera Evaluation](https://github.com/LucasXinYu/inverse-av/issues/1), [Issue #2 Human Baseline](https://github.com/LucasXinYu/inverse-av/issues/2)).
+> **Continuing development on a new machine or with an AI coding agent?** Read **[`AGENTS.md`](AGENTS.md)** for the exact current state (`v2.7.0`), one-command Hugging Face MP4 sync (`python3 scripts/download_from_hf.py --tier full` or `--tier real`), rebuild pipeline, and remaining TODOs ([Issue #1 Optional Smartphone Extensions](https://github.com/LucasXinYu/inverse-av/issues/1), [Issue #2 Human Baseline](https://github.com/LucasXinYu/inverse-av/issues/2)).
 
 <div align="center">
   <img src="docs/assets/teaser_overview.svg" alt="INVERSE-AV Architecture & Passive-to-Agentic Leap" width="100%" />
@@ -152,9 +152,32 @@ Full 3-Track + 4-Domain + 1,026-Clip Scale-Up Leaderboards: [`outputs/LEADERBOAR
 
 ---
 
-## 📷 Tier 3 · 100% Real-Camera Validation Split (`120` Real MP4 Clips, `R1–R5`, `v2.6.0`)
+## 📷 Tier 3 · 100% Real-Camera Validation Split & Live 10-Model Transfer Leaderboard (`120` Real MP4s, `R1–R5`, `v2.7.0`)
 
-To directly test **synthetic-to-real domain transfer** without relying solely on controlled or generative video, **`v2.6.0`** adds a reproducible **120-clip 100% Real-Camera Validation Split** (`source_type: "real"`, [`data/mp4_eval/real_camera/manifest_real_camera.jsonl`](data/mp4_eval/real_camera/manifest_real_camera.jsonl), built via [`scripts/build_real_camera_suite.py`](scripts/build_real_camera_suite.py)) curated from three openly licensed real-camera academic benchmarks with strict leak-prevention edits:
+To directly validate **synthetic-to-real domain transfer** on natural indoor cameras, **`v2.7.0`** evaluates **10 multi-vendor frontier models** (`1,200` live calls, `0` errors — full breakdown in [`outputs/REAL_CAMERA_LEADERBOARD.md`](outputs/REAL_CAMERA_LEADERBOARD.md)) across **120 100% real-camera MP4 clips** (`source_type: "real"`, [`data/mp4_eval/real_camera/manifest_real_camera.jsonl`](data/mp4_eval/real_camera/manifest_real_camera.jsonl), built reproducibly via [`scripts/build_real_camera_suite.py`](scripts/build_real_camera_suite.py)):
+
+<div align="center">
+  <img src="paper/figures/fig7_real_camera_transfer.svg" alt="Figure 7: Tier 3 100% Real-Camera Validation Across 10 Models" width="92%" />
+</div>
+
+| # | Model / System | Access | Modality | **Overall [95% CI] ↑** | Vision (`R1+R2`) ↑ | `R1` Cups (24) ↑ | `R1` Sleight $J$ ↑ | `R2` Lip (24) ↑ | `R3` Pour (24) ↑ | `R4` Sync (24) ↑ | `R5` Temp (24) ↑ |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 🥇 | **Gemini 2.5 Pro [4fps]** | `Closed` | `Omni-AV` | **0.325** `[0.24,0.42]` | **0.250** | **0.500** | 0.000 | 0.000 | **0.333** | 0.417 | 0.375 |
+| 🥇 | **Gemini 3.7 Flash [6fps]** | `Closed` | `Omni-AV` | **0.325** `[0.24,0.42]` | **0.250** | **0.500** | 0.000 | 0.000 | 0.250 | **0.458** | 0.417 |
+| 🥇 | **Gemini 4 Neon [6fps]** | `Closed` | `Omni-AV` | **0.325** `[0.24,0.42]` | 0.229 | 0.458 | 0.000 | 0.000 | 0.167 | 0.417 | **0.583** *(p=.010)* |
+| 4 | **Gemini 4 Neon [1fps]** | `Closed` | `Omni-AV` | 0.317 `[0.23,0.42]` | 0.208 | 0.417 | 0.000 | 0.000 | **0.333** | 0.333 | 0.500 |
+| 5 | **Gemini 3.5 Flash-Lite [1fps]** | `Closed` | `Omni-AV` | 0.250 `[0.17,0.33]` | 0.146 | 0.292 | 0.000 | 0.000 | **0.333** | 0.292 | 0.333 |
+| 6 | **Claude Sonnet 5.5 [16f]** | `Closed` | `Vision` | 0.158 `[0.10,0.23]` | 0.229 | 0.458 | **0.167** | 0.000 | 0.000 | 0.000 | 0.333 |
+| 7 | **Gemma 4 26B-A4B [Open, 4f]** | **`Open`** | `Vision` | 0.158 `[0.09,0.23]` | 0.188 | 0.375 | 0.000 | 0.000 | 0.000 | 0.000 | 0.417 |
+| 8 | **Claude Opus 5 [16f]** | `Closed` | `Vision` | 0.117 `[0.06,0.17]` | 0.167 | 0.333 | -0.333 | 0.000 | 0.000 | 0.000 | 0.250 |
+| 9 | **DeepSeek V4.1 Flash [Open, 8f]** | **`Open`** | `Vision` | 0.092 `[0.04,0.15]` | 0.062 | 0.125 | 0.000 | 0.000 | 0.000 | 0.000 | 0.333 |
+| 10 | **Grok 4.20 Reasoning [16f]** | `Closed` | `Vision` | 0.075 `[0.03,0.12]` | 0.083 | 0.167 | 0.000 | 0.000 | 0.000 | 0.000 | 0.208 |
+
+**Key Synthetic-to-Real Validation Findings (`v2.7.0`):**
+- **🎯 Exact 3-Decimal Replication of Sub-300ms AV-Sync (`S5 → R4`):** `Gemini 4 Neon` scores **`0.333` (`1fps`) → `0.417` (`6fps`)** on *both* synthetic `S5` AND 100% real-camera `R4` (`Δ = +0.000`!), confirming our synthetic twin accurately measures real-world cross-modal alignment bottlenecks.
+- **🎯 Real Opaque Mug Pouring Acoustics (`A6 → R3`):** Locking real Oxford Sound-of-Water 50 opaque mugs to exact `2.50s` keeps every Omni-AV model near chance (`0.167–0.333` vs `0.250`), matching synthetic `A6`!
+- **🎯 Real Muted Zero-Prior Lip-Reading Collapse (`V1 → R2`):** Every single one of the 10 models scores **`0/24 (0.000)`** exact match on muted real-camera Sheffield GRID `LETTER+DIGIT` codes (`0.4%` chance), though `Gemini 4 Neon [6fps]` shows the highest digit recall (`16.7%` vs `10%` chance) and drops abstention from `83.3% (1fps) → 0% (6fps)`.
+- **🎯 Genuine Real-Camera Thermal Pouring Acoustics (`R5`):** **`Gemini 4 Neon [6fps]` achieves `0.583` (`14/24`, exact binomial `p = 0.0103` vs `0.333` chance)** on real kitchen Hot/Cold/No-Pour acoustics, outperforming `1fps` (`0.500`), Flash (`0.417`), and Vision-Only endpoints (`0.208–0.417`, which abstain `95.8–100%` honestly on audio-only `R3`/`R4`).
 
 | Subtask | Clips | Family | Real-Camera Source & License | Anti-Leak / Exact-Balance Design |
 |---|---:|---|---|---|
@@ -178,7 +201,7 @@ flowchart LR
     GH["💻 GitHub Repo<br/>LucasXinYu/inverse-av<br/>354 TaskPacks · Real Manifest · Code · Paper · Site"]
     HF["🤗 Hugging Face Hub<br/>lucas1026/inverse-av<br/>core: 588 · scaleup: 438 · real: 120 (1,146 MP4s)"]
     CI["🛡️ 6-Gate Red-Team CI<br/>354/354 Oracle · 588 SHA-256<br/>0 Reward Hacks · 0 Leaks"]
-    EVAL["⚡ Multi-Vendor & Agentic Eval<br/>20 Live Models · Python+FFmpeg Sandbox<br/>16,990 API Calls · 0 Errors"]
+    EVAL["⚡ Multi-Vendor & Agentic Eval<br/>20 Live Models · 10 Real-Camera Models<br/>18,190 API Calls · 0 Errors"]
     OUT["🌐 Outputs & Interfaces<br/>Static Portal (site/) · 4D Arena (web/)<br/>6 Vector SVGs · ICML LaTeX"]
 
     GH <-->|"scripts/download_from_hf.py<br/>scripts/push_to_huggingface.py"| HF

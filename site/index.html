@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INVERSE-AV · Open 4D Audio-Visual Inverse Inference Benchmark</title>
-  <meta name="description" content="INVERSE-AV v2.6.0: An open, 6-gate red-team verified benchmark for partially observable 4D audio-visual inverse inference with a Terminal-Bench 4 style 6,960-trajectory viewer (354 Core TaskPacks · 1,146 MP4s incl. 120 Real-Camera Clips · 20 Subtasks · 20 Models · ICML 2027)." />
+  <meta name="description" content="INVERSE-AV v2.7.0: An open, 6-gate red-team verified benchmark for partially observable 4D audio-visual inverse inference (354 Core TaskPacks · 1,146 MP4s incl. 120 Real-Camera Clips evaluated across 10 Models · 18,190 Live Calls · ICML 2027)." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark">INVERSE-AV</span>
         <span>4D Inverse Inference Benchmark</span>
-        <span class="brand-ver" id="nav-version">v2.6.0</span>
+        <span class="brand-ver" id="nav-version">v2.7.0</span>
       </a>
       <nav class="nav-links">
         <a href="#demos">4D Demos</a>
@@ -97,6 +97,7 @@
               <button class="tab" data-pane="pane-naive">🎯 Claim 3B · Naive vs. Calibrated</button>
               <button class="tab" data-pane="pane-v11">🔬 Claim 5 · Zero-Shortcut (12fps)</button>
               <button class="tab" data-pane="pane-agentic">🤖 Track C · Agentic Sandbox</button>
+              <button class="tab" data-pane="pane-real-camera">📷 Real-Camera Transfer (120)</button>
               <button class="tab" data-pane="pane-scaleup">📈 Full 1,026-Clip Scale-Up</button>
               <button class="tab" data-pane="pane-efficiency">⚡ Efficiency, Prompt &amp; k=3</button>
             </div>
@@ -351,6 +352,53 @@
                   </tr>
                 </thead>
                 <tbody id="tbody-agentic"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lb-pane" id="pane-real-camera">
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              <strong>Tier 3 · 100% Real-Camera Validation Split (<code>120</code> Real MP4s, <code>R1–R5</code>):</strong>
+              Direct synthetic-to-real domain transfer across real opaque 3-cup games (<code>R1</code>, Perception Test pre-reveal cut, 50% sleight),
+              real muted speaker lip-reading (<code>R2</code>, GRID zero-prior Letter+Digit, 0.4% chance),
+              real opaque mug liquid pouring locked to 2.50s (<code>R3</code>, Oxford Sound-of-Water 50),
+              real physical impact ±250ms AV-sync (<code>R4</code>, Perception Test), and
+              real kitchen water-temperature acoustics (<code>R5</code>, Perception Test).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Model / System</th>
+                    <th>Access</th>
+                    <th>Modality</th>
+                    <th>Overall [95% CI] ↑</th>
+                    <th>Vision (R1+R2) ↑</th>
+                    <th>R1 Cups (24) ↑</th>
+                    <th>R1 Sleight J ↑</th>
+                    <th>R2 Lip (24) ↑</th>
+                    <th>R3 Pour (24) ↑</th>
+                    <th>R4 Sync (24) ↑</th>
+                    <th>R5 Temp (24) ↑</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-real-camera"></tbody>
+              </table>
+            </div>
+            <h4 style="margin:18px 0 8px; font-size:13.5px; color:var(--ink);">Synthetic Core → 100% Real-Camera Domain Transfer Comparison</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model / System</th>
+                    <th>Cups (`B2 → R1`)</th>
+                    <th>Muted Lip (`V1 → R2`)</th>
+                    <th>Liquid Pour (`A6 → R3`)</th>
+                    <th>AV-Sync (`S5 → R4`)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-real-transfer"></tbody>
               </table>
             </div>
           </div>
@@ -782,7 +830,7 @@ python3 scripts/ingest_real_camera.py \
   author    = {{INVERSE-AV Contributors}},
   booktitle = {Proceedings of the International Conference on Machine Learning (ICML) — Datasets, Evaluations and Benchmarks Track},
   year      = {2027},
-  note      = {Open Benchmark v2.6.0: 354 Core TaskPacks, 1,146 Verified MP4 Clips (588 Core + 438 Scale-Up + 120 100% Real-Camera R1-R5), 20 Subtasks, 20 Models across 5 Labs (incl. Alibaba Qwen3-Omni-30B-A3B & Qwen2.5-Omni-7B Native AV), 16,990 Live Calls, 6,960 Inspectable Trajectories, 6-Gate Red-Team CI}
+  note      = {Open Benchmark v2.7.0: 354 Core TaskPacks, 1,146 Verified MP4 Clips (588 Core + 438 Scale-Up + 120 100% Real-Camera R1-R5 evaluated across 10 Frontier Models), 20 Subtasks, 20 Models across 5 Labs, 18,190 Live Calls (0 Errors), 6,960 Inspectable Trajectories, 6-Gate Red-Team CI}
 }</pre>
         </div>
       </div>

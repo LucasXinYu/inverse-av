@@ -55,6 +55,9 @@ def normalize_str(s: Optional[str], subtask: str = "") -> str:
         return ""
     cleaned = re.sub(r"[^\w\s]", " ", str(s).strip().upper(), flags=re.UNICODE)
     toks = cleaned.split()
+    if subtask == "R2_real_lip_reading_grid":
+        alnum = re.sub(r"[^A-Z0-9]", "", str(s).strip().upper())
+        return alnum
     if subtask == "V1_veo_lip_silent":
         all_digitish = bool(toks) and all((t in DIGIT_WORDS_NORM or t.isdigit()) for t in toks)
         if all_digitish:

@@ -382,6 +382,54 @@ function renderAblations() {
       .join("");
   }
 
+  // Tier 3 100% Real-Camera Validation Leaderboard (120 clips, R1-R5)
+  const tbReal = document.getElementById("tbody-real-camera");
+  if (tbReal) {
+    const rRows = state.data.real_eval_summary?.models || [];
+    if (!rRows.length) {
+      tbReal.innerHTML = `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:18px;">120 Real-Camera clips (R1–R5) are live on Hugging Face (<code>--tier real</code>) — run <code>scripts/run_real_camera_eval.sh</code> to populate frontier transfer scores!</td></tr>`;
+    } else {
+      tbReal.innerHTML = rRows
+        .map((r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${r.model}</strong><div style="font-size:11px; color:var(--muted);">${r.vendor || ""}</div></td>
+            <td>${accessPill(r.access)}</td>
+            <td>${modPill(r.modality)}</td>
+            <td><strong>${fmtCi(r.overall_acc, r.overall_ci95)}</strong></td>
+            <td>${fmtCi(r.vision_track_acc, r.vision_track_ci95)}</td>
+            <td><strong>${fmtCi(r.r1_acc, r.r1_ci95)}</strong></td>
+            <td>${fmt(r.r1_sleight_j)}</td>
+            <td><strong>${fmt(r.r2_acc)}</strong>${r.r2_letter_acc !== null && r.r2_letter_acc !== undefined ? `<div style="font-size:10.5px;color:var(--muted);">L:${fmt(r.r2_letter_acc,2)} D:${fmt(r.r2_digit_acc,2)}</div>` : ""}</td>
+            <td><strong>${fmtCi(r.r3_acc, r.r3_ci95)}</strong></td>
+            <td><strong>${fmtCi(r.r4_acc, r.r4_ci95)}</strong></td>
+            <td><strong>${fmtCi(r.r5_acc, r.r5_ci95)}</strong></td>
+          </tr>`)
+        .join("");
+    }
+  }
+  const tbTr = document.getElementById("tbody-real-transfer");
+  if (tbTr) {
+    const rRows = state.data.real_eval_summary?.models || [];
+    const fmtTr = (tr, k) => {
+      const d = tr?.[k];
+      if (!d) return "—";
+      const cls = d.delta >= 0 ? "pill-good" : (d.delta <= -0.15 ? "pill-bad" : "pill-warn");
+      return `<code>${fmt(d.synth)} → ${fmt(d.real)}</code> <span class="pill ${cls}">${fmts(d.delta)}</span>`;
+    };
+    tbTr.innerHTML = rRows
+      .filter((r) => r.synth_to_real && Object.keys(r.synth_to_real).length)
+      .map((r) => `
+        <tr>
+          <td><strong>${r.model}</strong></td>
+          <td>${fmtTr(r.synth_to_real, "cups_B2_vs_R1")}</td>
+          <td>${fmtTr(r.synth_to_real, "lip_V1_vs_R2")}</td>
+          <td>${fmtTr(r.synth_to_real, "pour_A6_vs_R3")}</td>
+          <td>${fmtTr(r.synth_to_real, "sync_S5_vs_R4")}</td>
+        </tr>`)
+      .join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Populate real-camera predictions to view Synthetic → Real deltas.</td></tr>`;
+  }
+
   // Full 1,026-Clip Scale-Up Validation Table
   const tbSu = document.getElementById("tbody-scaleup");
   if (tbSu) {
@@ -470,6 +518,11 @@ function renderFigures() {
       file: "fig6_prompt_curve.svg",
       title: "Figure 6 · 4-Level Prompt Calibration Curve (Naive → Neutral → Calibrated → Strict)",
       desc: "Maps the razor-sharp Over-Abstention Cliff on Gemini 4 Neon (C1: 0.875 Naive → 0.000 Neutral/Calibrated/Strict) versus Naive L3 collapse on Claude Opus 5 & Gemini 3.7 Flash and V2/V3 photorealistic leakage on Claude Opus 4.6.",
+    },
+    {
+      file: "fig7_real_camera_transfer.svg",
+      title: "Figure 7 · Tier 3 100% Real-Camera Validation Across 10 Models (120 Clips, R1–R5)",
+      desc: "Direct Synthetic→Real validation on 120 open-licensed real-camera clips (1,200 live calls, 0 errors). Frontier ceiling is just 0.325 (Gemini 2.5 Pro / 3.7 Flash / 4 Neon tied): R4 real AV-sync replicates synthetic S5 to 3 decimals (0.333→0.417 from 1→6fps), R3 real opaque mug pouring stays near chance (0.167–0.333), R2 muted GRID lip-reading collapses to 0/24 across all 10 models, while Gemini 4 Neon [6fps] leads R5 real thermal pouring acoustics at 0.583 (p = 0.0103).",
     },
   ];
   document.getElementById("figures-grid").innerHTML = meta

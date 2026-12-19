@@ -293,6 +293,13 @@ def main() -> None:
     pale_experiments = json.loads(pale_summary_p.read_text(encoding="utf-8")) if pale_summary_p.exists() else {}
     scaleup_summary_p = ROOT / "outputs/predictions_scaleup/scaleup_summary.json"
     scaleup_summary = json.loads(scaleup_summary_p.read_text(encoding="utf-8")) if scaleup_summary_p.exists() else None
+    real_eval_p = ROOT / "outputs/predictions_real/real_camera_summary.json"
+    real_eval_summary = json.loads(real_eval_p.read_text(encoding="utf-8")) if real_eval_p.exists() else None
+    real_calls = sum(
+        sum(1 for l in p.open("r", encoding="utf-8") if l.strip())
+        for p in (ROOT / "outputs/predictions_real").glob("*.jsonl")
+    ) if (ROOT / "outputs/predictions_real").exists() else 0
+    total_live_calls += real_calls
     n_closed = sum(1 for r in live_rows if r["access"] == "Closed")
     n_open = sum(1 for r in live_rows if r["access"] in ("Open-Weights", "Open-Source"))
     vendors = sorted(set(r["vendor"] for r in live_rows))
@@ -441,8 +448,8 @@ def main() -> None:
 
     portal_data = {
         "benchmark": reg.get("benchmark", "INVERSE-AV"),
-        "version": "2.6.0",
-        "dataset_version": reg.get("version", "2.6.0"),
+        "version": "2.7.0",
+        "dataset_version": reg.get("version", "2.7.0"),
         "canary": reg.get("canary", ""),
         "stats": {
             "n_task_packages": n_pkg,
@@ -465,6 +472,7 @@ def main() -> None:
             "tier_counts": dict(tier_counts),
         },
         "real_camera_summary": real_camera_summary,
+        "real_eval_summary": real_eval_summary,
         "leaderboard": lb_rows,
         "naive_pareto": naive_pareto,
         "v11_zero_shortcut": v11_summary,

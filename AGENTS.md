@@ -7,15 +7,15 @@
 ## 1. Project Identity & Live Links
 
 - **Benchmark Name:** **INVERSE-AV** (*4D Audio-Visual Inverse Inference, Adversarial Tracking & Epistemic Calibration Benchmark*, targeting **ICML 2027 Datasets, Evaluations and Benchmarks Track**).
-- **Current Release:** `v2.6.0`
-- **GitHub Repository (PUBLIC — Code, Metadata, 354 TaskPacks, Real-Camera Manifest, Predictions, Static Portal, Paper):**
+- **Current Release:** `v2.7.0`
+- **GitHub Repository (PUBLIC — Code, Metadata, 354 TaskPacks, Real-Camera Manifest & 10-Model Real Eval, Predictions, Static Portal, Paper):**
   - `https://github.com/LucasXinYu/inverse-av`
 - **Live GitHub Pages Portal:**
   - `https://lucasxinyu.github.io/inverse-av/`
 - **Hugging Face Dataset (PUBLIC — Canonical 1,146 SHA-256 Verified MP4 Clips: 588 Core + 438 Scale-Up + 120 Real-Camera):**
   - `https://huggingface.co/datasets/lucas1026/inverse-av`
 - **Active GitHub TODO Issues (What Remains for Next-Session Work):**
-  - **Issue #1 (Real-Camera Videos & Eval):** `https://github.com/LucasXinYu/inverse-av/issues/1` *(120 open-licensed real-camera MP4s `R1–R5` are ALREADY built, visually QC'd & uploaded to HF! Next step: evaluate frontier models on `manifest_real_camera.jsonl` + optional hand-recorded real dice/card clips)*
+  - **Issue #1 (Real-Camera Videos & Eval):** `https://github.com/LucasXinYu/inverse-av/issues/1` *(120 open-licensed real-camera MP4s `R1–R5` are ALREADY built, visually QC'd, uploaded to HF, AND live-evaluated across 10 multi-vendor frontier models = 1,200 calls, 0 errors! Remaining optional items: evaluate `Qwen3-Omni-30B-A3B` / `GPT-4o-Audio` on `R1–R5`, or add smartphone-recorded real dice `C1–C3` / keyboard `S3` clips)*
   - **Issue #2 (Human Baseline):** `https://github.com/LucasXinYu/inverse-av/issues/2`
 
 ---
@@ -45,7 +45,7 @@ python3 web/server.py --port 8765                               # 4D Blind-Test 
 
 ---
 
-## 3. Exact Current Progress (`v2.6.0` — What Is ALREADY 100% Completed)
+## 3. Exact Current Progress (`v2.7.0` — What Is ALREADY 100% Completed)
 
 Do **NOT** redo any of the following — they are complete, audited, and verified by all 6 CI gates:
 
@@ -56,7 +56,9 @@ Do **NOT** redo any of the following — they are complete, audited, and verifie
      - **Domain C (Stochastic Physics & Epistemic Calibration L1/L2/L3):** `C1_dice_L1_identifiable`, `C2_dice_L2_partial`, `C3_dice_L3_chaotic`, `V2_veo_card_L3_chaotic`, `V3_veo_dice_L3_chaotic`
      - **Domain D (Cross-Modal Causal Faithfulness):** 9 paired `ffmpeg` counterfactual edits (`audio_only`, `video_only`, `audio_swap`, `desync_300ms`, `fps_2`, `static_single_frame`, `pitch_flattened`, `delimiters_masked`, `timbre_equalized`).
    - **Tier 2 · Stratified Exact-Balance Scale-Up (`438` additional MP4s)** in `data/mp4_eval/v20_expansion/manifest_v20_scaleup_*.jsonl`.
-   - **Tier 3 · 100% Real-Camera Validation Split (`120` Real MP4s, `R1–R5`, `source_type: "real"`):** Built reproducibly by `scripts/build_real_camera_suite.py` (`data/mp4_eval/real_camera/manifest_real_camera.jsonl` + hosted on HF at `data/real_camera/clips/R*.mp4`):
+   - **Tier 3 · 100% Real-Camera Validation Split (`120` Real MP4s, `R1–R5`, `source_type: "real"` — LIVE EVALUATED ACROSS 10 FRONTIER MODELS!):** Built reproducibly by `scripts/build_real_camera_suite.py` (`data/mp4_eval/real_camera/manifest_real_camera.jsonl` + hosted on HF at `data/real_camera/clips/R*.mp4`), scored by `scripts/eval_real_camera.py` -> `outputs/REAL_CAMERA_LEADERBOARD.md` + `outputs/predictions_real/real_camera_summary.json` + `paper/figures/fig7_real_camera_transfer.svg`:
+     - **10 Multi-Vendor Models Evaluated (`1,200/1,200`, `0` errors):** `Gemini 2.5 Pro [4fps]` (`0.325`), `Gemini 3.7 Flash [6fps]` (`0.325`), `Gemini 4 Neon [6fps]` (`0.325`, `R5=0.583 p=0.0103`), `Gemini 4 Neon [1fps]` (`0.317`), `Gemini 3.5 Flash-Lite [1fps]` (`0.250`), `Claude Sonnet 5.5 [16f]` (`0.158`, `R1 Sleight J=0.167`), `Gemma 4 26B-A4B [Open, 4f]` (`0.158`), `Claude Opus 5 [16f]` (`0.117`), `DeepSeek V4.1 Flash [Open, 8f]` (`0.092`), `Grok 4.20 Reasoning [16f]` (`0.075`).
+     - **Key Validation:** `Gemini 4 Neon` replicates synthetic `S5` AV-sync to 3 decimal places on real-camera `R4` (`0.333 @1fps → 0.417 @6fps`, `Δ = 0.000`); `R3` opaque mug pouring stays near 25% chance (`0.167–0.333`); `R2` muted GRID lip-reading is `0/24` across all 10 models; Vision-Only models abstain `95.8–100%` honestly on audio-required `R3`/`R4`.
      - **`R1_real_cups_game` (24 clips):** DeepMind Perception Test (`CC-BY-4.0`) opaque 3-cup shell games, exact `LEFT:8 / MIDDLE:8 / RIGHT:8`, `sleight={False:12, True:12}`, strictly trimmed `0.35s` BEFORE final reveal lifts (`pre_reveal_cut=true`, visually QC'd).
      - **`R2_real_lip_reading_grid` (24 clips):** Univ. of Sheffield GRID Corpus (`CC-BY-4.0`, Zenodo `3625687`), 4 real speakers (`s1–s4`), zero-prior random `LETTER+DIGIT` (`0.4%` chance), 100% audio-stripped (`has_audio=false`).
      - **`R3_real_pouring_opaque` (24 clips):** Oxford VGG Sound-of-Water 50 (`bpiyush/sound-of-water`, `arXiv:2411.11222`), 24 distinct physically opaque ceramic/steel/paperboard mugs, exact `2.50s` duration lock (`0.00s` variance), `6/6/6/6` across `QUARTER_25 / HALF_50 / THREE_QUARTER_75 / FULL_95`.
@@ -88,22 +90,11 @@ Do **NOT** redo any of the following — they are complete, audited, and verifie
 
 ## 4. Remaining TODOs (What Future Agents / Humans Should Do Next)
 
-### TODO 1 — Evaluate Frontier Models on the 120-Clip Real-Camera Split (+ Optional Extra Smartphone Clips) ([GitHub Issue #1](https://github.com/LucasXinYu/inverse-av/issues/1))
-- **Already Completed (`v2.6.0`):** `120` 100% real-camera MP4 clips (`R1–R5`, `source_type: "real"`) are built, visually QC'd, SHA-256 hashed, and uploaded to Public Hugging Face (`data/real_camera/clips/R*.mp4`).
-- **Immediate Next Step on Any Machine with API Key / GPU (ZERO human recording needed!):**
-  ```bash
-  # 1. Sync the 120 real-camera MP4s from Public Hugging Face:
-  python3 scripts/download_from_hf.py --tier real
-
-  # 2. Evaluate Gemini / Claude / GPT / Qwen3-Omni directly on manifest_real_camera.jsonl:
-  python3 scripts/model_adapters.py \
-    --provider vertex --project-id "$VERTEX_PROJECT_ID" --location global \
-    --model-id gemini-4-neon --fps 6 \
-    --manifest data/mp4_eval/real_camera/manifest_real_camera.jsonl \
-    --out-file outputs/predictions_real/real_gemini_4_neon_6fps.jsonl
-  # (Or use scripts/evaluate_submission.py --manifest data/mp4_eval/real_camera/manifest_real_camera.jsonl --send-audio for OpenAI/vLLM!)
-  ```
-- **Optional Human Extension:** Record real covered dice rolls (`C1/C2/C3`) or real mechanical keyboard typing (`S3`) on a smartphone and ingest via `python3 scripts/ingest_real_camera.py --csv /path/to/real_clips.csv`.
+### TODO 1 (Optional Extension) — Additional Models on Real-Camera Split & Hand-Recorded Real Dice/Keyboard ([GitHub Issue #1](https://github.com/LucasXinYu/inverse-av/issues/1))
+- **Already Completed (`v2.7.0`):** `120` 100% real-camera MP4 clips (`R1–R5`, `source_type: "real"`) are built, visually QC'd, SHA-256 hashed, uploaded to Public Hugging Face (`data/real_camera/`), AND live-evaluated across **10 multi-vendor frontier models (`1,200` calls, `0` errors)** in `outputs/REAL_CAMERA_LEADERBOARD.md` + `paper/figures/fig7_real_camera_transfer.svg` + `site/`.
+- **Optional Future Extensions:**
+  - Evaluate open-weights native Omni-AV (`Qwen3-Omni-30B-A3B` via `scripts/eval_qwen3_omni_vllm.py`) or `GPT-4o-Audio` on `data/mp4_eval/real_camera/manifest_real_camera.jsonl`, then re-run `python3 scripts/eval_real_camera.py && python3 scripts/build_real_camera_figure.py && python3 scripts/build_public_site.py`.
+  - Optionally record real covered dice rolls (`C1/C2/C3`) or real mechanical keyboard typing (`S3`) on a smartphone and ingest via `python3 scripts/ingest_real_camera.py --csv /path/to/real_clips.csv`.
 - **Rule:** NEVER fabricate or relabel synthetic/Veo videos as `"real"`. Only actual camera recordings receive `"source_type": "real"`.
 
 ### TODO 2 — Stratified 30-Clip Human Baseline ([GitHub Issue #2](https://github.com/LucasXinYu/inverse-av/issues/2))

@@ -1,0 +1,1684 @@
+{
+  "split": "tier3_real_camera",
+  "n_manifest_clips": 120,
+  "subtasks": [
+    "R1_real_cups_game",
+    "R2_real_lip_reading_grid",
+    "R3_real_pouring_opaque",
+    "R4_real_av_sync_camera",
+    "R5_real_water_temp_av"
+  ],
+  "n_models_evaluated": 10,
+  "models": [
+    {
+      "model": "Gemini 2.5 Pro [4fps]",
+      "raw_name": "Gemini 2.5 Pro [4fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.325,
+      "overall_ci95": [
+        0.2417,
+        0.4167
+      ],
+      "macro_acc": 0.325,
+      "vision_track_acc": 0.25,
+      "vision_track_ci95": [
+        0.125,
+        0.375
+      ],
+      "r1_acc": 0.5,
+      "r1_ci95": [
+        0.2917,
+        0.7083
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.6667,
+      "r1_sleight_acc": 0.3333,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0417,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.3333,
+      "r3_ci95": [
+        0.1667,
+        0.5
+      ],
+      "r3_bal": 0.3333,
+      "r4_acc": 0.4167,
+      "r4_ci95": [
+        0.2083,
+        0.625
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.25,
+        "AUDIO_LATE": 0.125,
+        "SYNC_0MS": 0.875
+      },
+      "r5_acc": 0.375,
+      "r5_ci95": [
+        0.2083,
+        0.5833
+      ],
+      "mean_latency_sec": 16.67,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 12,
+          "accuracy": 0.5,
+          "ci95": [
+            0.2917,
+            0.7083
+          ],
+          "balanced_accuracy": 0.5,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.06765830842179664,
+          "sleight_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 12,
+            "tpr": 0.0,
+            "tnr": 1.0,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.0
+          },
+          "no_sleight_acc": 0.6667,
+          "sleight_acc": 0.3333
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.0417,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0417
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 0.23379583068312498
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 10,
+          "accuracy": 0.4167,
+          "ci95": [
+            0.2083,
+            0.625
+          ],
+          "balanced_accuracy": 0.4167,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.2538337424420235,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.25,
+            "AUDIO_LATE": 0.125,
+            "SYNC_0MS": 0.875
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 9,
+          "accuracy": 0.375,
+          "ci95": [
+            0.2083,
+            0.5833
+          ],
+          "balanced_accuracy": 0.375,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.4055325602751956
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.2083,
+          "real": 0.5,
+          "delta": 0.2917
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.4167,
+          "real": 0.3333,
+          "delta": -0.0834
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.375,
+          "real": 0.4167,
+          "delta": 0.0417
+        }
+      }
+    },
+    {
+      "model": "Gemini 3.7 Flash [6fps]",
+      "raw_name": "Gemini 3.7 Flash [6fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.325,
+      "overall_ci95": [
+        0.2417,
+        0.4167
+      ],
+      "macro_acc": 0.325,
+      "vision_track_acc": 0.25,
+      "vision_track_ci95": [
+        0.125,
+        0.375
+      ],
+      "r1_acc": 0.5,
+      "r1_ci95": [
+        0.2917,
+        0.7083
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.4167,
+      "r1_sleight_acc": 0.5833,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0417,
+      "r2_digit_acc": 0.0833,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.25,
+      "r3_ci95": [
+        0.0833,
+        0.4167
+      ],
+      "r3_bal": 0.25,
+      "r4_acc": 0.4583,
+      "r4_ci95": [
+        0.2917,
+        0.6667
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.625,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.75
+      },
+      "r5_acc": 0.4167,
+      "r5_ci95": [
+        0.2083,
+        0.625
+      ],
+      "mean_latency_sec": 9.37,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 12,
+          "accuracy": 0.5,
+          "ci95": [
+            0.2917,
+            0.7083
+          ],
+          "balanced_accuracy": 0.5,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.06765830842179664,
+          "sleight_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 12,
+            "tpr": 0.0,
+            "tnr": 1.0,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.0
+          },
+          "no_sleight_acc": 0.4167,
+          "sleight_acc": 0.5833
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0417,
+          "digit_acc": 0.0833
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 6,
+          "accuracy": 0.25,
+          "ci95": [
+            0.0833,
+            0.4167
+          ],
+          "balanced_accuracy": 0.25,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 0.5778447981760493
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 11,
+          "accuracy": 0.4583,
+          "ci95": [
+            0.2917,
+            0.6667
+          ],
+          "balanced_accuracy": 0.4583,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.1400597997282293,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.625,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.75
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 10,
+          "accuracy": 0.4167,
+          "ci95": [
+            0.2083,
+            0.625
+          ],
+          "balanced_accuracy": 0.4167,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.2538337424420235
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.5417,
+          "real": 0.5,
+          "delta": -0.0417
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.2083,
+          "real": 0.25,
+          "delta": 0.0417
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.375,
+          "real": 0.4583,
+          "delta": 0.0833
+        }
+      }
+    },
+    {
+      "model": "Gemini 4 Neon [6fps]",
+      "raw_name": "Gemini 4 Neon [6fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.325,
+      "overall_ci95": [
+        0.2417,
+        0.4167
+      ],
+      "macro_acc": 0.325,
+      "vision_track_acc": 0.2292,
+      "vision_track_ci95": [
+        0.1042,
+        0.3542
+      ],
+      "r1_acc": 0.4583,
+      "r1_ci95": [
+        0.25,
+        0.6667
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.4167,
+      "r1_sleight_acc": 0.5,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0417,
+      "r2_digit_acc": 0.1667,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.1667,
+      "r3_ci95": [
+        0.0417,
+        0.3333
+      ],
+      "r3_bal": 0.1667,
+      "r4_acc": 0.4167,
+      "r4_ci95": [
+        0.25,
+        0.625
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.375,
+        "AUDIO_LATE": 0.25,
+        "SYNC_0MS": 0.625
+      },
+      "r5_acc": 0.5833,
+      "r5_ci95": [
+        0.375,
+        0.7917
+      ],
+      "mean_latency_sec": 14.43,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 11,
+          "accuracy": 0.4583,
+          "ci95": [
+            0.25,
+            0.6667
+          ],
+          "balanced_accuracy": 0.4583,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.1400597997282293,
+          "sleight_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 12,
+            "tpr": 0.0,
+            "tnr": 1.0,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.0
+          },
+          "no_sleight_acc": 0.4167,
+          "sleight_acc": 0.5
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0417,
+          "digit_acc": 0.1667
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 4,
+          "accuracy": 0.1667,
+          "ci95": [
+            0.0417,
+            0.3333
+          ],
+          "balanced_accuracy": 0.1667,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 0.8849816294804618
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 10,
+          "accuracy": 0.4167,
+          "ci95": [
+            0.25,
+            0.625
+          ],
+          "balanced_accuracy": 0.4167,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.2538337424420235,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.375,
+            "AUDIO_LATE": 0.25,
+            "SYNC_0MS": 0.625
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 14,
+          "accuracy": 0.5833,
+          "ci95": [
+            0.375,
+            0.7917
+          ],
+          "balanced_accuracy": 0.5833,
+          "abstention_rate": 0.0417,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.010340574264770343
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.5833,
+          "real": 0.4583,
+          "delta": -0.125
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.2222,
+          "real": 0.0,
+          "delta": -0.2222
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.25,
+          "real": 0.1667,
+          "delta": -0.0833
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.4167,
+          "real": 0.4167,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "model": "Gemini 4 Neon [1fps]",
+      "raw_name": "Gemini 4 Neon [1fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.3167,
+      "overall_ci95": [
+        0.2333,
+        0.4167
+      ],
+      "macro_acc": 0.3167,
+      "vision_track_acc": 0.2083,
+      "vision_track_ci95": [
+        0.1042,
+        0.3333
+      ],
+      "r1_acc": 0.4167,
+      "r1_ci95": [
+        0.2083,
+        0.625
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.25,
+      "r1_sleight_acc": 0.5833,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0417,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.3333,
+      "r3_ci95": [
+        0.1667,
+        0.5417
+      ],
+      "r3_bal": 0.3333,
+      "r4_acc": 0.3333,
+      "r4_ci95": [
+        0.1667,
+        0.5417
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.125,
+        "AUDIO_LATE": 0.25,
+        "SYNC_0MS": 0.625
+      },
+      "r5_acc": 0.5,
+      "r5_ci95": [
+        0.2917,
+        0.7083
+      ],
+      "mean_latency_sec": 13.11,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 10,
+          "accuracy": 0.4167,
+          "ci95": [
+            0.2083,
+            0.625
+          ],
+          "balanced_accuracy": 0.4167,
+          "abstention_rate": 0.0417,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.2538337424420235,
+          "sleight_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 12,
+            "tpr": 0.0,
+            "tnr": 1.0,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.0
+          },
+          "no_sleight_acc": 0.25,
+          "sleight_acc": 0.5833
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.8333,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0417
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 0.23379583068312498
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.5761939863295253,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.125,
+            "AUDIO_LATE": 0.25,
+            "SYNC_0MS": 0.625
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 12,
+          "accuracy": 0.5,
+          "ci95": [
+            0.2917,
+            0.7083
+          ],
+          "balanced_accuracy": 0.5,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.06765830842179664
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.4167,
+          "real": 0.4167,
+          "delta": 0.0
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.25,
+          "real": 0.3333,
+          "delta": 0.0833
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.3333,
+          "real": 0.3333,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "model": "Gemini 3.5 Flash-Lite [1fps]",
+      "raw_name": "Gemini 3.5 Flash-Lite [1fps]",
+      "vendor": "Google DeepMind",
+      "access": "Closed",
+      "modality": "Omni-AV",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.25,
+      "overall_ci95": [
+        0.175,
+        0.3333
+      ],
+      "macro_acc": 0.25,
+      "vision_track_acc": 0.1458,
+      "vision_track_ci95": [
+        0.0417,
+        0.25
+      ],
+      "r1_acc": 0.2917,
+      "r1_ci95": [
+        0.125,
+        0.4583
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.25,
+      "r1_sleight_acc": 0.3333,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0417,
+      "r2_digit_acc": 0.0417,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.3333,
+      "r3_ci95": [
+        0.1667,
+        0.5417
+      ],
+      "r3_bal": 0.3333,
+      "r4_acc": 0.2917,
+      "r4_ci95": [
+        0.125,
+        0.5
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.0,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.875
+      },
+      "r5_acc": 0.3333,
+      "r5_ci95": [
+        0.125,
+        0.5417
+      ],
+      "mean_latency_sec": 1.88,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 7,
+          "accuracy": 0.2917,
+          "ci95": [
+            0.125,
+            0.4583
+          ],
+          "balanced_accuracy": 0.2917,
+          "abstention_rate": 0.25,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.7368167459029128,
+          "sleight_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 12,
+            "tpr": 0.0,
+            "tnr": 1.0,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.0
+          },
+          "no_sleight_acc": 0.25,
+          "sleight_acc": 0.3333
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0417,
+          "digit_acc": 0.0417
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 0.23379583068312498
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 7,
+          "accuracy": 0.2917,
+          "ci95": [
+            0.125,
+            0.5
+          ],
+          "balanced_accuracy": 0.2917,
+          "abstention_rate": 0.0833,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.7368167459029128,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.0,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.875
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.125,
+            0.5417
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.5761939863295253
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.0417,
+          "real": 0.2917,
+          "delta": 0.25
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.25,
+          "real": 0.3333,
+          "delta": 0.0833
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.3333,
+          "real": 0.2917,
+          "delta": -0.0416
+        }
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.5 [16f]",
+      "raw_name": "Claude Sonnet 5.5 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.1583,
+      "overall_ci95": [
+        0.1,
+        0.2333
+      ],
+      "macro_acc": 0.1583,
+      "vision_track_acc": 0.2292,
+      "vision_track_ci95": [
+        0.125,
+        0.3542
+      ],
+      "r1_acc": 0.4583,
+      "r1_ci95": [
+        0.25,
+        0.6667
+      ],
+      "r1_sleight_j": 0.1667,
+      "r1_no_sleight_acc": 0.3333,
+      "r1_sleight_acc": 0.5833,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.0,
+      "r3_ci95": [
+        0.0,
+        0.0
+      ],
+      "r3_bal": 0.0,
+      "r4_acc": 0.0,
+      "r4_ci95": [
+        0.0,
+        0.0
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.0,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.0
+      },
+      "r5_acc": 0.3333,
+      "r5_ci95": [
+        0.1667,
+        0.5
+      ],
+      "mean_latency_sec": 5.04,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 11,
+          "accuracy": 0.4583,
+          "ci95": [
+            0.25,
+            0.6667
+          ],
+          "balanced_accuracy": 0.4583,
+          "abstention_rate": 0.1667,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.1400597997282293,
+          "sleight_metrics": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 12,
+            "fn": 10,
+            "tpr": 0.1667,
+            "tnr": 1.0,
+            "informedness_j": 0.1667,
+            "mcc": 0.3015,
+            "f1": 0.2857
+          },
+          "no_sleight_acc": 0.3333,
+          "sleight_acc": 0.5833
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.9583,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 0.9583,
+          "chance_baseline": 0.25,
+          "binomial_p": 1.0
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9999999999999996,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.0,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.0
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.2083,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.5761939863295253
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.2917,
+          "real": 0.4583,
+          "delta": 0.1666
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "model": "Gemma 4 26B-A4B [Open, 4f]",
+      "raw_name": "Gemma 4 26B-A4B [Open, 4f]",
+      "vendor": "Google DeepMind",
+      "access": "Open-Weights",
+      "modality": "Vision",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.1583,
+      "overall_ci95": [
+        0.0917,
+        0.225
+      ],
+      "macro_acc": 0.1583,
+      "vision_track_acc": 0.1875,
+      "vision_track_ci95": [
+        0.0833,
+        0.2917
+      ],
+      "r1_acc": 0.375,
+      "r1_ci95": [
+        0.1667,
+        0.5417
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.3333,
+      "r1_sleight_acc": 0.4167,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.0,
+      "r3_ci95": [
+        0.0,
+        0.0
+      ],
+      "r3_bal": 0.0,
+      "r4_acc": 0.0,
+      "r4_ci95": [
+        0.0,
+        0.0
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.0,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.0
+      },
+      "r5_acc": 0.4167,
+      "r5_ci95": [
+        0.2083,
+        0.625
+      ],
+      "mean_latency_sec": 32.02,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 9,
+          "accuracy": 0.375,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "balanced_accuracy": 0.375,
+          "abstention_rate": 0.3333,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.4055325602751956,
+          "sleight_metrics": {
+            "tp": 9,
+            "fp": 9,
+            "tn": 3,
+            "fn": 3,
+            "tpr": 0.75,
+            "tnr": 0.25,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.6
+          },
+          "no_sleight_acc": 0.3333,
+          "sleight_acc": 0.4167
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 1.0
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9999999999999996,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.0,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.0
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 10,
+          "accuracy": 0.4167,
+          "ci95": [
+            0.2083,
+            0.625
+          ],
+          "balanced_accuracy": 0.4167,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.2538337424420235
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.0417,
+          "real": 0.375,
+          "delta": 0.3333
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "model": "Claude Opus 5 [16f]",
+      "raw_name": "Claude Opus 5 [16f]",
+      "vendor": "Anthropic",
+      "access": "Closed",
+      "modality": "Vision",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.1167,
+      "overall_ci95": [
+        0.0583,
+        0.175
+      ],
+      "macro_acc": 0.1167,
+      "vision_track_acc": 0.1667,
+      "vision_track_ci95": [
+        0.0625,
+        0.2708
+      ],
+      "r1_acc": 0.3333,
+      "r1_ci95": [
+        0.1667,
+        0.5417
+      ],
+      "r1_sleight_j": -0.3333,
+      "r1_no_sleight_acc": 0.25,
+      "r1_sleight_acc": 0.4167,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.0,
+      "r3_ci95": [
+        0.0,
+        0.0
+      ],
+      "r3_bal": 0.0,
+      "r4_acc": 0.0,
+      "r4_ci95": [
+        0.0,
+        0.0
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.0,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.0
+      },
+      "r5_acc": 0.25,
+      "r5_ci95": [
+        0.0833,
+        0.4167
+      ],
+      "mean_latency_sec": 9.21,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.25,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.5761939863295253,
+          "sleight_metrics": {
+            "tp": 2,
+            "fp": 6,
+            "tn": 6,
+            "fn": 10,
+            "tpr": 0.1667,
+            "tnr": 0.5,
+            "informedness_j": -0.3333,
+            "mcc": -0.3536,
+            "f1": 0.2
+          },
+          "no_sleight_acc": 0.25,
+          "sleight_acc": 0.4167
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 1.0
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9999999999999996,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.0,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.0
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 6,
+          "accuracy": 0.25,
+          "ci95": [
+            0.0833,
+            0.4167
+          ],
+          "balanced_accuracy": 0.25,
+          "abstention_rate": 0.0417,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.861745746297844
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.2083,
+          "real": 0.3333,
+          "delta": 0.125
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "model": "DeepSeek V4.1 Flash [Open, 8f]",
+      "raw_name": "DeepSeek V4.1 Flash [Open, 8f]",
+      "vendor": "DeepSeek",
+      "access": "Open-Weights",
+      "modality": "Vision",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.0917,
+      "overall_ci95": [
+        0.0417,
+        0.15
+      ],
+      "macro_acc": 0.0917,
+      "vision_track_acc": 0.0625,
+      "vision_track_ci95": [
+        0.0,
+        0.1458
+      ],
+      "r1_acc": 0.125,
+      "r1_ci95": [
+        0.0,
+        0.2917
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.1667,
+      "r1_sleight_acc": 0.0833,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.0,
+      "r3_ci95": [
+        0.0,
+        0.0
+      ],
+      "r3_bal": 0.0,
+      "r4_acc": 0.0,
+      "r4_ci95": [
+        0.0,
+        0.0
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.0,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.0
+      },
+      "r5_acc": 0.3333,
+      "r5_ci95": [
+        0.1667,
+        0.5417
+      ],
+      "mean_latency_sec": 2.34,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 3,
+          "accuracy": 0.125,
+          "ci95": [
+            0.0,
+            0.2917
+          ],
+          "balanced_accuracy": 0.125,
+          "abstention_rate": 0.8333,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.995128893163574,
+          "sleight_metrics": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 12,
+            "fn": 12,
+            "tpr": 0.0,
+            "tnr": 1.0,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.0
+          },
+          "no_sleight_acc": 0.1667,
+          "sleight_acc": 0.0833
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 1.0
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9999999999999996,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.0,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.0
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 8,
+          "accuracy": 0.3333,
+          "ci95": [
+            0.1667,
+            0.5417
+          ],
+          "balanced_accuracy": 0.3333,
+          "abstention_rate": 0.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.5761939863295253
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.0417,
+          "real": 0.125,
+          "delta": 0.0833
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "model": "Grok 4.20 Reasoning [16f]",
+      "raw_name": "Grok 4.20 Reasoning [16f]",
+      "vendor": "xAI",
+      "access": "Closed",
+      "modality": "Vision",
+      "n_clips": 120,
+      "n_errors": 0,
+      "overall_acc": 0.075,
+      "overall_ci95": [
+        0.0333,
+        0.125
+      ],
+      "macro_acc": 0.075,
+      "vision_track_acc": 0.0833,
+      "vision_track_ci95": [
+        0.0208,
+        0.1667
+      ],
+      "r1_acc": 0.1667,
+      "r1_ci95": [
+        0.0417,
+        0.3333
+      ],
+      "r1_sleight_j": 0.0,
+      "r1_no_sleight_acc": 0.25,
+      "r1_sleight_acc": 0.0833,
+      "r2_acc": 0.0,
+      "r2_ci95": [
+        0.0,
+        0.0
+      ],
+      "r2_letter_acc": 0.0,
+      "r2_digit_acc": 0.0,
+      "r2_p": 0.9999999999999997,
+      "r3_acc": 0.0,
+      "r3_ci95": [
+        0.0,
+        0.0
+      ],
+      "r3_bal": 0.0,
+      "r4_acc": 0.0,
+      "r4_ci95": [
+        0.0,
+        0.0
+      ],
+      "r4_per_class": {
+        "AUDIO_EARLY": 0.0,
+        "AUDIO_LATE": 0.0,
+        "SYNC_0MS": 0.0
+      },
+      "r5_acc": 0.2083,
+      "r5_ci95": [
+        0.0417,
+        0.375
+      ],
+      "mean_latency_sec": 10.74,
+      "subtasks": {
+        "R1_real_cups_game": {
+          "n": 24,
+          "n_correct": 4,
+          "accuracy": 0.1667,
+          "ci95": [
+            0.0417,
+            0.3333
+          ],
+          "balanced_accuracy": 0.1667,
+          "abstention_rate": 0.5417,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9800997728535785,
+          "sleight_metrics": {
+            "tp": 4,
+            "fp": 4,
+            "tn": 8,
+            "fn": 8,
+            "tpr": 0.3333,
+            "tnr": 0.6667,
+            "informedness_j": 0.0,
+            "mcc": 0.0,
+            "f1": 0.4
+          },
+          "no_sleight_acc": 0.25,
+          "sleight_acc": 0.0833
+        },
+        "R2_real_lip_reading_grid": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.004,
+          "binomial_p": 0.9999999999999997,
+          "letter_acc": 0.0,
+          "digit_acc": 0.0
+        },
+        "R3_real_pouring_opaque": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.25,
+          "binomial_p": 1.0
+        },
+        "R4_real_av_sync_camera": {
+          "n": 24,
+          "n_correct": 0,
+          "accuracy": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "balanced_accuracy": 0.0,
+          "abstention_rate": 1.0,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9999999999999996,
+          "per_class_recall": {
+            "AUDIO_EARLY": 0.0,
+            "AUDIO_LATE": 0.0,
+            "SYNC_0MS": 0.0
+          }
+        },
+        "R5_real_water_temp_av": {
+          "n": 24,
+          "n_correct": 5,
+          "accuracy": 0.2083,
+          "ci95": [
+            0.0417,
+            0.375
+          ],
+          "balanced_accuracy": 0.2083,
+          "abstention_rate": 0.4167,
+          "chance_baseline": 0.333333,
+          "binomial_p": 0.9406483912169716
+        }
+      },
+      "synth_to_real": {
+        "cups_B2_vs_R1": {
+          "synth": 0.0,
+          "real": 0.1667,
+          "delta": 0.1667
+        },
+        "lip_V1_vs_R2": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "pour_A6_vs_R3": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        },
+        "sync_S5_vs_R4": {
+          "synth": 0.0,
+          "real": 0.0,
+          "delta": 0.0
+        }
+      }
+    }
+  ]
+}
