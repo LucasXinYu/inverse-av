@@ -5,7 +5,8 @@
 <br/><br/>
 
 [![ICML 2027](https://img.shields.io/badge/Target-ICML%202027%20Benchmarks-2563eb?style=for-the-badge)](paper/main.tex)
-[![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Dataset-1,026%20MP4s%20(core%2Bfull)-f59e0b?style=for-the-badge)](https://huggingface.co/datasets/lucas1026/inverse-av)
+[![Hugging Face Dataset](https://img.shields.io/badge/🤗%20Dataset-1,146%20MP4s%20(core%2Breal%2Bfull)-f59e0b?style=for-the-badge)](https://huggingface.co/datasets/lucas1026/inverse-av)
+[![Real-Camera Split](https://img.shields.io/badge/📷%20Real--Camera-120%20Clips%20(R1--R5)-dc2626?style=for-the-badge)](data/mp4_eval/real_camera/manifest_real_camera.jsonl)
 [![6-Gate CI](https://img.shields.io/badge/6--Gate%20Red--Team%20CI-354%2F354%20PASS-10b981?style=for-the-badge)](outputs/AUDIT_REPORT.md)
 [![Live Models](https://img.shields.io/badge/Models-20%20(16%20Closed%20%2B%204%20Open)-7c3aed?style=for-the-badge)](outputs/LEADERBOARD.md)
 [![Live API Calls](https://img.shields.io/badge/Live%20Calls-16,990%20(0%20Errors)-0891b2?style=for-the-badge)](outputs/LEADERBOARD.md)
@@ -31,10 +32,10 @@
 
 Viral omni-modal demonstrations (*GPT-6.3 Astra*, *Gemini 4 Neon*) suggest frontier models can infer hidden physical states from everyday recordings — reading muted lips, reconstructing occluded handwriting, decoding mechanical keyboard typing audio, catching sleight-of-hand card/cup switches, and predicting covered dice rolls. Yet anecdotal demos conflate **four fundamentally distinct mechanisms**: *(1) genuine 4D cross-modal perception*, *(2) semantic/language priors*, *(3) temporal frame-rate density*, and *(4) confident pseudo-physics hallucination past the identifiability boundary*.
 
-**INVERSE-AV (`v2.5.0`)** turns those anecdotes into a **zero-contamination, 6-gate red-team verified scientific measurement instrument** modeled after **PALE (*Personal Agents' Last Exam*)** and **Terminal-Bench 4 / Harbor** — complete with an interactive **354 × 22 Task Heatmap & 6,960-Trajectory Split-Diff Viewer** (`site/index.html`) displaying full model-authored Python scripts and inline diagnostic plots.
+**INVERSE-AV (`v2.6.0`)** turns those anecdotes into a **zero-contamination, 6-gate red-team verified scientific measurement instrument** modeled after **PALE (*Personal Agents' Last Exam*)** and **Terminal-Bench 4 / Harbor** — now spanning **Three Tiers (`1,146` SHA-256 Verified MP4s)**: `588` Core Controlled + Veo 3.1 MP4s (`354` TaskPacks), `438` Stratified Scale-Up MP4s, and **`120` 100% Real-Camera Validation MP4s (`R1–R5`)** curated from openly licensed academic video datasets — paired with an interactive **354 × 22 Task Heatmap & 6,960-Trajectory Split-Diff Viewer** (`site/index.html`) displaying full model-authored Python scripts and inline diagnostic plots.
 
 > [!TIP]
-> **Continuing development on a new machine or with an AI coding agent?** Read **[`AGENTS.md`](AGENTS.md)** for the exact current state, one-command Hugging Face MP4 sync (`python3 scripts/download_from_hf.py --tier full`), rebuild pipeline, and active TODOs ([Issue #1 Real-Camera](https://github.com/LucasXinYu/inverse-av/issues/1), [Issue #2 Human Baseline](https://github.com/LucasXinYu/inverse-av/issues/2)).
+> **Continuing development on a new machine or with an AI coding agent?** Read **[`AGENTS.md`](AGENTS.md)** for the exact current state (`v2.6.0`), one-command Hugging Face MP4 sync (`python3 scripts/download_from_hf.py --tier full` or `--tier real`), rebuild pipeline, and remaining TODOs ([Issue #1 Real-Camera Evaluation](https://github.com/LucasXinYu/inverse-av/issues/1), [Issue #2 Human Baseline](https://github.com/LucasXinYu/inverse-av/issues/2)).
 
 <div align="center">
   <img src="docs/assets/teaser_overview.svg" alt="INVERSE-AV Architecture & Passive-to-Agentic Leap" width="100%" />
@@ -151,14 +152,33 @@ Full 3-Track + 4-Domain + 1,026-Clip Scale-Up Leaderboards: [`outputs/LEADERBOAR
 
 ---
 
-## 🔗 GitHub ⇄ Hugging Face Two-Tier Ecosystem
+## 📷 Tier 3 · 100% Real-Camera Validation Split (`120` Real MP4 Clips, `R1–R5`, `v2.6.0`)
+
+To directly test **synthetic-to-real domain transfer** without relying solely on controlled or generative video, **`v2.6.0`** adds a reproducible **120-clip 100% Real-Camera Validation Split** (`source_type: "real"`, [`data/mp4_eval/real_camera/manifest_real_camera.jsonl`](data/mp4_eval/real_camera/manifest_real_camera.jsonl), built via [`scripts/build_real_camera_suite.py`](scripts/build_real_camera_suite.py)) curated from three openly licensed real-camera academic benchmarks with strict leak-prevention edits:
+
+| Subtask | Clips | Family | Real-Camera Source & License | Anti-Leak / Exact-Balance Design |
+|---|---:|---|---|---|
+| **`R1_real_cups_game`** | 24 | Domain B (4D Tracking) | Google DeepMind **Perception Test** (`CC-BY-4.0`) | Real opaque 3-cup shell games; **`LEFT:8 / MIDDLE:8 / RIGHT:8`**, **`sleight={False:12, True:12}`**, strictly trimmed `0.35s` **before** final reveal lifts! |
+| **`R2_real_lip_reading_grid`** | 24 | Domain A (Lip-Reading) | Univ. of Sheffield **GRID Corpus** (`CC-BY-4.0`, Zenodo `3625687`) | 4 real speakers (`s1–s4`), zero-prior random `LETTER+DIGIT` (`0.4%` chance), **100% audio-stripped** (`0` audio tracks). |
+| **`R3_real_pouring_opaque`** | 24 | Domain A (Liquid Acoustics) | Oxford VGG **Sound-of-Water 50** (`arXiv:2411.11222`) | 24 distinct **physically opaque** ceramic/steel/paperboard mugs (`visibility=opaque`), **duration locked to `2.50s` (`0.00s` variance)** across 4 fill classes (`6/6/6/6`). |
+| **`R4_real_av_sync_camera`** | 24 | Domain A (AV-Sync) | Google DeepMind **Perception Test** (`CC-BY-4.0`) | Real visible physical impacts (`3.50s`), exact **`SYNC_0MS:8 / AUDIO_EARLY (-250ms):8 / AUDIO_LATE (+250ms):8`**. |
+| **`R5_real_water_temp_av`** | 24 | Domain A (Thermal Acoustics) | Google DeepMind **Perception Test** (`CC-BY-4.0`) | Real kitchen pouring AV cues (`11–12s`), exact **`COLD:8 / HOT:8 / NO_POUR:8`**. |
+
+Sync the Real-Camera Split directly from Public Hugging Face (`lucas1026/inverse-av`) in one command:
+```bash
+python3 scripts/download_from_hf.py --tier real   # 120 real-camera MP4s (~210 MB, SHA-256 verified)
+```
+
+---
+
+## 🔗 GitHub ⇄ Hugging Face Three-Tier Ecosystem
 
 ```mermaid
 flowchart LR
-    GH["💻 GitHub Repo<br/>LucasXinYu/inverse-av<br/>354 TaskPacks · Code · Paper · Site"]
-    HF["🤗 Hugging Face Hub<br/>lucas1026/inverse-av<br/>core: 588 MP4s · full: 1,026 MP4s"]
+    GH["💻 GitHub Repo<br/>LucasXinYu/inverse-av<br/>354 TaskPacks · Real Manifest · Code · Paper · Site"]
+    HF["🤗 Hugging Face Hub<br/>lucas1026/inverse-av<br/>core: 588 · scaleup: 438 · real: 120 (1,146 MP4s)"]
     CI["🛡️ 6-Gate Red-Team CI<br/>354/354 Oracle · 588 SHA-256<br/>0 Reward Hacks · 0 Leaks"]
-    EVAL["⚡ Multi-Vendor & Agentic Eval<br/>18 Live Models · Python+FFmpeg Sandbox<br/>13,706 API Calls · 0 Errors"]
+    EVAL["⚡ Multi-Vendor & Agentic Eval<br/>20 Live Models · Python+FFmpeg Sandbox<br/>16,990 API Calls · 0 Errors"]
     OUT["🌐 Outputs & Interfaces<br/>Static Portal (site/) · 4D Arena (web/)<br/>6 Vector SVGs · ICML LaTeX"]
 
     GH <-->|"scripts/download_from_hf.py<br/>scripts/push_to_huggingface.py"| HF
@@ -176,9 +196,10 @@ flowchart LR
 ```bash
 git clone https://github.com/LucasXinYu/inverse-av.git && cd inverse-av
 
-# Pull SHA-256 verified MP4 clips directly from Hugging Face (no external Python packages needed!)
-export HF_TOKEN="hf_..."   # Required while dataset repo is private
-python3 scripts/download_from_hf.py --tier core   # 588 Core MP4s (or --tier full for all 1,026 MP4s)
+# Pull SHA-256 verified MP4 clips directly from Public Hugging Face (zero external Python packages needed!)
+python3 scripts/download_from_hf.py --tier core   # 588 Core MP4s
+python3 scripts/download_from_hf.py --tier real   # 120 100% Real-Camera Validation MP4s (R1-R5)
+python3 scripts/download_from_hf.py --tier full   # All 1,146 MP4s (Core + Scale-Up + Real-Camera)
 
 # Verify 354/354 TaskPacks, 588/588 SHA-256 checksums, Oracle solvability & Gate-6 Red-Team CI
 bash scripts/validate_all.sh

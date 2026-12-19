@@ -51,9 +51,9 @@ function renderHeroKPIs(stats) {
       <div class="kpi-note">${stats.n_subtasks} subtasks · 3 physical families</div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">Verified Real MP4s</div>
+      <div class="kpi-lbl">Verified MP4 Clips</div>
       <div class="kpi-num">${(stats.n_full_clips || stats.n_total_clips).toLocaleString()}</div>
-      <div class="kpi-note">${stats.n_total_clips} core (${stats.n_task_packages}+${stats.n_counterfactuals}) + 438 full scaleup</div>
+      <div class="kpi-note">${stats.n_total_clips} core + 438 scaleup + ${stats.n_real_camera || 120} real-camera</div>
     </div>
     <div class="kpi">
       <div class="kpi-lbl">Live Multi-Vendor Calls</div>

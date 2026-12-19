@@ -7,29 +7,32 @@
 ## 1. Project Identity & Live Links
 
 - **Benchmark Name:** **INVERSE-AV** (*4D Audio-Visual Inverse Inference, Adversarial Tracking & Epistemic Calibration Benchmark*, targeting **ICML 2027 Datasets, Evaluations and Benchmarks Track**).
-- **Current Release:** `v2.5.0`
-- **GitHub Repository (Code, Metadata, 354 TaskPacks, Predictions, Static Portal, Paper):**
+- **Current Release:** `v2.6.0`
+- **GitHub Repository (PUBLIC — Code, Metadata, 354 TaskPacks, Real-Camera Manifest, Predictions, Static Portal, Paper):**
   - `https://github.com/LucasXinYu/inverse-av`
-- **Hugging Face Dataset (Canonical 1,026 SHA-256 Verified MP4 Clips):**
+- **Live GitHub Pages Portal:**
+  - `https://lucasxinyu.github.io/inverse-av/`
+- **Hugging Face Dataset (PUBLIC — Canonical 1,146 SHA-256 Verified MP4 Clips: 588 Core + 438 Scale-Up + 120 Real-Camera):**
   - `https://huggingface.co/datasets/lucas1026/inverse-av`
-- **Active GitHub TODO Issues (What Remains for Human/Next-Session Work):**
-  - **Issue #1 (Real-Camera Videos):** `https://github.com/LucasXinYu/inverse-av/issues/1`
+- **Active GitHub TODO Issues (What Remains for Next-Session Work):**
+  - **Issue #1 (Real-Camera Videos & Eval):** `https://github.com/LucasXinYu/inverse-av/issues/1` *(120 open-licensed real-camera MP4s `R1–R5` are ALREADY built, visually QC'd & uploaded to HF! Next step: evaluate frontier models on `manifest_real_camera.jsonl` + optional hand-recorded real dice/card clips)*
   - **Issue #2 (Human Baseline):** `https://github.com/LucasXinYu/inverse-av/issues/2`
 
 ---
 
 ## 2. Fresh-Machine Bootstrap (Run First on Any New Laptop / Server)
 
-GitHub intentionally excludes heavy `.mp4` binaries (`.gitignore`) and hosts all 1,026 verified MP4s on Hugging Face (`lucas1026/inverse-av`). On a brand-new machine with only `git` and `python3` (3.9+ stdlib, zero pip dependencies required for core CI/portal/download):
+GitHub intentionally excludes heavy `.mp4` binaries (`.gitignore`) and hosts all **1,146** verified MP4s publicly on Hugging Face (`lucas1026/inverse-av`). On a brand-new machine with only `git` and `python3` (3.9+ stdlib, zero pip dependencies required for core CI/portal/download):
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/LucasXinYu/inverse-av.git
 cd inverse-av
 
-# 2. Download & SHA-256 verify all 1,026 MP4 clips from Hugging Face (pure Python stdlib!)
-#    Use `--tier core` for the 588 Core clips (~110 MB) or `--tier full` for all 1,026 clips (~195 MB).
-#    If the HF repo is private, export HF_TOKEN="hf_..." first; if public, works anonymously.
+# 2. Download & SHA-256 verify MP4 clips anonymously from Public Hugging Face (pure Python stdlib!)
+#    --tier core : 588 Core MP4s (~110 MB)
+#    --tier real : 120 100% Real-Camera Validation MP4s R1-R5 (~210 MB)
+#    --tier full : All 1,146 MP4s (~405 MB = 588 Core + 438 Scale-Up + 120 Real-Camera)
 python3 scripts/download_from_hf.py --tier full
 
 # 3. Run the full 6-Gate CI verification suite (Structure, Canary, SHA-256, Oracle, PR Rubric, Red-Team Leak Audit)
@@ -42,18 +45,24 @@ python3 web/server.py --port 8765                               # 4D Blind-Test 
 
 ---
 
-## 3. Exact Current Progress (`v2.5.0` — What Is ALREADY 100% Completed)
+## 3. Exact Current Progress (`v2.6.0` — What Is ALREADY 100% Completed)
 
 Do **NOT** redo any of the following — they are complete, audited, and verified by all 6 CI gates:
 
-1. **Two-Tier Audio-Visual Dataset (`1,026` SHA-256 Verified Real H.264+AAC MP4s):**
-   - **Core Suite (`588` MP4s = `354` Base TaskPacks + `234` Paired `ffmpeg` Counterfactuals)** across **4 Domains** & **15 Subtasks**:
+1. **Three-Tier Audio-Visual Dataset (`1,146` SHA-256 Verified Real H.264+AAC MP4s):**
+   - **Tier 1 · Core Suite (`588` MP4s = `354` Base TaskPacks + `234` Paired `ffmpeg` Counterfactuals)** across **4 Domains** & **15 Subtasks**:
      - **Domain A (Kinematic-Acoustic & Zero-Shortcut 4D):** `V1_veo_lip_silent`, `S0_synth_pen_occluded`, `S3_synth_keystroke_acoustic`, `S4_rdk_kinetic_camouflage`, `S5_av_sync_micro_latency`, `A6_acoustic_liquid_fill`
      - **Domain B (Adversarial 4D Tracking & Sleight-of-Hand):** `S1_synth_cup_perm`, `B1_hard_4cup_perm`, `B2_sleight_of_hand`, `B3_card_monte_sleight`
      - **Domain C (Stochastic Physics & Epistemic Calibration L1/L2/L3):** `C1_dice_L1_identifiable`, `C2_dice_L2_partial`, `C3_dice_L3_chaotic`, `V2_veo_card_L3_chaotic`, `V3_veo_dice_L3_chaotic`
      - **Domain D (Cross-Modal Causal Faithfulness):** 9 paired `ffmpeg` counterfactual edits (`audio_only`, `video_only`, `audio_swap`, `desync_300ms`, `fps_2`, `static_single_frame`, `pitch_flattened`, `delimiters_masked`, `timbre_equalized`).
-   - **Stratified Exact-Balance Scale-Up (`438` additional MP4s)** in `data/mp4_eval/v20_expansion/manifest_v20_scaleup_*.jsonl`.
-   - **Provenance Hygiene:** All 54 Veo 3.1 generative video tasks are explicitly tagged `"source_type": "synthetic_generative_video"` (never mislabeled `"real"`).
+   - **Tier 2 · Stratified Exact-Balance Scale-Up (`438` additional MP4s)** in `data/mp4_eval/v20_expansion/manifest_v20_scaleup_*.jsonl`.
+   - **Tier 3 · 100% Real-Camera Validation Split (`120` Real MP4s, `R1–R5`, `source_type: "real"`):** Built reproducibly by `scripts/build_real_camera_suite.py` (`data/mp4_eval/real_camera/manifest_real_camera.jsonl` + hosted on HF at `data/real_camera/clips/R*.mp4`):
+     - **`R1_real_cups_game` (24 clips):** DeepMind Perception Test (`CC-BY-4.0`) opaque 3-cup shell games, exact `LEFT:8 / MIDDLE:8 / RIGHT:8`, `sleight={False:12, True:12}`, strictly trimmed `0.35s` BEFORE final reveal lifts (`pre_reveal_cut=true`, visually QC'd).
+     - **`R2_real_lip_reading_grid` (24 clips):** Univ. of Sheffield GRID Corpus (`CC-BY-4.0`, Zenodo `3625687`), 4 real speakers (`s1–s4`), zero-prior random `LETTER+DIGIT` (`0.4%` chance), 100% audio-stripped (`has_audio=false`).
+     - **`R3_real_pouring_opaque` (24 clips):** Oxford VGG Sound-of-Water 50 (`bpiyush/sound-of-water`, `arXiv:2411.11222`), 24 distinct physically opaque ceramic/steel/paperboard mugs, exact `2.50s` duration lock (`0.00s` variance), `6/6/6/6` across `QUARTER_25 / HALF_50 / THREE_QUARTER_75 / FULL_95`.
+     - **`R4_real_av_sync_camera` (24 clips):** DeepMind Perception Test (`CC-BY-4.0`) visible physical impacts (`3.50s`), exact `SYNC_0MS:8 / AUDIO_EARLY (-250ms):8 / AUDIO_LATE (+250ms):8`.
+     - **`R5_real_water_temp_av` (24 clips):** DeepMind Perception Test (`CC-BY-4.0`) real pouring thermal acoustics, exact `COLD:8 / HOT:8 / NO_POUR:8`.
+   - **Provenance Hygiene:** Every clip carries accurate `"source_type"` (`"synthetic_twin"`, `"synthetic_generative_video"`, or `"real"`) plus exact upstream license & `capture_meta`.
 2. **3-Track Fair Multi-Vendor Evaluation (`20` Models across `5` Labs — Closed + Open-Weights, Native Omni-AV + Vision-Only):**
    - **Track A · Native Omni-AV (`8` models):** Google Gemini family (`Gemini 4 Neon [6fps/1fps]`, `Gemini 3.7 Flash [6fps/1fps]`, `Gemini 3.5 Flash-Lite`, `Gemini 2.5 Pro [4fps]`) **+ Alibaba Qwen Open-Weights Native Omni-AV (`Qwen3-Omni-30B-A3B [Native AV]` & `Qwen2.5-Omni-7B [Native AV]`, full `bf16` simultaneous audio+video across all 588 clips, `0` errors!)**:
      - **`Qwen3-Omni-30B-A3B [Native AV]`**: **`S4` RDK Kinetic Camouflage = `0.722` (13/18, `#1` passive across ALL 20 models!)**, **`Dom A = 0.206` (`#1`)**, `L3 Abst = 1.000`, `L3 Halluc = 0.000`, `Dom B = 0.047`, `Dom D = 0.162`, `Overall = 0.104`, `PercSleight = 0.188`.
@@ -79,15 +88,22 @@ Do **NOT** redo any of the following — they are complete, audited, and verifie
 
 ## 4. Remaining TODOs (What Future Agents / Humans Should Do Next)
 
-### TODO 1 — Real-Camera Smartphone Domain-Transfer Split ([GitHub Issue #1](https://github.com/LucasXinYu/inverse-av/issues/1))
-- **Blocker:** Requires the human author to record ~50–100 short indoor smartphone videos (real dice rolls `C1/C2/C3`, tabletop cup/card swaps & sleights `B1/B2/B3`, real mug pouring `A6`, real mechanical keyboard typing `S3`).
-- **Once the user provides raw `.mp4`/`.mov` files + labels CSV**, run:
+### TODO 1 — Evaluate Frontier Models on the 120-Clip Real-Camera Split (+ Optional Extra Smartphone Clips) ([GitHub Issue #1](https://github.com/LucasXinYu/inverse-av/issues/1))
+- **Already Completed (`v2.6.0`):** `120` 100% real-camera MP4 clips (`R1–R5`, `source_type: "real"`) are built, visually QC'd, SHA-256 hashed, and uploaded to Public Hugging Face (`data/real_camera/clips/R*.mp4`).
+- **Immediate Next Step on Any Machine with API Key / GPU (ZERO human recording needed!):**
   ```bash
-  python3 scripts/ingest_real_camera.py --csv /path/to/real_clips.csv
-  # Re-run models on the newly ingested real-camera manifest, then rebuild everything:
-  python3 scripts/package_tasks.py --check
-  bash scripts/validate_all.sh
+  # 1. Sync the 120 real-camera MP4s from Public Hugging Face:
+  python3 scripts/download_from_hf.py --tier real
+
+  # 2. Evaluate Gemini / Claude / GPT / Qwen3-Omni directly on manifest_real_camera.jsonl:
+  python3 scripts/model_adapters.py \
+    --provider vertex --project-id "$VERTEX_PROJECT_ID" --location global \
+    --model-id gemini-4-neon --fps 6 \
+    --manifest data/mp4_eval/real_camera/manifest_real_camera.jsonl \
+    --out-file outputs/predictions_real/real_gemini_4_neon_6fps.jsonl
+  # (Or use scripts/evaluate_submission.py --manifest data/mp4_eval/real_camera/manifest_real_camera.jsonl --send-audio for OpenAI/vLLM!)
   ```
+- **Optional Human Extension:** Record real covered dice rolls (`C1/C2/C3`) or real mechanical keyboard typing (`S3`) on a smartphone and ingest via `python3 scripts/ingest_real_camera.py --csv /path/to/real_clips.csv`.
 - **Rule:** NEVER fabricate or relabel synthetic/Veo videos as `"real"`. Only actual camera recordings receive `"source_type": "real"`.
 
 ### TODO 2 — Stratified 30-Clip Human Baseline ([GitHub Issue #2](https://github.com/LucasXinYu/inverse-av/issues/2))
@@ -134,7 +150,8 @@ Do **NOT** redo any of the following — they are complete, audited, and verifie
 │   ├── reports/metrics.json                # Master computed metrics with 95% Bootstrap CIs
 │   └── LEADERBOARD.md                      # Generated 3-Track + 4-Domain Markdown Leaderboard
 ├── scripts/
-│   ├── download_from_hf.py             # Pull & SHA-256 verify all 1,026 MP4s from Hugging Face
+│   ├── download_from_hf.py             # Pull & SHA-256 verify all 1,146 MP4s (`--tier core|real|full`) from Hugging Face
+│   ├── build_real_camera_suite.py      # Reproducible HTTP-Range builder for the 120-clip Real-Camera Split (R1-R5)
 │   ├── judge_hallucination.py          # Deterministic L3 pseudo-physics hallucination auditor
 │   ├── eval_metrics.py                 # Core metrics engine (4-Domain Composite, Vision Track, Bootstrap CIs)
 │   ├── build_leaderboard.py            # Generates outputs/LEADERBOARD.md from outputs/reports/metrics.json

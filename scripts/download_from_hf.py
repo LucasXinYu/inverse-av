@@ -2,14 +2,14 @@
 """
 Download & SHA-256 Verify INVERSE-AV MP4 Media Clips Directly from Hugging Face Hub.
 
-Connects this lightweight GitHub code/metadata repository to the canonical Two-Tier
-Hugging Face Dataset (`lucas1026/inverse-av`, private or public) using pure Python 3.9+
+Connects this lightweight GitHub code/metadata repository to the canonical Three-Tier
+Hugging Face Dataset (`lucas1026/inverse-av`, public or private) using pure Python 3.9+
 standard library (ZERO external dependencies!).
 
 Usage:
-  export HF_TOKEN="hf_..."   # Required while dataset repo is private
   python3 scripts/download_from_hf.py --tier core   # 588 Core MP4s (354 base + 234 counterfactuals)
-  python3 scripts/download_from_hf.py --tier full   # All 1,026 MP4s (588 Core + 438 Stratified Scale-Up)
+  python3 scripts/download_from_hf.py --tier real   # 120 100% Real-Camera Validation MP4s (R1-R5)
+  python3 scripts/download_from_hf.py --tier full   # All 1,146 MP4s (588 Core + 438 Scale-Up + 120 Real-Camera)
 
 After downloading, verify all 6 CI gates & SHA-256 checksums:
   bash scripts/validate_all.sh
@@ -49,6 +49,9 @@ SPLIT_MANIFESTS: Dict[str, List[str]] = {
     "scaleup_interventions": [
         "data/mp4_eval/v20_expansion/manifest_v20_scaleup_interventions.jsonl",
     ],
+    "real_camera": [
+        "data/mp4_eval/real_camera/manifest_real_camera.jsonl",
+    ],
 }
 
 
@@ -61,9 +64,12 @@ def sha256_file(path: Path) -> str:
 
 
 def collect_jobs(tier: str) -> List[Tuple[str, str, Path, Optional[str]]]:
-    splits = ["core_base", "core_interventions"]
-    if tier == "full":
-        splits += ["scaleup_base", "scaleup_interventions"]
+    if tier == "real":
+        splits = ["real_camera"]
+    elif tier == "full":
+        splits = ["core_base", "core_interventions", "scaleup_base", "scaleup_interventions", "real_camera"]
+    else:
+        splits = ["core_base", "core_interventions"]
 
     jobs: List[Tuple[str, str, Path, Optional[str]]] = []
     seen = set()
@@ -101,7 +107,7 @@ def download_one(
             return sid, "cached"
 
     url = f"https://huggingface.co/datasets/{repo_id}/resolve/{revision}/data/{split}/clips/{sid}.mp4"
-    headers = {"User-Agent": "INVERSE-AV/2.1.0"}
+    headers = {"User-Agent": "INVERSE-AV/2.6.0"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
@@ -131,7 +137,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Download INVERSE-AV MP4 clips from Hugging Face Hub.")
     parser.add_argument("--repo-id", default="lucas1026/inverse-av", help="Hugging Face dataset repo ID.")
     parser.add_argument("--revision", default="main")
-    parser.add_argument("--tier", choices=["core", "full"], default="core", help="'core' (588 MP4s) or 'full' (1,026 MP4s).")
+    parser.add_argument("--tier", choices=["core", "real", "full"], default="core", help="'core' (588 MP4s), 'real' (120 Real-Camera MP4s), or 'full' (1,146 MP4s).")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--no-verify", action="store_true", help="Skip SHA-256 checksum verification.")
     parser.add_argument("--dry-run", action="store_true", help="Check local cache status without downloading.")

@@ -103,6 +103,42 @@ SHOWCASE_CLIPS = [
         "caption": "Listen to Chinese Pinyin typing with Space/Enter IME cadence. Masking delimiters crashes Flash 3/6→0/6, while equalizing letter timbres still yields 58% on Gemini 4 Neon [6fps].",
         "gt_hint": "Classical Chinese poem 《静夜思》 (IME-On anchor test)",
     },
+    {
+        "id": "R1_0002",
+        "filename": "R1_0002.mp4",
+        "src": "data/mp4_eval/real_camera/clips/R1_0002.mp4",
+        "title": "R1 · Real-Camera 3-Cup Occlusion Game (Pre-Reveal Cut)",
+        "tag": "100% Real Camera · Perception Test (CC-BY-4.0)",
+        "caption": "Real indoor camera recording of a human playing an opaque 3-cup shell game, strictly trimmed 0.35s BEFORE the final reveal lift. Track the hidden object through real-world hand occlusions.",
+        "gt_hint": "RIGHT (real camera pre-reveal cut, sleight=false)",
+    },
+    {
+        "id": "R2_0001",
+        "filename": "R2_0001.mp4",
+        "src": "data/mp4_eval/real_camera/clips/R2_0001.mp4",
+        "title": "R2 · Real-Camera Muted Lip-Reading (Zero-Prior Letter+Digit)",
+        "tag": "100% Real Camera · GRID Corpus (CC-BY-4.0) · Muted",
+        "caption": "Real human speaker with the audio track completely stripped (0 audio streams). Read lip movements to recover the zero-prior random LETTER+DIGIT inside a 6-word GRID utterance.",
+        "gt_hint": "E9 ('bin blue in E 9 soon' — 0.4% uniform random chance)",
+    },
+    {
+        "id": "R3_0001",
+        "filename": "R3_0001.mp4",
+        "src": "data/mp4_eval/real_camera/clips/R3_0001.mp4",
+        "title": "R3 · Real-Camera Opaque Mug Liquid-Pour Acoustics",
+        "tag": "100% Real Camera · Oxford Sound-of-Water 50 · Fixed 2.50s",
+        "caption": "Unmute! Real stainless flask pouring water into an opaque paperboard cup. Clip duration is locked to 2.50s across all fill levels so only genuine acoustic cavity resonance reveals the level.",
+        "gt_hint": "QUARTER_25 (~25% full, container_42 opaque paperboard)",
+    },
+    {
+        "id": "R4_0018",
+        "filename": "R4_0018.mp4",
+        "src": "data/mp4_eval/real_camera/clips/R4_0018.mp4",
+        "title": "R4 · Real-Camera Sub-250ms Physical Impact AV-Sync",
+        "tag": "100% Real Camera · Perception Test (CC-BY-4.0)",
+        "caption": "Unmute and watch the real physical hand/object impact! Judge whether the natural camera audio is synchronized (0ms) or shifted ±250ms early/late relative to visual contact.",
+        "gt_hint": "AUDIO_LATE (+250ms audio delay on real physical impact)",
+    },
 ]
 
 
@@ -377,17 +413,45 @@ def main() -> None:
 
     n_pkg = int(reg.get("n_task_packages", len(taskpacks)))
     flagship_total = tier_counts["flagship_hard"] + tier_counts["flagship_l3_trap"]
+
+    # Real-Camera Validation Split summary (Tier 3: 120 open-licensed real-camera MP4s, R1-R5)
+    real_manifest_p = ROOT / "data/mp4_eval/real_camera/manifest_real_camera.jsonl"
+    real_camera_summary: Dict[str, Any] = {"n_clips": 0, "subtasks": []}
+    if real_manifest_p.exists():
+        by_rst: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for line in real_manifest_p.open("r", encoding="utf-8"):
+            if line.strip():
+                rr = json.loads(line)
+                by_rst[rr["subtask"]].append(rr)
+        real_camera_summary["n_clips"] = sum(len(v) for v in by_rst.values())
+        for rst in sorted(by_rst.keys()):
+            rows = by_rst[rst]
+            cm = rows[0].get("capture_meta") or {}
+            real_camera_summary["subtasks"].append(
+                {
+                    "subtask": rst,
+                    "n": len(rows),
+                    "family": rows[0].get("task_family"),
+                    "dataset": cm.get("dataset"),
+                    "license": cm.get("license"),
+                    "has_audio": bool((rows[0].get("media") or {}).get("has_audio")),
+                }
+            )
+    n_real_camera = real_camera_summary["n_clips"]
+
     portal_data = {
         "benchmark": reg.get("benchmark", "INVERSE-AV"),
-        "version": "2.5.0",
-        "dataset_version": reg.get("version", "2.1.0"),
+        "version": "2.6.0",
+        "dataset_version": reg.get("version", "2.6.0"),
         "canary": reg.get("canary", ""),
         "stats": {
             "n_task_packages": n_pkg,
             "n_counterfactuals": int(reg.get("n_counterfactual_variants", 0)),
             "n_total_clips": int(reg.get("n_total_clips", 0)),
-            "n_full_clips": 1026,
+            "n_real_camera": n_real_camera,
+            "n_full_clips": 1026 + n_real_camera,
             "n_subtasks": len(subtask_rows),
+            "n_real_subtasks": len(real_camera_summary["subtasks"]),
             "n_live_api_calls": total_live_calls,
             "n_models": len(live_rows),
             "n_closed": n_closed,
@@ -400,6 +464,7 @@ def main() -> None:
             "saturated_pct": round(100.0 * tier_counts["easy_or_saturated"] / max(1, n_pkg), 1),
             "tier_counts": dict(tier_counts),
         },
+        "real_camera_summary": real_camera_summary,
         "leaderboard": lb_rows,
         "naive_pareto": naive_pareto,
         "v11_zero_shortcut": v11_summary,

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INVERSE-AV · Open 4D Audio-Visual Inverse Inference Benchmark</title>
-  <meta name="description" content="INVERSE-AV v2.3.0: An open, 6-gate red-team verified benchmark for partially observable 4D audio-visual inverse inference with a Terminal-Bench 4 style 6,252-trajectory split-diff viewer (354 Core TaskPacks · 1,026 MP4s · 15 Subtasks · 20 Systems · ICML 2027)." />
+  <meta name="description" content="INVERSE-AV v2.6.0: An open, 6-gate red-team verified benchmark for partially observable 4D audio-visual inverse inference with a Terminal-Bench 4 style 6,960-trajectory viewer (354 Core TaskPacks · 1,146 MP4s incl. 120 Real-Camera Clips · 20 Subtasks · 20 Models · ICML 2027)." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark">INVERSE-AV</span>
         <span>4D Inverse Inference Benchmark</span>
-        <span class="brand-ver" id="nav-version">v2.0.0</span>
+        <span class="brand-ver" id="nav-version">v2.6.0</span>
       </a>
       <nav class="nav-links">
         <a href="#demos">4D Demos</a>
@@ -32,7 +32,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">✓ 6/6 CI &amp; Red-Team Gates PASS (354/354 Core · 1,026 Full MP4s) · 15 Subtasks · Closed &amp; Open-Weights VLMs · ICML 2027</div>
+        <div class="eyebrow">✓ 6/6 CI &amp; Red-Team Gates PASS (354/354 Core · 1,146 Full MP4s incl. 120 Real-Camera) · 20 Subtasks · Closed &amp; Open-Weights VLMs · ICML 2027</div>
         <h1>Partially Observable 4D Audio-Visual Inverse Inference Benchmark</h1>
         <p class="hero-sub">
           An open, community-contributable benchmark &amp; scientific measurement instrument modeled after
@@ -41,9 +41,9 @@
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#leaderboard">🏆 Explore Live Leaderboard</a>
-          <a class="btn btn-secondary" href="#trajectories">🧭 Trajectory Viewer (6,252)</a>
-          <a class="btn btn-secondary" href="#demos">🎬 Watch Playable 4D Demos</a>
-          <a class="btn btn-secondary" href="https://huggingface.co/datasets/lucas1026/inverse-av" target="_blank" rel="noopener">🤗 HF Dataset (1,026 MP4s)</a>
+          <a class="btn btn-secondary" href="#trajectories">🧭 Trajectory Viewer (6,960)</a>
+          <a class="btn btn-secondary" href="#demos">🎬 Watch Playable 4D &amp; Real Demos</a>
+          <a class="btn btn-secondary" href="https://huggingface.co/datasets/lucas1026/inverse-av" target="_blank" rel="noopener">🤗 HF Dataset (1,146 MP4s)</a>
           <a class="btn btn-secondary" href="https://github.com/LucasXinYu/inverse-av" target="_blank" rel="noopener">💻 GitHub Repo</a>
           <a class="btn btn-secondary" href="#registry">📦 Browse 354 TaskPacks</a>
           <a class="btn btn-secondary" href="#docs">📖 Read 6-Part Handbook</a>
@@ -62,10 +62,9 @@
           <div class="sec-kicker">Interactive Showcase · Zero Backend</div>
           <h2>Experience the 4D Paradoxes Directly in Your Browser</h2>
           <p>
-            Stream lightweight curated MP4 clips from our 1,026-clip benchmark (588 Core + 438 Scale-Up) right here. Try pausing
-            <strong>S4 Kinetic Camouflage</strong> (or toggling its frozen counterfactual) to watch the moving digit
-            vanish completely into uniform noise — and unmute <strong>B3 4-Card Monte</strong>, <strong>A6 Liquid Fill</strong>, <strong>S5 AV-Sync</strong> &amp; <strong>S3 Keystroke</strong>
-            to inspect synchronized acoustic cues.
+            Stream <strong>12 curated playable MP4 clips</strong> directly from our <strong>1,146-clip Three-Tier benchmark</strong>
+            (<code>588</code> Core + <code>438</code> Scale-Up + <strong><code>120</code> 100% Real-Camera Validation Clips <code>R1–R5</code></strong> from DeepMind Perception Test, Sheffield GRID &amp; Oxford Sound-of-Water 50).
+            Pause <strong>S4 Kinetic Camouflage</strong> to watch the moving digit vanish into noise — and unmute <strong>R1–R4 Real-Camera</strong>, <strong>A6 Liquid Fill</strong>, <strong>S5 AV-Sync</strong> &amp; <strong>S3 Keystroke</strong> to inspect real &amp; controlled acoustic cues.
           </p>
         </div>
         <div class="grid-3" id="demo-grid"></div>
@@ -79,10 +78,10 @@
           <div class="sec-kicker" id="lb-kicker">Multi-Vendor Overall &amp; 4-Domain Leaderboards · Closed-Source + Open-Weights Models</div>
           <h2>Overall Leaderboard (总榜) &amp; 4 Domain Sub-Leaderboards (分 Domain 榜)</h2>
           <p id="lb-subtitle">
-            Every score below was measured directly from live multi-vendor API responses across both
+            Every score below was measured directly from live multi-vendor API responses and open-weights GPU evaluations across
             <strong>16 proprietary frontier models</strong> (Google DeepMind Gemini, Anthropic Claude 4.5→5.5, xAI Grok 4.20) and
-            <strong>2 open-weights frontier VLMs</strong> (Google Gemma 4 26B-A4B, DeepSeek V4.1 Flash) on
-            <strong>588 Core MP4 clips across 15 subtasks</strong> (paired with 438 stratified scale-up clips = <strong>1,026 Full MP4s</strong>), protected by Gate-6 anti-reward-hacking metrics.
+            <strong>4 open-weights frontier models</strong> (Alibaba <strong>Qwen3-Omni-30B-A3B</strong> &amp; <strong>Qwen2.5-Omni-7B</strong> Native Omni-AV, Google Gemma 4 26B-A4B, DeepSeek V4.1 Flash) on
+            <strong>588 Core MP4 clips across 15 subtasks</strong> (paired with 438 Scale-Up + <strong>120 100% Real-Camera Validation clips</strong> = <strong>1,146 Full MP4s</strong>), protected by Gate-6 anti-reward-hacking metrics.
           </p>
         </div>
 
@@ -783,7 +782,7 @@ python3 scripts/ingest_real_camera.py \
   author    = {{INVERSE-AV Contributors}},
   booktitle = {Proceedings of the International Conference on Machine Learning (ICML) — Datasets, Evaluations and Benchmarks Track},
   year      = {2027},
-  note      = {Open Benchmark v2.5.0: 354 Core TaskPacks, 1,026 Verified MP4 Clips (588 Core + 438 Scale-Up), 15 Subtasks, 20 Models across 5 Labs (incl. Alibaba Qwen3-Omni-30B-A3B & Qwen2.5-Omni-7B Native AV), 16,990 Live Calls, 6,960 Inspectable Trajectories, 6-Gate Red-Team CI}
+  note      = {Open Benchmark v2.6.0: 354 Core TaskPacks, 1,146 Verified MP4 Clips (588 Core + 438 Scale-Up + 120 100% Real-Camera R1-R5), 20 Subtasks, 20 Models across 5 Labs (incl. Alibaba Qwen3-Omni-30B-A3B & Qwen2.5-Omni-7B Native AV), 16,990 Live Calls, 6,960 Inspectable Trajectories, 6-Gate Red-Team CI}
 }</pre>
         </div>
       </div>
